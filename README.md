@@ -1,6 +1,6 @@
 # info.hypothecairplanner.nl
 
-Marketingmaterialen voor de Hypothecair Planner (overgenomen van finrecht.nl/marketing-materialen.html).
+Marketingmaterialen voor de Hypothecair Planner, in de huisstijl van hypothecairplanner.nl. Oorspronkelijk overgenomen van finrecht.nl/marketing-materialen.html.
 
 - `index.html` – overzicht met deelknoppen
 - `deel/` – deelpagina per brochure/thema
