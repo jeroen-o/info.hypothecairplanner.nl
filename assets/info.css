@@ -23,3 +23,15 @@
   .navtoggle:checked ~ .head-r .servnav{display:block}
   .servnav ul{justify-content:flex-start;flex-wrap:wrap}
 }
+/* submenu Materialen */
+.site-head .mainnav li{position:relative}
+.site-head .mainnav .sub{display:none;position:absolute;top:100%;left:-14px;min-width:230px;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.12);
+  border-top:3px solid var(--mint);padding:8px 0;flex-direction:column;gap:0;z-index:20}
+.site-head .mainnav .has-sub:hover .sub,.site-head .mainnav .has-sub:focus-within .sub{display:flex}
+.site-head .mainnav .sub a{display:block;padding:7px 16px;font:400 15px/1.4 var(--body);color:var(--navy);white-space:nowrap}
+.site-head .mainnav .sub a:hover{background:var(--soft)}
+.site-head .mainnav .sub a.active{font-weight:700;color:var(--navy)}
+@media (max-width:900px){
+  .site-head .mainnav .sub{display:flex;position:static;box-shadow:none;border:0;padding:2px 0 6px 14px;min-width:0}
+  .site-head .mainnav .sub a{padding:4px 0}
+}
