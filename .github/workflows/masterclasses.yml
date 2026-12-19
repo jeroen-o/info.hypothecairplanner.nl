@@ -1,0 +1,50 @@
+name: Masterclasses bijwerken
+
+# Haalt elke dag de agenda op van mc.hypothecairplanner.nl, bouwt de site opnieuw
+# (verlopen data verdwijnen, banner en sitemap worden bijgewerkt) en publiceert de wijziging.
+on:
+  schedule:
+    - cron: '17 4 * * *'   # dagelijks 04:17 UTC (05:17 of 06:17 Nederlandse tijd)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: masterclasses
+  cancel-in-progress: false
+
+jobs:
+  bijwerken:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Playwright installeren
+        run: |
+          npm install --no-save --no-package-lock playwright@1
+          npx playwright install --with-deps chromium
+      - name: Agenda ophalen
+        id: ophalen
+        continue-on-error: true
+        run: node tools/masterclasses_ophalen.js
+      - name: Site bouwen
+        run: python3 tools/bouw.py
+      - name: Publiceren
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- . ':!node_modules'
+          if git diff --cached --quiet; then echo "Geen wijzigingen"; exit 0; fi
+          git commit -m "Masterclassagenda bijgewerkt ($(date -u +%Y-%m-%d))"
+          git push
+      - name: Waarschuwing bij mislukt ophalen
+        if: steps.ophalen.outcome == 'failure'
+        run: |
+          echo "::warning::Ophalen van mc.hypothecairplanner.nl is mislukt; de site is opnieuw gebouwd met de vorige agenda."

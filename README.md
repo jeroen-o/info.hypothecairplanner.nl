@@ -14,3 +14,4 @@ Het adviseursprofiel wordt alleen in de browser bewaard (localStorage) en gedeel
 - `masterclasses.html` wordt gebouwd door `tools/masterclasses.py` uit `masterclasses/data.json` (kopie van de agenda op mc.hypothecairplanner.nl). Teksten, docentprofielen en FAQ zijn eigen redactie.
 - De banner (`assets/mc-banner.js` + `assets/mc-banner-data.js`) staat op alle pagina's.
 - `python3 tools/bouw.py` schrijft ook `sitemap.xml`, `robots.txt` en `llms.txt`.
+- De agenda wordt elke dag om 04:17 UTC bijgewerkt door `.github/workflows/masterclasses.yml` (`node tools/masterclasses_ophalen.js` + `python3 tools/bouw.py`). Handmatig starten kan via Actions → Masterclasses bijwerken → Run workflow.

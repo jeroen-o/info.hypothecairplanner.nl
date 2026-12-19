@@ -149,8 +149,10 @@ def banner(pre=''):
 
 def sitemap():
     """sitemap.xml, robots.txt en llms.txt (vindbaarheid in zoekmachines en AI-zoekdiensten)."""
-    import glob, datetime as dt
-    urls = []
+    import glob, datetime as dt, hashlib
+    hf = os.path.join(R, 'tools/.sitemap.json')  # lastmod verandert alleen als de inhoud verandert
+    oud = json.load(open(hf)) if os.path.exists(hf) else {}
+    nieuw, urls = {}, []
     for f in sorted(glob.glob(os.path.join(R, '*.html')) + glob.glob(os.path.join(R, 'deel', '*.html'))):
         rel = os.path.relpath(f, R)
         if rel == 'marketing-materialen.html': continue
@@ -158,8 +160,12 @@ def sitemap():
         if 'noindex' in t[:3000]: continue
         u = SITE + ('' if rel == 'index.html' else rel)
         prio = '1.0' if rel in ('index.html', 'masterclasses.html', 'brochures.html') else ('0.5' if rel.startswith(('nieuws-', 'deel/')) else '0.8')
-        urls.append(f'<url><loc>{u}</loc><lastmod>{dt.date.fromtimestamp(os.path.getmtime(f)).isoformat()}</lastmod><priority>{prio}</priority></url>')
+        h = hashlib.md5(t.encode()).hexdigest()
+        lm = oud[rel][1] if rel in oud and oud[rel][0] == h else dt.date.today().isoformat()
+        nieuw[rel] = [h, lm]
+        urls.append(f'<url><loc>{u}</loc><lastmod>{lm}</lastmod><priority>{prio}</priority></url>')
     open(os.path.join(R, 'sitemap.xml'), 'w', encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(urls) + '\n</urlset>\n')
+    json.dump(nieuw, open(hf, 'w'), indent=0, sort_keys=True)
     open(os.path.join(R, 'robots.txt'), 'w', encoding='utf-8').write('# Alle zoekmachines en AI-zoekdiensten zijn welkom\nUser-agent: *\nAllow: /\n\nSitemap: ' + SITE + 'sitemap.xml\n')
     open(os.path.join(R, 'llms.txt'), 'w', encoding='utf-8').write(f'''# info.hypothecairplanner.nl
 
