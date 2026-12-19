@@ -2,7 +2,7 @@
 from bouw import pagina, e, N
 
 TEGELS = [
-    ('Brochures', 'De NVHP heeft over een aantal thema’s digitale brochures ontwikkeld. In deze brochures wordt, ten behoeve van de consument, een bepaald thema op hoofdlijnen toegelicht. Nieuw: maak ze persoonlijk met je eigen naam, logo, foto en contactgegevens.', 'brochures.html', None),
+    ('Brochures met eigen naam en logo', 'De NVHP heeft over een aantal thema’s digitale brochures ontwikkeld. In deze brochures wordt, ten behoeve van de consument, een bepaald thema op hoofdlijnen toegelicht. Nieuw: maak ze persoonlijk met je eigen naam, logo, foto en contactgegevens.', 'brochures.html', None),
     ('Consumenten Marketing', 'Kant-en-klare berichten en afbeeldingen bij de NVHP-brochures en -thema’s. Vul je gegevens in en deel direct via e-mail, WhatsApp, LinkedIn, Facebook of Instagram.', 'consumenten-marketing.html', None),
     ('Promotiematerialen', 'Maak uw prospects en relaties direct bekend met uw meerwaarde. Via de promotiematerialen van NVHP profileert u zich moeiteloos als Erkend Hypothecair Planner.', N + '/adviseur/materialen/promotiematerialen', None),
     ('Marketing Generator', 'Maak in een paar klikken je eigen marketingmaterialen in de huisstijl van NVHP. Vul je gegevens één keer in en genereer direct een e-mailhandtekening voor Outlook, een visitekaartje, een LinkedIn-banner en een Teams-achtergrond.', N + '/adviseur/materialen/marketing-generator', None),

@@ -59,7 +59,7 @@ def bouw():
   <a class="br-org" href="brochures/{s}.pdf" download>Origineel</a></div></div>
 </article>''')
     inhoud = f'''<section class="band top"><div class="wrap">
-<h1 class="pag-h1">Brochures</h1>
+<h1 class="pag-h1">Brochures met eigen naam en logo</h1>
 <div class="intro-box"><p class="kicker">Brochures van de NVHP</p><p>De Nederlandse Vereniging van Hypothecair Planners heeft over een aantal thema’s digitale brochures ontwikkeld. In deze brochures wordt, ten behoeve van de consument, een bepaald thema op hoofdlijnen toegelicht. Daarbij wordt telkens ook aangegeven wat de extra waarde is die een Erkend Hypothecair Planner voor de consument bij het betreffende onderwerp kan hebben.</p></div>
 <section class="card" aria-labelledby="br-geb"><h2 class="card-h" id="br-geb">Gebruik van brochures</h2>
 <p>Leden van de NVHP mogen deze brochures zonder aanvullende kosten gebruiken. Het staat leden dus vrij deze brochures naar specifieke relaties te zenden of om één of meer van de brochures te plaatsen op de eigen site.</p>
@@ -102,6 +102,6 @@ def bouw():
 </div></section>'''
     scripts = ('<script id="br-data" type="application/json">' + json.dumps(data, ensure_ascii=False) + '</script>\n'
                '<script src="assets/vendor/pdf-lib.min.js"></script>\n<script src="assets/brochure.js?v=3"></script>\n')
-    pagina('brochures.html', 'Brochures', 'De NVHP-brochures voor je klanten, ook als persoonlijke PDF met je eigen naam, logo, foto en contactgegevens.',
-           'Materialen', 'Brochures', [('Materialen', 'materialen.html'), ('Brochures', None)], inhoud, scripts=scripts,
-           og={'kicker': 'Brochures', 'titel': 'Deel de NVHP-brochures', 'sub': f'{len(BROCHURES)} brochures · ook als persoonlijke PDF met jouw naam, logo en foto', 'covers': ['brochures/cover/%s.jpg' % s for s, _ in BROCHURES[:3]]})
+    pagina('brochures.html', 'Brochures met eigen naam en logo', 'De NVHP-brochures voor je klanten, ook als persoonlijke PDF met je eigen naam, logo, foto en contactgegevens.',
+           'Materialen', 'Brochures met eigen naam en logo', [('Materialen', 'materialen.html'), ('Brochures met eigen naam en logo', None)], inhoud, scripts=scripts,
+           og={'kicker': 'Brochures', 'titel': 'NVHP-brochures met jouw naam en logo', 'sub': f'{len(BROCHURES)} brochures · ook als persoonlijke PDF met jouw naam, logo en foto', 'covers': ['brochures/cover/%s.jpg' % s for s, _ in BROCHURES[:3]]})

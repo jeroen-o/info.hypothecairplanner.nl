@@ -15,7 +15,7 @@ SITE = 'https://info.hypothecairplanner.nl/'
 MENU = [
     ('Home', './', []),
     ('Consumenten Marketing', 'consumenten-marketing.html', []),
-    ('Brochures', 'brochures.html', []),
+    ('Brochures met eigen naam en logo', 'brochures.html', []),
     ('Materialen', 'materialen.html', []),
     ('Masterclasses', 'masterclasses.html', []),
     ('Branchenieuws', 'branchenieuws.html', []),
@@ -63,6 +63,13 @@ def kop(actief, sub, items, pre=''):
 
 def footer(pre=''):
     f = open(os.path.join(R, 'tools/footer.html'), encoding='utf-8').read()
+    try:  # drie nieuwste berichten uit het branchenieuws
+        arts = json.load(open(os.path.join(R, 'nieuws/artikelen.json'), encoding='utf-8'))['artikelen']
+        arts = sorted(arts, key=lambda x: (x.get('datum', ''), -x.get('volgorde', 0)), reverse=True)[:3]
+        nw = ''.join(f'<li><a href="nieuws-{e(a["slug"])}.html">{e(a["titel"])}</a></li>' for a in arts)
+    except Exception:
+        nw = ''
+    f = f.replace('{{NIEUWS}}', nw).replace('href="branchenieuws.html', 'href="' + pre + 'branchenieuws.html').replace('href="nieuws-', 'href="' + pre + 'nieuws-')
     return f.replace('src="assets/', 'src="' + pre + 'assets/')
 
 def pagina(pad, titel, oms, actief, sub, items, inhoud, extra_kop='', scripts='', pre='', og=None):
@@ -89,7 +96,7 @@ def pagina(pad, titel, oms, actief, sub, items, inhoud, extra_kop='', scripts=''
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;700&family=Ruda:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{pre}assets/style.css?v=20261217mq">
-<link rel="stylesheet" href="{pre}assets/info.css?v=12">
+<link rel="stylesheet" href="{pre}assets/info.css?v=13">
 <link rel="canonical" href="{canon}">
 <meta name="theme-color" content="#234765">
 <meta property="og:type" content="website">
@@ -152,7 +159,7 @@ def sitemap():
 
 ## Pagina's
 - [Masterclasses]({SITE}masterclasses.html): agenda, aanbod, docenten en veelgestelde vragen over de NVHP-masterclasses (permanente educatie, ook voor niet-leden).
-- [Brochures]({SITE}brochures.html): NVHP-brochures voor consumenten, te personaliseren met gegevens van de adviseur.
+- [Brochures met eigen naam en logo]({SITE}brochures.html): NVHP-brochures voor consumenten, te personaliseren met gegevens van de adviseur.
 - [Startpagina]({SITE}): overzicht van alle materialen en informatie.
 - [Consumenten Marketing]({SITE}consumenten-marketing.html): kant-en-klare berichten en afbeeldingen om te delen met klanten.
 - [Materialen]({SITE}materialen.html): overzicht van materialen voor leden.
@@ -191,6 +198,9 @@ if __name__ == '__main__':
     p = os.path.join(R, 'consumenten-marketing.html'); s = open(p, encoding='utf-8').read()
     s = re.sub(r'<script src="assets/mc-banner-data\.js[^"]*"></script>\n<script src="assets/mc-banner\.js[^"]*"></script>\n', '', s)
     s = s.replace('</body>', banner() + '</body>', 1); open(p, 'w', encoding='utf-8').write(s)
+    # footer van Consumenten Marketing (handgemaakte pagina) gelijk trekken
+    p = os.path.join(R, 'consumenten-marketing.html'); s = open(p, encoding='utf-8').read()
+    s = re.sub(r'<footer class="site-foot">.*?</footer>', lambda m: footer().strip(), s, count=1, flags=re.S); open(p, 'w', encoding='utf-8').write(s)
     print('sitemap.xml:', sitemap(), "url's")
     import bouw as _b  # de modules gebruiken deze instantie
     json.dump(_b.OG, open(os.path.join(R, 'tools/og.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

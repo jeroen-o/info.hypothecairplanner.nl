@@ -135,3 +135,11 @@
   .btn-terug{width:auto;font-size:13px;line-height:1.25;padding:9px 11px;gap:7px;text-align:left}
 }
 .info-nav a{display:flex;align-items:center;gap:7px}.hm-ico{flex:none;margin-top:-2px}
+/* footer: drie kolommen met branchenieuws */
+.site-foot .foot-in{grid-template-columns:1.1fr 1.2fr .9fr}
+.foot-nw ul{list-style:none;margin:0 0 8px;padding:0}
+.foot-nw li{margin:0 0 7px;font-size:14px;line-height:1.35}
+.foot-nw a,.foot-h a{color:#fff;text-decoration:none}
+.foot-nw li a:hover,.foot-h a:hover,.foot-meer:hover{text-decoration:underline}
+.foot-meer{font-weight:700;font-size:14px}
+@media (max-width:900px){.site-foot .foot-in{grid-template-columns:1fr}}
