@@ -1,5 +1,6 @@
 """NVHP-nieuws (overgenomen van finrecht.nl/nvhp-nieuws.html) in de opmaak van info.hypothecairplanner.nl.
 Bron: nieuws/artikelen.json (kopie uit de repo finrecht). Gebruik: python3 tools/bouw.py"""
+from urllib.parse import quote
 import datetime as dt, html, json, os, re, urllib.parse
 from bouw import pagina, R
 
@@ -83,6 +84,19 @@ def bouw():
     data = json.load(open(os.path.join(R, 'nieuws/artikelen.json'), encoding='utf-8'))
     arts = sorted(data['artikelen'], key=lambda a: (a['datum'], a.get('volgorde', 0)), reverse=True)
 
+    # ---- optioneel: kant-en-klaar bericht voor klanten (veld "consument": {"titel", "tekst"}) ----
+    def consument(a):
+        c = a.get('consument')
+        if not c or not c.get('tekst'):
+            return ''
+        tk = c.get('titel', '')
+        plat = (tk + '\n\n' if tk else '') + c['tekst']
+        return (f'<div class="card nw-cons"><h2 class="card-t">Deel met je klanten</h2><p class="nw-cons-u">Een kant-en-klaar bericht in gewone taal. Pas het gerust aan en controleer het voordat je het deelt.</p>'
+                f'<div class="nw-cons-t">{f"<p><strong>{esc(tk)}</strong></p>" if tk else ""}<p>{esc(c["tekst"])}</p></div>'
+                f'<p class="nw-cons-k"><button type="button" class="btn-n" onclick="navigator.clipboard&&navigator.clipboard.writeText(this.dataset.t).then(()=>{{this.textContent=\'Gekopieerd\'}})" data-t="{esc(plat)}">Kopieer bericht</button> '
+                f'<a class="btn-l" href="https://wa.me/?text={quote(plat)}" target="_blank" rel="noopener">Deel via WhatsApp</a></p>'
+                '<p class="st-let">Let op: dit bericht is algemene informatie, geen advies. Jij bent verantwoordelijk voor wat je deelt.</p></div>')
+
     # ---- artikelpagina's ----
     for a in arts:
         fn = f"nieuws-{a['slug']}.html"
@@ -99,6 +113,7 @@ def bouw():
     {comp}
     <div class="card prose nw-body">{ICO_NIEUWS}{''.join(f'<p>{p}</p>' if not p.startswith('<') else re.sub(r'<(/?)h3>', r'<\1h2 class="nw-sub">', p) for p in a['tekst'])}</div>
     {f'<div class="card nw-adv">{ICO_CHECK}<h2 class="card-t">Wat betekent dit voor de adviseur?</h2><ul>{advies}</ul></div>' if advies else ''}
+    {consument(a)}
     <div class="card">{ICO_LINK}<h2 class="card-t">Bronnen</h2><ul class="bron-lijst">{bronnen}</ul>{VERANTWOORDING}</div>
     <div class="card"><h2 class="card-t">Meer branchenieuws</h2><ul class="bron-lijst">{gerel_html}</ul></div>
     {DEEL_JS}'''

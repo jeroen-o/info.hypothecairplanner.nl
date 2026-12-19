@@ -1,0 +1,56 @@
+/* Rekenhulp en persoonlijke adviseurspagina – NVHP-huisstijl, zelfstandig (ook in een iframe) */
+:root{--navy:#234765;--mint:#80c7a4;--licht:#eef3f6;--tekst:#33414d;--lijn:#dde5ea}
+*{box-sizing:border-box}
+body{margin:0;font:400 16px/1.55 Ruda,Arial,sans-serif;color:var(--tekst);background:#fff}
+h1,h2,h3{font-family:"League Spartan",Arial,sans-serif;color:var(--navy);line-height:1.15;margin:0 0 .4em}
+a{color:var(--navy)}
+.rh{max-width:760px;margin:0 auto;padding:20px 18px 26px}
+.rh-kop{display:flex;align-items:center;gap:16px;margin-bottom:14px;min-height:10px}
+.rh-logo{max-height:64px;max-width:220px;object-fit:contain}
+.rh-wie{display:flex;flex-direction:column;color:var(--navy)}.rh-wie span{font-size:14px;color:#5b6b78}
+.rh h1{font-size:clamp(24px,4vw,32px)}
+.rh-intro{margin:0 0 16px}
+.rh-form{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;background:var(--licht);padding:16px;border-radius:6px}
+.rh-form label{display:flex;flex-direction:column;gap:6px;font:700 14px Ruda,Arial,sans-serif;color:var(--navy)}
+.rh-in{display:flex;align-items:center;background:#fff;border:1px solid #b9c2ca;border-radius:4px;padding:0 10px}
+.rh-in:focus-within{outline:2px solid var(--mint);outline-offset:1px}
+.rh-in span{color:#5b6b78;font-weight:400}
+.rh-in input{border:0;outline:0;font:400 17px Ruda,Arial,sans-serif;padding:10px 6px;width:100%;min-width:0;background:transparent;color:var(--tekst)}
+.rh-kaarten{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.rh-kaart{border:1px solid var(--lijn);border-top:5px solid var(--mint);border-radius:6px;padding:14px}
+.rh-kaart h2{font-size:18px}
+.rh-kaart .rh-bedrag{font:700 26px "League Spartan",Arial,sans-serif;color:var(--navy);margin:0 0 8px}
+.rh-kaart .rh-bedrag span{display:block;font:400 13px Ruda,Arial,sans-serif;color:#5b6b78}
+.rh-kaart p{font-size:14px;margin:0 0 10px}
+.rh-kaart dl{margin:0;font-size:13px;display:grid;grid-template-columns:1fr auto;gap:2px 8px}
+.rh-kaart dd{margin:0;font-weight:700;text-align:right;color:var(--navy)}
+.rh-fout{color:#a3112a;font-weight:700}
+.rh-let{font-size:13px;color:#5b6b78;background:#fff8e6;border-left:4px solid #e0b100;padding:10px 12px;margin:6px 0 16px}
+.rh-contact{background:var(--navy);color:#fff;border-radius:6px;padding:16px}
+.rh-contact:empty{display:none}
+.rh-contact p{margin:0 0 10px}
+.rh-knoppen,.ad-knoppen{display:flex;flex-wrap:wrap;gap:8px}
+.rh-knop,.ad-knop{display:inline-flex;align-items:center;min-height:42px;padding:8px 16px;border-radius:4px;background:var(--mint);color:var(--navy);font-weight:700;text-decoration:none}
+.rh-l,.ad-l{background:#fff}
+.rh-bron{font-size:12px;color:#5b6b78;margin:12px 0 0;text-align:right}
+@media (max-width:640px){.rh-form,.rh-kaarten{grid-template-columns:1fr}}
+/* adviseurspagina */
+.ad-kop{background:#fff;border-bottom:4px solid var(--mint)}
+.ad-in{max-width:1100px;margin:0 auto;padding:16px 18px;display:flex;align-items:center;gap:18px}
+.ad-logo{max-height:70px;max-width:240px;object-fit:contain}
+.ad-naam{display:flex;flex-direction:column;color:var(--navy);font-size:20px}.ad-naam span{font-size:15px;color:#5b6b78}
+.ad{max-width:1100px;margin:0 auto;padding:24px 18px 30px}
+.ad-intro{background:var(--navy);color:#fff;border-radius:6px;padding:26px 24px;margin-bottom:26px}
+.ad-intro h1{color:#fff;font-size:clamp(26px,4vw,38px)}
+.ad-intro p{max-width:760px;margin:0 0 16px}
+.ad h2{font-size:24px}
+.ad-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:16px;margin-bottom:28px}
+.ad-kaart{display:flex;flex-direction:column;border:1px solid var(--lijn);border-radius:6px;overflow:hidden;text-decoration:none;color:var(--tekst);background:#fff;transition:box-shadow .15s}
+.ad-kaart:hover,.ad-kaart:focus{box-shadow:0 4px 16px rgba(35,71,101,.18)}
+.ad-kaart img{width:100%;height:150px;object-fit:cover;display:block}
+.ad-sk{font:700 12px Ruda,Arial,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:#3f8b67;margin:12px 14px 4px}
+.ad-kaart h3{font-size:18px;margin:0 14px 6px}
+.ad-kaart p{font-size:14px;margin:0 14px 14px}
+.ad-rek{background:var(--licht);border-radius:6px;padding:20px}
+.ad-rek .ad-knop{background:var(--navy);color:#fff}
+.ad-voet{max-width:1100px;margin:0 auto;padding:10px 18px 30px;font-size:13px;color:#5b6b78}

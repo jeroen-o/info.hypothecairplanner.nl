@@ -16,6 +16,7 @@ MENU = [
     ('Home', './', []),
     ('Consumenten marketing met eigen naam en logo', 'consumenten-marketing.html', []),
     ('Brochures met eigen naam en logo', 'brochures.html', []),
+    ('Marketingstudio', 'marketingstudio.html', []),
     ('Materialen', 'materialen.html', []),
     ('Masterclasses', 'masterclasses.html', []),
     ('Branchenieuws', 'branchenieuws.html', []),
@@ -115,7 +116,7 @@ def pagina(pad, titel, oms, actief, sub, items, inhoud, extra_kop='', scripts=''
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;700&family=Ruda:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{pre}assets/style.css?v=20261217mq">
-<link rel="stylesheet" href="{pre}assets/info.css?v=19">
+<link rel="stylesheet" href="{pre}assets/info.css?v=20">
 <link rel="canonical" href="{canon}">
 <meta name="theme-color" content="#234765">
 <meta property="og:type" content="website">
@@ -160,7 +161,7 @@ def sitemap():
     nieuw, urls = {}, []
     for f in sorted(glob.glob(os.path.join(R, '*.html')) + glob.glob(os.path.join(R, 'deel', '*.html'))):
         rel = os.path.relpath(f, R)
-        if rel in ('marketing-materialen.html', 'nvhp-nieuws.html'): continue
+        if rel in ('marketing-materialen.html', 'nvhp-nieuws.html', 'rekenhulp.html', 'adviseur.html'): continue
         t = open(f, encoding='utf-8').read()
         if 'noindex' in t[:3000]: continue
         u = SITE + ('' if rel == 'index.html' else rel)
@@ -203,7 +204,7 @@ if __name__ == '__main__':
     import importlib.util, sys
     sys.path.insert(0, os.path.join(R, 'tools'))
     vervang_kop('consumenten-marketing.html', 'Materialen', 'Consumenten marketing met eigen naam en logo', [('Materialen', 'materialen.html'), ('Consumenten marketing met eigen naam en logo', None)])
-    for mod in ('masterclasses', 'brochures', 'materialen', 'nieuws', 'home'):
+    for mod in ('masterclasses', 'brochures', 'materialen', 'nieuws', 'studio', 'home'):
         if os.path.exists(os.path.join(R, 'tools', mod + '.py')):
             importlib.import_module(mod).bouw()
     # favicon-links in de handgemaakte pagina's (Consumenten Marketing, deelpagina's)
