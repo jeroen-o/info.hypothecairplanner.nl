@@ -91,7 +91,7 @@ def pagina(pad, titel, oms, actief, sub, items, inhoud, extra_kop='', scripts=''
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;700&family=Ruda:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{pre}assets/style.css?v=20261217mq">
-<link rel="stylesheet" href="{pre}assets/info.css?v=5">
+<link rel="stylesheet" href="{pre}assets/info.css?v=6">
 <link rel="canonical" href="{canon}">
 <meta name="theme-color" content="#234765">
 <meta property="og:type" content="website">

@@ -88,3 +88,12 @@
   .site-head .terug-nav{margin-top:4px;width:100%}
   .btn-terug{width:100%;justify-content:center}
 }
+/* kleine schermen (320–380 px) */
+.crumbs-in{display:flex;flex-wrap:wrap;align-items:center;row-gap:2px}
+.mat-grid{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
+.br-weg{padding:6px 2px;min-height:32px}
+@media (max-width:480px){
+  .mat-tegel{padding:22px 20px 24px;min-height:0}
+  .mk-fmt{flex-wrap:wrap;width:100%}
+  .mk-fmt select{max-width:100%;width:100%}
+}
