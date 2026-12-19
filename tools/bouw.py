@@ -42,6 +42,7 @@ def header(actief, sub=None, pre=''):
         else:
             ico = '<svg class="hm-ico" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h5v-6h3v6h5V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>' if naam == 'Home' else ''
             li.append('<li><a href="%s"%s>%s%s</a></li>' % (e(url(u, pre)), a, ico, e(naam)))
+    hier = next((naam for naam, u, kids in MENU if naam == (sub or actief)), '')
     return f'''<header class="site-head">
   <div class="head-in">
     <a class="logo" href="{pre or './'}" aria-label="NVHP – startpagina info.hypothecairplanner.nl"><img src="{pre}assets/img/nvhp-logo.png?v=2" alt="NVHP – Nederlandse Vereniging van Hypothecair Planners. Voor een hypotheek die klopt" width="1280" height="857"></a>
@@ -49,7 +50,11 @@ def header(actief, sub=None, pre=''):
       <div class="terug-nav"><a class="btn-terug" href="{N}/adviseur"><svg width="8" height="14" viewBox="0 0 8 14" aria-hidden="true"><path d="M7 1L1 7l6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Terug naar Hypothecairplanner.nl</a></div>
     </div>
   </div>
-  <nav class="info-nav" aria-label="Hoofdmenu"><ul>{''.join(li)}</ul></nav>
+  <nav class="info-nav" id="info-nav" aria-label="Hoofdmenu">
+    <button type="button" class="nav-knop" aria-expanded="false" aria-controls="hoofdmenu"><span class="nav-burger" aria-hidden="true"><i></i><i></i><i></i></span><span class="nav-lbl">Menu</span>{f'<span class="nav-hier">{e(hier)}</span>' if hier else ''}</button>
+    <ul id="hoofdmenu">{''.join(li)}</ul>
+  </nav>
+  <script>(function(){{var n=document.getElementById('info-nav'),k=n.querySelector('.nav-knop');n.classList.add('dicht');k.addEventListener('click',function(){{var o=n.classList.toggle('open');k.setAttribute('aria-expanded',o)}});document.addEventListener('keydown',function(e){{if(e.key==='Escape'&&n.classList.contains('open')){{n.classList.remove('open');k.setAttribute('aria-expanded','false');k.focus()}}}})}})();</script>
 </header>'''
 
 def crumbs(items, pre=''):
@@ -124,7 +129,7 @@ def pagina(pad, titel, oms, actief, sub, items, inhoud, extra_kop='', scripts=''
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;700&family=Ruda:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{pre}assets/style.css?v=20261217mq">
-<link rel="stylesheet" href="{pre}assets/info.css?v=22">
+<link rel="stylesheet" href="{pre}assets/info.css?v=23">
 <link rel="canonical" href="{canon}">
 <meta name="theme-color" content="#234765">
 <meta property="og:type" content="website">

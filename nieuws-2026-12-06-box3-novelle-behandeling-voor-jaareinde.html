@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;700&family=Ruda:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css?v=20261217mq">
-<link rel="stylesheet" href="assets/info.css?v=22">
+<link rel="stylesheet" href="assets/info.css?v=23">
 <link rel="canonical" href="https://info.hypothecairplanner.nl/nieuws-2026-12-06-box3-novelle-behandeling-voor-jaareinde.html">
 <meta name="theme-color" content="#234765">
 <meta property="og:type" content="website">
@@ -43,7 +43,11 @@
       <div class="terug-nav"><a class="btn-terug" href="https://www.hypothecairplanner.nl/adviseur"><svg width="8" height="14" viewBox="0 0 8 14" aria-hidden="true"><path d="M7 1L1 7l6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Terug naar Hypothecairplanner.nl</a></div>
     </div>
   </div>
-  <nav class="info-nav" aria-label="Hoofdmenu"><ul><li><a href="./"><svg class="hm-ico" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h5v-6h3v6h5V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Home</a></li><li><a href="consumenten-marketing.html">Consumenten marketing met eigen naam en logo</a></li><li><a href="brochures.html">Brochures met eigen naam en logo</a></li><li><a href="marketingstudio.html">Marketingstudio</a></li><li><a href="materialen.html">Materialen</a></li><li><a href="branchenieuws.html" class="active" aria-current="page">Branchenieuws</a></li></ul></nav>
+  <nav class="info-nav" id="info-nav" aria-label="Hoofdmenu">
+    <button type="button" class="nav-knop" aria-expanded="false" aria-controls="hoofdmenu"><span class="nav-burger" aria-hidden="true"><i></i><i></i><i></i></span><span class="nav-lbl">Menu</span><span class="nav-hier">Branchenieuws</span></button>
+    <ul id="hoofdmenu"><li><a href="./"><svg class="hm-ico" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h5v-6h3v6h5V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Home</a></li><li><a href="consumenten-marketing.html">Consumenten marketing met eigen naam en logo</a></li><li><a href="brochures.html">Brochures met eigen naam en logo</a></li><li><a href="marketingstudio.html">Marketingstudio</a></li><li><a href="materialen.html">Materialen</a></li><li><a href="branchenieuws.html" class="active" aria-current="page">Branchenieuws</a></li></ul>
+  </nav>
+  <script>(function(){var n=document.getElementById('info-nav'),k=n.querySelector('.nav-knop');n.classList.add('dicht');k.addEventListener('click',function(){var o=n.classList.toggle('open');k.setAttribute('aria-expanded',o)});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){n.classList.remove('open');k.setAttribute('aria-expanded','false');k.focus()}})})();</script>
 </header>
 <!--/kop-->
 <main id="inhoud">
