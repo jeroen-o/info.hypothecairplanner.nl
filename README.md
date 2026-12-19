@@ -2,7 +2,7 @@
 
 Materialen voor de Hypothecair Planner, in de huisstijl van hypothecairplanner.nl (GitHub Pages).
 
-- `index.html` – Consumenten Marketing (deelberichten en -afbeeldingen), deelpagina's in `deel/`
+- `index.html`: startpagina (gebouwd door `tools/home.py`). Consumenten Marketing staat in `consumenten-marketing.html`; `marketing-materialen.html` stuurt daarheen door.
 - `brochures.html` – NVHP-brochures, ook als persoonlijke PDF (naam, logo, foto, contact) via `assets/brochure.js` + pdf-lib (lokaal in `assets/vendor/`)
 - `materialen.html` – overzicht materialen
 - `nvhp-nieuws.html` + `nieuws-*.html` – NVHP-nieuws, uit `nieuws/artikelen.json` (kopie uit de repo finrecht)

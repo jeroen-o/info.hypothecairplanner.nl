@@ -13,7 +13,8 @@ SITE = 'https://info.hypothecairplanner.nl/'
 # (naam, url, submenu)  – eigen pagina's als relatieve url
 # Alleen pagina's die op info.hypothecairplanner.nl zelf staan
 MENU = [
-    ('Consumenten Marketing', './', []),
+    ('Home', './', []),
+    ('Consumenten Marketing', 'consumenten-marketing.html', []),
     ('Brochures', 'brochures.html', []),
     ('Materialen', 'materialen.html', []),
     ('Masterclasses', 'masterclasses.html', []),
@@ -37,7 +38,8 @@ def header(actief, sub=None, pre=''):
             s = ''.join('<li><a href="%s"%s>%s</a></li>' % (e(url(ku, pre)), ' class="active" aria-current="page"' if (naam == actief and kn == sub) else '', e(kn)) for kn, ku in kids)
             li.append('<li class="has-sub"><a href="%s"%s>%s</a><ul class="sub" aria-label="%s">%s</ul></li>' % (e(url(u, pre)), a, e(naam), e(naam), s))
         else:
-            li.append('<li><a href="%s"%s>%s</a></li>' % (e(url(u, pre)), a, e(naam)))
+            ico = '<svg class="hm-ico" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h5v-6h3v6h5V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>' if naam == 'Home' else ''
+            li.append('<li><a href="%s"%s>%s%s</a></li>' % (e(url(u, pre)), a, ico, e(naam)))
     return f'''<header class="site-head">
   <div class="head-in">
     <a class="logo" href="{pre or './'}" aria-label="NVHP – startpagina info.hypothecairplanner.nl"><img src="{pre}assets/img/nvhp-logo.png?v=2" alt="NVHP – Nederlandse Vereniging van Hypothecair Planners. Voor een hypotheek die klopt" width="1280" height="857"></a>
@@ -64,7 +66,7 @@ def footer(pre=''):
     return f.replace('src="assets/', 'src="' + pre + 'assets/')
 
 def pagina(pad, titel, oms, actief, sub, items, inhoud, extra_kop='', scripts='', pre='', og=None):
-    canon = SITE + pad
+    canon = SITE + ('' if pad == 'index.html' else pad)
     og = dict(og or {'kicker': 'NVHP', 'titel': titel})
     og.setdefault('naam', re.sub(r'\.html$', '', pad).replace('/', '-'))
     OG.append(og)
@@ -87,7 +89,7 @@ def pagina(pad, titel, oms, actief, sub, items, inhoud, extra_kop='', scripts=''
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;700&family=Ruda:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{pre}assets/style.css?v=20261217mq">
-<link rel="stylesheet" href="{pre}assets/info.css?v=11">
+<link rel="stylesheet" href="{pre}assets/info.css?v=12">
 <link rel="canonical" href="{canon}">
 <meta name="theme-color" content="#234765">
 <meta property="og:type" content="website">
@@ -136,7 +138,7 @@ def sitemap():
         t = open(f, encoding='utf-8').read()
         if 'noindex' in t[:3000]: continue
         u = SITE + ('' if rel == 'index.html' else rel)
-        prio = '1.0' if rel in ('index.html', 'masterclasses.html', 'brochures.html') else ('0.5' if rel.startswith(('nieuws-', 'deel/')) else '0.8')
+        prio = '1.0' if rel in ('index.html', 'consumenten-marketing.html', 'masterclasses.html', 'brochures.html') else ('0.5' if rel.startswith(('nieuws-', 'deel/')) else '0.8')
         h = hashlib.md5(t.encode()).hexdigest()
         lm = oud[rel][1] if rel in oud and oud[rel][0] == h else dt.date.today().isoformat()
         nieuw[rel] = [h, lm]
@@ -151,7 +153,8 @@ def sitemap():
 ## Pagina's
 - [Masterclasses]({SITE}masterclasses.html): agenda, aanbod, docenten en veelgestelde vragen over de NVHP-masterclasses (permanente educatie, ook voor niet-leden).
 - [Brochures]({SITE}brochures.html): NVHP-brochures voor consumenten, te personaliseren met gegevens van de adviseur.
-- [Consumenten Marketing]({SITE}): kant-en-klare berichten en afbeeldingen om te delen met klanten.
+- [Startpagina]({SITE}): overzicht van alle materialen en informatie.
+- [Consumenten Marketing]({SITE}consumenten-marketing.html): kant-en-klare berichten en afbeeldingen om te delen met klanten.
 - [Materialen]({SITE}materialen.html): overzicht van materialen voor leden.
 - [NVHP-nieuws]({SITE}nvhp-nieuws.html): actualiteiten voor hypotheekadviseurs.
 
@@ -173,19 +176,19 @@ def vervang_kop(pad, actief, sub, items, pre=''):
 if __name__ == '__main__':
     import importlib.util, sys
     sys.path.insert(0, os.path.join(R, 'tools'))
-    vervang_kop('index.html', 'Materialen', 'Consumenten Marketing', [('Materialen', 'materialen.html'), ('Consumenten Marketing', None)])
-    for mod in ('masterclasses', 'brochures', 'materialen', 'nieuws'):
+    vervang_kop('consumenten-marketing.html', 'Materialen', 'Consumenten Marketing', [('Materialen', 'materialen.html'), ('Consumenten Marketing', None)])
+    for mod in ('masterclasses', 'brochures', 'materialen', 'nieuws', 'home'):
         if os.path.exists(os.path.join(R, 'tools', mod + '.py')):
             importlib.import_module(mod).bouw()
     # favicon-links in de handgemaakte pagina's (Consumenten Marketing, deelpagina's)
     import glob
-    for f in ['index.html', 'marketing-materialen.html'] + glob.glob(os.path.join(R, 'deel', '*.html')):
+    for f in ['consumenten-marketing.html', 'marketing-materialen.html'] + glob.glob(os.path.join(R, 'deel', '*.html')):
         p = os.path.join(R, f); s = open(p, encoding='utf-8').read()
         s2 = s.replace('<link rel="icon" href="https://www.hypothecairplanner.nl/favicon.ico">', ICONS)
         if '/favicon.ico' not in s2: s2 = s2.replace('</title>', '</title>\n' + ICONS, 1)
         if s2 != s: open(p, 'w', encoding='utf-8').write(s2)
     # masterclassbanner ook op Consumenten Marketing
-    p = os.path.join(R, 'index.html'); s = open(p, encoding='utf-8').read()
+    p = os.path.join(R, 'consumenten-marketing.html'); s = open(p, encoding='utf-8').read()
     s = re.sub(r'<script src="assets/mc-banner-data\.js[^"]*"></script>\n<script src="assets/mc-banner\.js[^"]*"></script>\n', '', s)
     s = s.replace('</body>', banner() + '</body>', 1); open(p, 'w', encoding='utf-8').write(s)
     print('sitemap.xml:', sitemap(), "url's")

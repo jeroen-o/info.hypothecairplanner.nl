@@ -134,3 +134,4 @@
   .site-head .terug-nav{width:auto}
   .btn-terug{width:auto;font-size:13px;line-height:1.25;padding:9px 11px;gap:7px;text-align:left}
 }
+.info-nav a{display:flex;align-items:center;gap:7px}.hm-ico{flex:none;margin-top:-2px}

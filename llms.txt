@@ -5,7 +5,8 @@
 ## Pagina's
 - [Masterclasses](https://info.hypothecairplanner.nl/masterclasses.html): agenda, aanbod, docenten en veelgestelde vragen over de NVHP-masterclasses (permanente educatie, ook voor niet-leden).
 - [Brochures](https://info.hypothecairplanner.nl/brochures.html): NVHP-brochures voor consumenten, te personaliseren met gegevens van de adviseur.
-- [Consumenten Marketing](https://info.hypothecairplanner.nl/): kant-en-klare berichten en afbeeldingen om te delen met klanten.
+- [Startpagina](https://info.hypothecairplanner.nl/): overzicht van alle materialen en informatie.
+- [Consumenten Marketing](https://info.hypothecairplanner.nl/consumenten-marketing.html): kant-en-klare berichten en afbeeldingen om te delen met klanten.
 - [Materialen](https://info.hypothecairplanner.nl/materialen.html): overzicht van materialen voor leden.
 - [NVHP-nieuws](https://info.hypothecairplanner.nl/nvhp-nieuws.html): actualiteiten voor hypotheekadviseurs.
 
