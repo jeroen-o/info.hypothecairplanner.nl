@@ -115,7 +115,7 @@ def pagina(pad, titel, oms, actief, sub, items, inhoud, extra_kop='', scripts=''
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;700&family=Ruda:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{pre}assets/style.css?v=20261217mq">
-<link rel="stylesheet" href="{pre}assets/info.css?v=18">
+<link rel="stylesheet" href="{pre}assets/info.css?v=19">
 <link rel="canonical" href="{canon}">
 <meta name="theme-color" content="#234765">
 <meta property="og:type" content="website">
@@ -219,7 +219,7 @@ if __name__ == '__main__':
     s = s.replace('</body>', banner() + '</body>', 1); open(p, 'w', encoding='utf-8').write(s)
     # footer van Consumenten Marketing (handgemaakte pagina) gelijk trekken
     p = os.path.join(R, 'consumenten-marketing.html'); s = open(p, encoding='utf-8').read()
-    s = re.sub(r'<footer class="site-foot">.*?</footer>', lambda m: footer().strip(), s, count=1, flags=re.S); open(p, 'w', encoding='utf-8').write(s)
+    s = re.sub(r'(?:<div class="slogan-wrap">.*?</div></div></div>\s*)?<footer class="site-foot">.*?</footer>', lambda m: footer().strip(), s, count=1, flags=re.S); open(p, 'w', encoding='utf-8').write(s)
     print('sitemap.xml:', sitemap(), "url's")
     import bouw as _b  # de modules gebruiken deze instantie
     json.dump(_b.OG, open(os.path.join(R, 'tools/og.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

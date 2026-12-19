@@ -182,3 +182,6 @@
 .pag-h1{overflow-wrap:anywhere;hyphens:auto}
 @media (max-width:600px){.pag-h1{font-size:24px}}
 @media (max-width:600px){.info-nav li{max-width:100%}.info-nav a{white-space:normal;text-align:center}}
+/* slogan boven de footer op elke pagina */
+.slogan-wrap{padding:8px 0 34px;background:#fff}
+.slogan-wrap .slogan{margin:0}
