@@ -97,3 +97,12 @@
   .mk-fmt{flex-wrap:wrap;width:100%}
   .mk-fmt select{max-width:100%;width:100%}
 }
+/* kop: alleen logo + terugknop */
+.site-head .head-in{flex-wrap:nowrap}
+.site-head .head-r{display:flex!important;flex:1;flex-direction:row;justify-content:flex-end;align-items:center;flex-basis:auto;padding:0}
+.site-head .terug-nav{margin:0;flex-basis:auto;width:auto}
+@media (max-width:600px){
+  .site-head .head-in{flex-wrap:wrap}
+  .site-head .head-r{flex-basis:100%;justify-content:stretch;padding:8px 0 4px}
+  .site-head .terug-nav{width:100%}
+}
