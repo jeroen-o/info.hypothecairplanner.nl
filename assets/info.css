@@ -265,3 +265,5 @@
   .info-nav a,.info-nav li:first-child a{display:flex;justify-content:flex-start;text-align:left;white-space:normal;padding:14px 18px 14px 15px;font-size:15.5px;border-bottom:1px solid rgba(255,255,255,.08);border-left:3px solid transparent}
   .info-nav a.active{border-bottom-color:rgba(255,255,255,.08);border-left-color:var(--mint);background:rgba(255,255,255,.07)}
 }
+@media (max-width:760px){.site-head .head-in{padding:12px 12px 10px}.site-head .head-r{min-width:0;flex:1 1 auto;display:flex;justify-content:flex-end}.btn-terug{white-space:normal}}
+@media (max-width:360px){.site-head .logo img{width:96px}.btn-terug{font-size:12.5px;padding:8px 10px}}
