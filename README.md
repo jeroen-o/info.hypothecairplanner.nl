@@ -5,7 +5,7 @@ Materialen voor de Hypothecair Planner, in de huisstijl van hypothecairplanner.n
 - `index.html`: startpagina (gebouwd door `tools/home.py`). Consumenten Marketing staat in `consumenten-marketing.html`; `marketing-materialen.html` stuurt daarheen door.
 - `brochures.html` – NVHP-brochures, ook als persoonlijke PDF (naam, logo, foto, contact) via `assets/brochure.js` + pdf-lib (lokaal in `assets/vendor/`)
 - `materialen.html` – overzicht materialen
-- `nvhp-nieuws.html` + `nieuws-*.html` – NVHP-nieuws, uit `nieuws/artikelen.json` (kopie uit de repo finrecht)
+- `branchenieuws.html` + `nieuws-*.html` – Branchenieuws (oud adres `nvhp-nieuws.html` stuurt door), uit `nieuws/artikelen.json` (kopie uit de repo finrecht)
 
 Header, menu en footer: `python3 tools/bouw.py` (bouwt ook brochures, materialen en nieuws). Vereist `pdfinfo`/`pdftoppm` en Pillow.
 Het adviseursprofiel wordt alleen in de browser bewaard (localStorage) en gedeeld tussen Consumenten Marketing en Brochures.

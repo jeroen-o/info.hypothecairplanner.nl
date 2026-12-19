@@ -8,7 +8,7 @@
 - [Startpagina](https://info.hypothecairplanner.nl/): overzicht van alle materialen en informatie.
 - [Consumenten Marketing](https://info.hypothecairplanner.nl/consumenten-marketing.html): kant-en-klare berichten en afbeeldingen om te delen met klanten.
 - [Materialen](https://info.hypothecairplanner.nl/materialen.html): overzicht van materialen voor leden.
-- [NVHP-nieuws](https://info.hypothecairplanner.nl/nvhp-nieuws.html): actualiteiten voor hypotheekadviseurs.
+- [Branchenieuws](https://info.hypothecairplanner.nl/branchenieuws.html): wekelijks actueel nieuws uit de branche voor hypotheekadviseurs.
 
 ## Over
 - Hoofdsite: https://www.hypothecairplanner.nl/

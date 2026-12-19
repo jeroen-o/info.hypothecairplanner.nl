@@ -9,7 +9,7 @@ TEGELS = [
     ('Consumenten Marketing', 'consumenten-marketing.html', 'Kant-en-klare berichten en afbeeldingen bij de NVHP-brochures en -thema’s. Vul één keer je gegevens in en deel direct via WhatsApp, e-mail, LinkedIn, Facebook of Instagram.', 'Berichten maken'),
     ('Brochures', 'brochures.html', 'De NVHP-brochures voor je klanten over onder meer aflossen, scheiden, schenken en funderingsrisico. Download het origineel of maak een persoonlijke PDF met je naam, logo, foto en contactgegevens.', 'Naar de brochures'),
     ('Masterclasses', 'masterclasses.html', 'Agenda en aanbod van de NVHP-masterclasses: PE-punten, docenten, locaties en prijzen. Dagelijks bijgewerkt en ook toegankelijk voor adviseurs die (nog) geen lid zijn.', 'Bekijk de agenda'),
-    ('NVHP-nieuws', 'nvhp-nieuws.html', 'Wekelijks de belangrijkste ontwikkelingen voor hypotheekadviseurs: wet- en regelgeving, toezicht, Kifid, NHG en de woningmarkt, kort samengevat.', 'Lees het nieuws'),
+    ('Branchenieuws', 'branchenieuws.html', 'Wekelijks de belangrijkste ontwikkelingen voor hypotheekadviseurs: wet- en regelgeving, toezicht, Kifid, NHG en de woningmarkt, kort samengevat.', 'Lees het nieuws'),
     ('Materialen', 'materialen.html', 'Alle materialen die de NVHP voor haar leden beschikbaar stelt op één plek: brochures, promotiematerialen, logo’s, de Marketing Generator en de wettenbundel.', 'Alle materialen'),
 ]
 
@@ -40,7 +40,7 @@ def bouw():
 <p>Praktische hulpmiddelen van de Nederlandse Vereniging van Hypothecair Planners: materialen om met je klanten te delen, persoonlijke brochures, de agenda van de masterclasses en het laatste nieuws uit de branche.</p>
 <p>Alles werkt in je browser. Je gegevens blijven op je eigen apparaat.</p></div>
 <div class="mat-grid hm-grid">{tegels}</div>
-{f'<h2 class="sec-title hm-kop">Laatste nieuws</h2><ul class="hm-nieuws">{nw}</ul><p><a class="btn-mint" href="nvhp-nieuws.html">Al het NVHP-nieuws{CHEV}</a></p>' if nw else ''}
+{f'<h2 class="sec-title hm-kop">Laatste nieuws</h2><ul class="hm-nieuws">{nw}</ul><p><a class="btn-mint" href="branchenieuws.html">Al het branchenieuws{CHEV}</a></p>' if nw else ''}
 </div></section>'''
     extra = '''<style>
 .hm-tegel h2 a{color:inherit;text-decoration:none}.hm-tegel h2 a::after{content:"";position:absolute;inset:0}.hm-tegel{position:relative}
@@ -55,4 +55,4 @@ def bouw():
     pagina('index.html', 'Hulpmiddelen voor de Hypothecair Planner',
            'Consumentenmarketing, persoonlijke brochures, de masterclassagenda en het laatste nieuws voor hypotheekadviseurs, van de Nederlandse Vereniging van Hypothecair Planners.',
            'Home', None, [], inhoud, extra_kop=extra,
-           og={'kicker': 'NVHP', 'titel': 'Hulpmiddelen voor de Hypothecair Planner', 'sub': 'Consumenten Marketing · Brochures · Masterclasses · Nieuws', 'naam': 'home'})
+           og={'kicker': 'NVHP', 'titel': 'Hulpmiddelen voor de Hypothecair Planner', 'sub': 'Consumenten Marketing · Brochures · Masterclasses · Branchenieuws', 'naam': 'home'})

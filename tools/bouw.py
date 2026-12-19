@@ -18,7 +18,7 @@ MENU = [
     ('Brochures', 'brochures.html', []),
     ('Materialen', 'materialen.html', []),
     ('Masterclasses', 'masterclasses.html', []),
-    ('NVHP-nieuws', 'nvhp-nieuws.html', []),
+    ('Branchenieuws', 'branchenieuws.html', []),
 ]
 
 ICONS = ('<link rel="icon" href="/favicon.ico" sizes="any">\n<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">\n'
@@ -134,7 +134,7 @@ def sitemap():
     nieuw, urls = {}, []
     for f in sorted(glob.glob(os.path.join(R, '*.html')) + glob.glob(os.path.join(R, 'deel', '*.html'))):
         rel = os.path.relpath(f, R)
-        if rel == 'marketing-materialen.html': continue
+        if rel in ('marketing-materialen.html', 'nvhp-nieuws.html'): continue
         t = open(f, encoding='utf-8').read()
         if 'noindex' in t[:3000]: continue
         u = SITE + ('' if rel == 'index.html' else rel)
@@ -156,7 +156,7 @@ def sitemap():
 - [Startpagina]({SITE}): overzicht van alle materialen en informatie.
 - [Consumenten Marketing]({SITE}consumenten-marketing.html): kant-en-klare berichten en afbeeldingen om te delen met klanten.
 - [Materialen]({SITE}materialen.html): overzicht van materialen voor leden.
-- [NVHP-nieuws]({SITE}nvhp-nieuws.html): actualiteiten voor hypotheekadviseurs.
+- [Branchenieuws]({SITE}branchenieuws.html): wekelijks actueel nieuws uit de branche voor hypotheekadviseurs.
 
 ## Over
 - Hoofdsite: {N}/
