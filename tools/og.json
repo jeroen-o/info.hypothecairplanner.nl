@@ -347,6 +347,24 @@
   "naam": "marketingstudio"
  },
  {
+  "naam": "rekenhulp",
+  "kicker": "Rekenhulp",
+  "titel": "Wat kost een hypotheek per maand?",
+  "sub": "Annuïtair, lineair en aflossingsvrij vergeleken"
+ },
+ {
+  "naam": "adviseur",
+  "kicker": "Je hypotheekadviseur",
+  "titel": "Alles over je hypotheek, op één plek",
+  "sub": "Brochures en uitleg van de NVHP, met de contactgegevens van je adviseur"
+ },
+ {
+  "naam": "consumenten-marketing",
+  "kicker": "Consumenten marketing",
+  "titel": "Consumenten marketing met eigen naam en logo",
+  "sub": "Kant-en-klare berichten en afbeeldingen bij de NVHP-brochures en -thema’s"
+ },
+ {
   "kicker": "NVHP",
   "titel": "Marketing voor de Hypothecair Planner",
   "sub": "Consumentenmarketing · Brochures · Marketingstudio · Masterclasses · Branchenieuws",

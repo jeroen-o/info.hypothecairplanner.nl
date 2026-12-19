@@ -229,3 +229,12 @@
 .nw-cons-t{background:#eef3f6;border-radius:6px;padding:12px 14px;margin:0 0 12px}
 .nw-cons-t p{margin:0 0 6px}
 .nw-cons-k{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+/* deelbalk op elke pagina */
+.deelbalk-wrap{background:#fff;padding:10px 0 18px}
+.deelbalk{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;border-top:1px solid #dde5ea;padding-top:18px}
+.deelbalk-t{margin:0;font:700 14px var(--body);color:var(--navy)}
+.deelbalk-k{display:flex;flex-wrap:wrap;gap:8px}
+.deelbalk-k a,.deelbalk-k button{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid #c9d3db;background:#fff;color:var(--navy);font:700 13px var(--body);text-decoration:none;cursor:pointer}
+.deelbalk-k a:hover,.deelbalk-k button:hover{background:#eef3f6}
+.deelbalk-k .db-wa{background:#25d366;border-color:#25d366;color:#fff}
+.deelbalk-k .db-wa:hover{background:#1ebe5b}

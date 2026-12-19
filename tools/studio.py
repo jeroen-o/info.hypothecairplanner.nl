@@ -121,6 +121,10 @@ def bouw():
     pagina('marketingstudio.html', 'Marketingstudio', 'Maak marketingmateriaal met je eigen naam en logo: LinkedIn-carrousel, story, flyer met QR-code, e-mailbanner, nieuwsbriefblok, videoscript, klantbrieven, checklists en een reviewkaartje.',
            'Marketingstudio', None, [('Marketingstudio', None)], inhoud, scripts=scripts,
            og={'kicker': 'Marketingstudio', 'titel': 'Marketingmateriaal met je eigen naam en logo', 'sub': 'Carrousel, story, flyer, e-mailbanner, nieuwsbrief, klantbrieven en checklists'})
+    import bouw as _b
+    _b.OG.append({'naam': 'rekenhulp', 'kicker': 'Rekenhulp', 'titel': 'Wat kost een hypotheek per maand?', 'sub': 'Annuïtair, lineair en aflossingsvrij vergeleken'})
+    _b.OG.append({'naam': 'adviseur', 'kicker': 'Je hypotheekadviseur', 'titel': 'Alles over je hypotheek, op één plek', 'sub': 'Brochures en uitleg van de NVHP, met de contactgegevens van je adviseur'})
+    _b.OG.append({'naam': 'consumenten-marketing', 'kicker': 'Consumenten marketing', 'titel': 'Consumenten marketing met eigen naam en logo', 'sub': 'Kant-en-klare berichten en afbeeldingen bij de NVHP-brochures en -thema’s'})
     bouw_rekenhulp()
     bouw_adviseur(it)
 
@@ -140,6 +144,10 @@ def bouw_rekenhulp():
 <title>Rekenhulp maandlasten hypotheek</title>
 <meta name="description" content="Vergelijk de bruto maandlasten van een annuïteitenhypotheek, lineaire hypotheek en aflossingsvrije hypotheek. Indicatief, geen advies.">
 <meta name="robots" content="noindex,follow">
+<meta property="og:type" content="website"><meta property="og:site_name" content="NVHP"><meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="Wat kost een hypotheek per maand?"><meta property="og:description" content="Vergelijk de bruto maandlasten van een annuïteitenhypotheek, lineaire hypotheek en aflossingsvrije hypotheek. Indicatief, geen advies.">
+<meta property="og:url" content="{SITE}rekenhulp.html"><meta property="og:image" content="{SITE}assets/img/og/rekenhulp.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;700&family=Ruda:wght@400;500;700&display=swap" rel="stylesheet">
@@ -172,8 +180,8 @@ def bouw_adviseur(it):
 <title>Je hypotheekadviseur</title>
 <meta name="description" content="Informatie over hypotheken en wonen van je hypotheekadviseur, met de brochures van de NVHP.">
 <meta name="robots" content="noindex,follow">
-<meta property="og:type" content="website"><meta property="og:title" content="Je hypotheekadviseur"><meta property="og:description" content="Informatie over hypotheken en wonen, met de brochures van de NVHP.">
-<meta property="og:image" content="{SITE}assets/img/og/marketingstudio.jpg">
+<meta property="og:type" content="website"><meta property="og:site_name" content="NVHP"><meta property="og:locale" content="nl_NL"><meta property="og:title" content="Alles over je hypotheek, op één plek"><meta property="og:description" content="Uitleg over hypotheken en wonen, met de brochures van de NVHP en de contactgegevens van je adviseur.">
+<meta property="og:url" content="{SITE}adviseur.html"><meta property="og:image" content="{SITE}assets/img/og/adviseur.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;700&family=Ruda:wght@400;500;700&display=swap" rel="stylesheet">
