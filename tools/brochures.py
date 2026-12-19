@@ -103,4 +103,5 @@ def bouw():
     scripts = ('<script id="br-data" type="application/json">' + json.dumps(data, ensure_ascii=False) + '</script>\n'
                '<script src="assets/vendor/pdf-lib.min.js"></script>\n<script src="assets/brochure.js?v=3"></script>\n')
     pagina('brochures.html', 'Brochures', 'De NVHP-brochures voor je klanten, ook als persoonlijke PDF met je eigen naam, logo, foto en contactgegevens.',
-           'Materialen', 'Brochures', [('Materialen', 'materialen.html'), ('Brochures', None)], inhoud, scripts=scripts)
+           'Materialen', 'Brochures', [('Materialen', 'materialen.html'), ('Brochures', None)], inhoud, scripts=scripts,
+           og={'kicker': 'Brochures', 'titel': 'Deel de NVHP-brochures', 'sub': f'{len(BROCHURES)} brochures · ook als persoonlijke PDF met jouw naam, logo en foto', 'covers': ['brochures/cover/%s.jpg' % s for s, _ in BROCHURES[:3]]})

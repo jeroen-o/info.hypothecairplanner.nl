@@ -23,4 +23,5 @@ def bouw():
 <div class="mat-grid">{''.join(t)}</div>
 </div></section>'''
     pagina('materialen.html', 'Materialen', 'De NVHP stelt haar leden diverse materialen ter beschikking: brochures, consumentenmarketing, promotiematerialen, logo’s en de wettenbundel.',
-           'Materialen', None, [('Materialen', None)], inhoud)
+           'Materialen', None, [('Materialen', None)], inhoud,
+           og={'kicker': 'Materialen', 'titel': 'Materialen voor de Hypothecair Planner', 'sub': 'Brochures, consumentenmarketing, promotiematerialen, logo’s en de wettenbundel'})

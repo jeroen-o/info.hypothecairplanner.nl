@@ -21,13 +21,13 @@ def absoluut(s):
     # relatieve links in artikelteksten verwijzen naar finrecht.nl
     return re.sub(r'href="(?!https?:|mailto:|#|nieuws-|nvhp-nieuws)([^"]+)"', r'href="https://finrecht.nl/\1"', s)
 
-def pagina_nw(titel, oms, fn, body, kruimel):
+def pagina_nw(titel, oms, fn, body, kruimel, og=None):
     body = re.sub(r'(<span class="ico"[^>]*>(?:(?!</span>).)*</span>)\s*(<h2 class="card-t">.*?</h2>)', r'<div class="card-kop">\1\2</div>', body, flags=re.S)
     body = absoluut(body)
     items = [('Publicaties', 'https://www.hypothecairplanner.nl/adviseur/publicaties'), ('NVHP-nieuws', 'nvhp-nieuws.html' if kruimel else None)]
     if kruimel: items.append((kruimel if len(kruimel) < 60 else kruimel[:57] + '…', None))
     pagina(fn, titel, oms, 'Publicaties', 'NVHP-nieuws', items,
-           '<section class="band top"><div class="wrap">\n' + body + '\n</div></section>')
+           '<section class="band top"><div class="wrap">\n' + body + '\n</div></section>', og=og)
 
 ICO_NIEUWS = '<span class="ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 01-2-2z"/><path d="M17 8h3v9a2 2 0 01-2 2"/><path d="M7 9h7M7 12h7M7 15h4"/></svg></span>'
 ICO_CHECK = '<span class="ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>'
@@ -102,7 +102,8 @@ def bouw():
     <div class="card">{ICO_LINK}<h2 class="card-t">Bronnen</h2><ul class="bron-lijst">{bronnen}</ul>{VERANTWOORDING}</div>
     <div class="card"><h2 class="card-t">Meer NVHP Nieuws</h2><ul class="bron-lijst">{gerel_html}</ul></div>
     {DEEL_JS}'''
-        pagina_nw(a['titel'] + " – NVHP-nieuws", kaal(a['lead'])[:300], fn, body, a['titel'])
+        pagina_nw(a['titel'] + " – NVHP-nieuws", kaal(a['lead'])[:300], fn, body, a['titel'],
+                  og={'kicker': a['categorie'] + ' · ' + datum_nl(a['datum']), 'titel': a['titel'], 'sub': 'NVHP-nieuws'})
 
     # ---- overzicht: per week (op publicatiedatum), nieuwste week eerst ----
     def weekbereik(j, w):
@@ -168,7 +169,8 @@ def bouw():
     {DEEL_JS}'''
     pagina_nw('NVHP-nieuws',
            'Wekelijks actueel nieuws voor de Hypothecair Planner: NVHP-standpunten, branchenieuws, Kennisgroepen Belastingdienst en praktijktips.',
-           'nvhp-nieuws.html', body, None)
+           'nvhp-nieuws.html', body, None,
+              og={'kicker': 'NVHP-nieuws', 'titel': 'Elke week het nieuws voor de Hypothecair Planner', 'sub': 'NVHP-standpunten, branchenieuws, fiscale standpunten en praktijktips'})
 
     # ---- verweesde artikelpagina's opruimen ----
     geldig = {f"nieuws-{a['slug']}.html" for a in arts}

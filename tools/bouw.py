@@ -34,6 +34,10 @@ MENU = [
     ('Contact', N + '/adviseur/contact', []),
 ]
 
+ICONS = ('<link rel="icon" href="/favicon.ico" sizes="any">\n<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">\n'
+         '<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n<link rel="manifest" href="/site.webmanifest">')
+OG = []  # deelafbeeldingen, verwerkt door tools/og.js
+
 def e(s): return html.escape(s, quote=True)
 
 def url(u, pre):
@@ -78,8 +82,12 @@ def footer(pre=''):
     f = open(os.path.join(R, 'tools/footer.html'), encoding='utf-8').read()
     return f.replace('src="assets/', 'src="' + pre + 'assets/')
 
-def pagina(pad, titel, oms, actief, sub, items, inhoud, extra_kop='', scripts='', pre=''):
+def pagina(pad, titel, oms, actief, sub, items, inhoud, extra_kop='', scripts='', pre='', og=None):
     canon = SITE + pad
+    og = dict(og or {'kicker': 'NVHP', 'titel': titel})
+    og.setdefault('naam', re.sub(r'\.html$', '', pad).replace('/', '-'))
+    OG.append(og)
+    img = SITE + 'assets/img/og/' + og['naam'] + '.jpg'
     s = f'''<!DOCTYPE html>
 <html lang="nl">
 <head>
@@ -87,7 +95,7 @@ def pagina(pad, titel, oms, actief, sub, items, inhoud, extra_kop='', scripts=''
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(titel)} | NVHP</title>
 <meta name="description" content="{e(oms)}">
-<link rel="icon" href="https://www.hypothecairplanner.nl/favicon.ico">
+{ICONS}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;700&family=Ruda:wght@400;500;700&display=swap" rel="stylesheet">
@@ -101,7 +109,14 @@ def pagina(pad, titel, oms, actief, sub, items, inhoud, extra_kop='', scripts=''
 <meta property="og:title" content="{e(titel)}">
 <meta property="og:description" content="{e(oms)}">
 <meta property="og:url" content="{canon}">
-<meta property="og:image" content="{SITE}assets/img/og/marketing-materialen.png">
+<meta property="og:image" content="{img}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{e(titel)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(titel)}">
+<meta name="twitter:description" content="{e(oms)}">
+<meta name="twitter:image" content="{img}">
 {extra_kop}</head>
 <body>
 <a class="skip" href="#inhoud">Naar inhoud</a>
@@ -132,3 +147,14 @@ if __name__ == '__main__':
     for mod in ('brochures', 'materialen', 'nieuws'):
         if os.path.exists(os.path.join(R, 'tools', mod + '.py')):
             importlib.import_module(mod).bouw()
+    # favicon-links in de handgemaakte pagina's (Consumenten Marketing, deelpagina's)
+    import glob
+    for f in ['index.html', 'marketing-materialen.html'] + glob.glob(os.path.join(R, 'deel', '*.html')):
+        p = os.path.join(R, f); s = open(p, encoding='utf-8').read()
+        s2 = s.replace('<link rel="icon" href="https://www.hypothecairplanner.nl/favicon.ico">', ICONS)
+        if '/favicon.ico' not in s2: s2 = s2.replace('</title>', '</title>\n' + ICONS, 1)
+        if s2 != s: open(p, 'w', encoding='utf-8').write(s2)
+    import bouw as _b  # de modules gebruiken deze instantie
+    json.dump(_b.OG, open(os.path.join(R, 'tools/og.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    import subprocess
+    subprocess.run(['node', os.path.join(R, 'tools/og.js')], check=True)

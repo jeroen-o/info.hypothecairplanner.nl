@@ -1,0 +1,301 @@
+[
+ {
+  "kicker": "Brochures",
+  "titel": "Deel de NVHP-brochures",
+  "sub": "15 brochures · ook als persoonlijke PDF met jouw naam, logo en foto",
+  "covers": [
+   "brochures/cover/funderingsrisico-eigen-woning.jpg",
+   "brochures/cover/stap-voor-stap-hypotheek.jpg",
+   "brochures/cover/laten-we-gaan-bouwen.jpg"
+  ],
+  "naam": "brochures"
+ },
+ {
+  "kicker": "Materialen",
+  "titel": "Materialen voor de Hypothecair Planner",
+  "sub": "Brochures, consumentenmarketing, promotiematerialen, logo’s en de wettenbundel",
+  "naam": "materialen"
+ },
+ {
+  "kicker": "Toezicht · 11 december 2026",
+  "titel": "AFM: toetsrente voor het eerste kwartaal van 2027 blijft 5%",
+  "sub": "NVHP-nieuws",
+  "naam": "nieuws-2026-12-13-afm-toetsrente-eerste-kwartaal-2027"
+ },
+ {
+  "kicker": "Financieren · 10 december 2026",
+  "titel": "RaboResearch: koopmarkt stagneert tot medio 2027, daarna meer leenruimte en weer hogere prijsgroei",
+  "sub": "NVHP-nieuws",
+  "naam": "nieuws-2026-12-10-raboresearch-kwartaalbericht-woningmarkt"
+ },
+ {
+  "kicker": "Praktijk · 10 december 2026",
+  "titel": "HDN: Goed IDee live voor digitale identificatie en ondertekening; NOVA moet adviseur en notaris koppelen",
+  "sub": "NVHP-nieuws",
+  "naam": "nieuws-2026-12-10-hdn-goed-idee-live-en-nova-notaris"
+ },
+ {
+  "kicker": "Toezicht · 9 december 2026",
+  "titel": "Kifid 2026-1253: klacht over te hoge indicatie in gratis oriëntatiegesprek niet behandelbaar – adviesrelatie ontstond pas later",
+  "sub": "NVHP-nieuws",
+  "naam": "nieuws-2026-12-10-kifid-orientatiegesprek-geen-adviesrelatie"
+ },
+ {
+  "kicker": "Financieren · 8 december 2026",
+  "titel": "Minister Heinen: aanbieders en adviseurs moeten klanten tijdig wijzen op gevolgen van pensioen voor de leencapaciteit",
+  "sub": "NVHP-nieuws",
+  "naam": "nieuws-2026-12-10-heinen-kamervragen-pensioeninkomen-hypotheek"
+ },
+ {
+  "kicker": "Branche · 8 december 2026",
+  "titel": "Adfiz: verzekeraar mag bij ORV voor militair aanvullende vragen stellen over beroepsrisico’s",
+  "sub": "NVHP-nieuws",
+  "naam": "nieuws-2026-12-10-adfiz-orv-militair-acceptatievragen"
+ },
+ {
+  "kicker": "Fiscaal · 8 december 2026",
+  "titel": "Belastingplan 2027: Eerste Kamer heeft gedebatteerd en het voorstel op 15 december aangenomen",
+  "sub": "NVHP-nieuws",
+  "naam": "nieuws-2026-12-06-belastingplan-2027-stand-van-zaken"
+ },
+ {
+  "kicker": "Toezicht · 7 december 2026",
+  "titel": "AFM scherpt verwachtingen aan bij aflopende aflossingsvrije hypotheek: aantoonbaar zoeken naar herfinanciering en respijt vóór verkoop",
+  "sub": "NVHP-nieuws",
+  "naam": "nieuws-2026-12-10-afm-verwachtingen-afloop-aflossingsvrije-hypotheek"
+ },
+ {
+  "kicker": "Branche · 7 december 2026",
+  "titel": "Kifid vraagt aangesloten dienstverleners om aanvullende bijdrage van 7,2% over 2026",
+  "sub": "NVHP-nieuws",
+  "naam": "nieuws-2026-12-10-kifid-aanvullende-bijdrage-2026"
+ },
+ {
+  "kicker": "Fundering · 6 december 2026",
+  "titel": "Funderingsrisico: de klasse komt pas bij de taxatie, het gesprek hoort vóór het bod",
+  "sub": "NVHP-nieuws",
+  "naam": "nieuws-2026-12-06-funderingsrisico-in-het-adviesgesprek"
+ },
+ {
+  "kicker": "Toezicht · 6 december 2026",
+  "titel": "Overwaarde benutten: AFM waarschuwt voor constructies buiten de Wft",
+  "sub": "NVHP-nieuws",
+  "naam": "nieuws-2026-12-06-overwaarde-benutten-afm-tips"
+ },
+ {
+  "kicker": "Praktijk · 6 december 2026",
+  "titel": "Draagplicht.nl: stappenplan Fiscaal Paspoort voor samen kopen met een verschillend eigenwoningverleden",
+  "sub": "NVHP-nieuws",
+  "naam": "nieuws-2026-12-06-draagplicht-fiscaal-paspoort"
+ },
+ {
+  "kicker": "Fiscaal · 4 december 2026",
+  "titel": "Papieren schenkingen: kabinet houdt vast aan heffing over aflossing en opeisbare schuld",
+  "sub": "NVHP-nieuws",
+  "naam": "nieuws-2026-12-06-papieren-schenkingen-fictieve-verkrijging"
+ },
+ {
+  "kicker": "Financieren · 3 december 2026",
+  "titel": "HDN: in november 12% minder hypotheekaanvragen, kopers lenen minder en kiezen vaker NHG",
+  "sub": "NVHP-nieuws",
+  "naam": "nieuws-2026-12-07-hdn-hypotheekaanvragen-november-vaker-nhg"
+ },
+ {
+  "kicker": "Toezicht · 1 december 2026",
+  "titel": "Consultatie Wft-examens 2027: complexiteit eigenwoningregeling niet extra getoetst, CDFD houdt vast aan advies",
+  "sub": "NVHP-nieuws",
+  "naam": "nieuws-2026-12-07-consultatie-eindtermen-toetstermen-wft-2027"
+ },
+ {
+  "kicker": "Kennisgroepen Belastingdienst · 1 december 2026",
+  "titel": "Kennisgroep: ingegane oudedagslijfrente geruisloos om te zetten; erfgenamen zetten lijfrenterekening voort",
+  "sub": "NVHP-nieuws",
+  "naam": "nieuws-2026-12-06-kennisgroep-lijfrente-omzetten-en-overlijden"
+ },
+ {
+  "kicker": "NVHP-standpunt · 30 november 2026",
+  "titel": "NVHP wil ruimte voor transparante vergoeding van nazorg door adviseurs",
+  "sub": "NVHP-nieuws",
+  "naam": "nieuws-2026-12-06-provisieverbod-uitbestedingsvergoeding-nazorg"
+ },
+ {
+  "kicker": "NVHP-standpunt · 30 november 2026",
+  "titel": "Ledenraadpleging: 93% wil informatieplicht over fundering al bij oriëntatie",
+  "sub": "NVHP-nieuws",
+  "naam": "nieuws-2026-12-06-ledenraadpleging-fundering-belastinggegevens-alternatieve-aanbieders"
+ },
+ {
+  "kicker": "Consument · 28 november 2026",
+  "titel": "Kassa: kritische blik op constructies om overwaarde te verzilveren; AFM kondigt marktonderzoek aan",
+  "sub": "NVHP-nieuws",
+  "naam": "nieuws-2026-12-06-kassa-overwaarde-verzilveren-valkuilen"
+ },
+ {
+  "kicker": "Fiscaal · 27 november 2026",
+  "titel": "Kabinet: hoger aftrektarief hypotheekrente is automatisch gevolg van hoger tarief tweede schijf",
+  "sub": "NVHP-nieuws",
+  "naam": "nieuws-2026-12-06-kabinet-aftrektarief-hypotheekrente-beweegt-mee"
+ },
+ {
+  "kicker": "Financieren · 25 november 2026",
+  "titel": "Kadaster: verkoopgroei woningmarkt stokt, minder koopstarters en tragere prijsstijging",
+  "sub": "NVHP-nieuws",
+  "naam": "nieuws-2026-12-06-kadaster-woningmarkt-derde-kwartaal-2026"
+ },
+ {
+  "kicker": "Fundering · 25 november 2026",
+  "titel": "Adfiz: datum bindend aanbod bepaalt of nieuwe funderingsregels per 2027 gelden",
+  "sub": "NVHP-nieuws",
+  "naam": "nieuws-2026-12-06-adfiz-taxatierapport-funderingsrisico-overgang"
+ },
+ {
+  "kicker": "Financieren · 24 november 2026",
+  "titel": "Strengere toets voor 50-plussers: ABN AMRO per 9 december, Rabobank en Obvion heroverwegen",
+  "sub": "NVHP-nieuws",
+  "naam": "nieuws-2026-12-06-banken-50-plussers-pensioentoets"
+ },
+ {
+  "kicker": "Toezicht · 23 november 2026",
+  "titel": "AFM: één op de zeven Nederlanders gebruikt generatieve AI bij financiële zaken",
+  "sub": "NVHP-nieuws",
+  "naam": "nieuws-2026-12-06-afm-genai-financiele-keuzes"
+ },
+ {
+  "kicker": "Consument · 23 november 2026",
+  "titel": "Radar: hypotheek na je 52ste – consumentenprogramma belicht gevolgen van eerdere pensioentoets",
+  "sub": "NVHP-nieuws",
+  "naam": "nieuws-2026-12-06-radar-hypotheek-na-52ste-pensioentoets"
+ },
+ {
+  "kicker": "Praktijk · 23 november 2026",
+  "titel": "Nieuwe rekenregels Inkomensbepaling Loondienst per 23 november: twee rekenmethoden en drie signaleringen",
+  "sub": "NVHP-nieuws",
+  "naam": "nieuws-2026-12-06-hdn-nieuwe-rekenregels-inkomensbepaling-loondienst"
+ },
+ {
+  "kicker": "Kennisgroepen Belastingdienst · 20 november 2026",
+  "titel": "Kennisgroep: STAK-certificaten met Nederlands vastgoed vallen bij buitenlandse belastingplichtige buiten box 3",
+  "sub": "NVHP-nieuws",
+  "naam": "nieuws-2026-12-06-kennisgroep-stak-certificaten-buitenlandse-belastingplichtige"
+ },
+ {
+  "kicker": "Kennisgroepen Belastingdienst · 20 november 2026",
+  "titel": "Kennisgroep: certificaten van een STAK in box 3 zijn een vorderingsrecht",
+  "sub": "NVHP-nieuws",
+  "naam": "nieuws-2026-12-06-kennisgroep-box3-certificaten-stak"
+ },
+ {
+  "kicker": "Toezicht · 19 november 2026",
+  "titel": "Kifid 2026-1186: adviseur moet klant tijdig waarschuwen als termijn uit echtscheidingsconvenant in gevaar komt",
+  "sub": "NVHP-nieuws",
+  "naam": "nieuws-2026-12-06-kifid-adviseur-termijn-echtscheidingsconvenant"
+ },
+ {
+  "kicker": "Fiscaal · 18 november 2026",
+  "titel": "Schenk- en erfbelasting: schijfgrens tot en met 2031 bevroren, rekenrente en levensverwachting per 2028 gemoderniseerd",
+  "sub": "NVHP-nieuws",
+  "naam": "nieuws-2026-12-06-schenk-erfbelasting-schijfgrens-rekenrente"
+ },
+ {
+  "kicker": "Fiscaal · 18 november 2026",
+  "titel": "Staatssecretaris: verwerping Belastingplan raakt voorlopige aanslagen en loonheffing, ook voor hypotheekaftrek",
+  "sub": "NVHP-nieuws",
+  "naam": "nieuws-2026-12-06-gevolgen-verwerping-belastingplan-voorlopige-aanslagen"
+ },
+ {
+  "kicker": "Fiscaal · 17 november 2026",
+  "titel": "Kabinet vraagt Eerste Kamer box 3-novelle nog dit jaar te behandelen",
+  "sub": "NVHP-nieuws",
+  "naam": "nieuws-2026-12-06-box3-novelle-behandeling-voor-jaareinde"
+ },
+ {
+  "kicker": "Branche · 12 november 2026",
+  "titel": "Adfiz zet AFM-aandachtspunten voor advieskantoren op een rij; strengere controle beleidsbepalers in 2027",
+  "sub": "NVHP-nieuws",
+  "naam": "nieuws-2026-12-06-adfiz-afm-bedrijfsvoering-advieskantoren"
+ },
+ {
+  "kicker": "Financieren · 12 november 2026",
+  "titel": "Monitor Koopwoningmarkt: vertrouwen woningkopers daalt, aantal hypotheektoekenningen stabiel",
+  "sub": "NVHP-nieuws",
+  "naam": "nieuws-2026-12-06-monitor-koopwoningmarkt-q3-2026"
+ },
+ {
+  "kicker": "NVHP-standpunt · 11 november 2026",
+  "titel": "NVHP betrokken bij regionale bijeenkomsten over komende wijzigingen in de hypotheekmarkt",
+  "sub": "NVHP-nieuws",
+  "naam": "nieuws-2026-12-06-informatiebijeenkomsten-wijzigingen-hypotheekmarkt"
+ },
+ {
+  "kicker": "Toezicht · 10 november 2026",
+  "titel": "AFM: erfenisgolf verandert financiële keuzes en versterkt verschillen op de woningmarkt",
+  "sub": "NVHP-nieuws",
+  "naam": "nieuws-2026-12-06-afm-erfenisgolf-vermogensoverdracht"
+ },
+ {
+  "kicker": "Kennisgroepen Belastingdienst · 6 november 2026",
+  "titel": "Kennisgroep: doorverkoop binnen zes maanden zonder verrekening overdrachtsbelastingvoordeel kan schenking zijn",
+  "sub": "NVHP-nieuws",
+  "naam": "nieuws-2026-12-06-doorverkoop-binnen-zes-maanden-schenking"
+ },
+ {
+  "kicker": "Financieren · 5 november 2026",
+  "titel": "NHG Woonlastenmonitor: woonlasten nog draagbaar, maar financiële ruimte krimpt bij groeiende groep",
+  "sub": "NVHP-nieuws",
+  "naam": "nieuws-2026-12-06-nhg-woonlastenmonitor-zesde-editie"
+ },
+ {
+  "kicker": "Fiscaal · 3 november 2026",
+  "titel": "Kabinet past box 3-plan aan: vermogenswinstbelasting uiterlijk 2029, geen verlaging heffingsvrij vermogen",
+  "sub": "NVHP-nieuws",
+  "naam": "nieuws-2026-12-06-kabinet-past-box3-plan-aan-novelle"
+ },
+ {
+  "kicker": "Financieren · 2 november 2026",
+  "titel": "Leennormen 2027: maximale hypotheek iets omhoog, methode ongewijzigd",
+  "sub": "NVHP-nieuws",
+  "naam": "nieuws-2026-12-06-leennormen-2027"
+ },
+ {
+  "kicker": "Financieren · 2 november 2026",
+  "titel": "HDN: hypotheekaanvragen in oktober 30% lager, aandeel starters op laagste punt in vijf jaar",
+  "sub": "NVHP-nieuws",
+  "naam": "nieuws-2026-12-06-hdn-hypotheekaanvragen-oktober-dalen"
+ },
+ {
+  "kicker": "Financieren · 30 oktober 2026",
+  "titel": "NHG 2027: grens naar € 500.000, standaard € 20.000 voor verduurzaming en duidelijkheid bij funderingsrisico",
+  "sub": "NVHP-nieuws",
+  "naam": "nieuws-2026-12-06-nhg-2027-funderingsrisico-verduurzaming"
+ },
+ {
+  "kicker": "Kennisgroepen Belastingdienst · 29 oktober 2026",
+  "titel": "Kennisgroep: zesmaandsgoedkeuring verbouwingslening en eigenwoningreserve lopen niet gelijk op",
+  "sub": "NVHP-nieuws",
+  "naam": "nieuws-2026-12-06-zesmaandsgoedkeuring-eigenwoningreserve"
+ },
+ {
+  "kicker": "Branche · 27 oktober 2026",
+  "titel": "Vaknotitie NVHP: hypotheekadvies verschuift van transactie naar klantbegeleiding",
+  "sub": "NVHP-nieuws",
+  "naam": "nieuws-2026-12-06-vaknotitie-van-transactie-naar-klantbegeleiding"
+ },
+ {
+  "kicker": "Praktijk · 27 oktober 2026",
+  "titel": "Renteherziening: klanten met 10 jaar rentevast tegen 2% of minder tijdig benaderen",
+  "sub": "NVHP-nieuws",
+  "naam": "nieuws-2026-12-06-renteherziening-lage-rente-2019-2021"
+ },
+ {
+  "kicker": "Pensioen · 26 oktober 2026",
+  "titel": "AFM: pensioenuitvoerders schieten soms tekort in keuzebegeleiding bij pensioeningang",
+  "sub": "NVHP-nieuws",
+  "naam": "nieuws-2026-12-06-afm-keuzebegeleiding-pensioenuitvoerders"
+ },
+ {
+  "kicker": "NVHP-nieuws",
+  "titel": "Elke week het nieuws voor de Hypothecair Planner",
+  "sub": "NVHP-standpunten, branchenieuws, fiscale standpunten en praktijktips",
+  "naam": "nvhp-nieuws"
+ }
+]
