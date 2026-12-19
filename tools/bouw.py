@@ -81,6 +81,13 @@ def footer(pre=''):
     except Exception:
         mc = ''
     f = f.replace('{{MASTERCLASSES}}', mc).replace('href="masterclasses.html', 'href="' + pre + 'masterclasses.html')
+    try:  # drie nieuwste onderwerpen uit Consumenten Marketing
+        t = open(os.path.join(R, 'consumenten-marketing.html'), encoding='utf-8').read()
+        items = json.loads(re.search(r'<script id="mk-data" type="application/json">(.*?)</script>', t, re.S).group(1))[:3]
+        cm = ''.join(f'<li><a href="consumenten-marketing.html#{e(x["s"])}">{e(x["t"])}</a></li>' for x in items)
+    except Exception:
+        cm = ''
+    f = f.replace('{{CM}}', cm).replace('href="consumenten-marketing.html', 'href="' + pre + 'consumenten-marketing.html')
     f = f.replace('{{NIEUWS}}', nw).replace('href="branchenieuws.html', 'href="' + pre + 'branchenieuws.html').replace('href="nieuws-', 'href="' + pre + 'nieuws-')
     return f.replace('src="assets/', 'src="' + pre + 'assets/')
 
@@ -108,7 +115,7 @@ def pagina(pad, titel, oms, actief, sub, items, inhoud, extra_kop='', scripts=''
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;700&family=Ruda:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{pre}assets/style.css?v=20261217mq">
-<link rel="stylesheet" href="{pre}assets/info.css?v=14">
+<link rel="stylesheet" href="{pre}assets/info.css?v=15">
 <link rel="canonical" href="{canon}">
 <meta name="theme-color" content="#234765">
 <meta property="og:type" content="website">
