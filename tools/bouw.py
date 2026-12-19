@@ -69,6 +69,18 @@ def footer(pre=''):
         nw = ''.join(f'<li><a href="nieuws-{e(a["slug"])}.html">{e(a["titel"])}</a></li>' for a in arts)
     except Exception:
         nw = ''
+    try:  # drie eerstvolgende masterclasses met nog plaats
+        import datetime as dt
+        from masterclasses import slug as mslug, MAANDEN as MND
+        d = json.load(open(os.path.join(R, 'masterclasses/data.json'), encoding='utf-8'))
+        vandaag = dt.date.today()
+        ses = sorted((dt.datetime.strptime(r['datum'], '%d-%m-%Y').date(), r['begin'], c['titel'], r['locatie'])
+                     for c in d['cursussen'] if c.get('titel') for r in c.get('rijen', []) if r.get('plaatsen', 0) > 0)
+        ses = [s for s in ses if s[0] >= vandaag][:3]
+        mc = ''.join(f'<li><a href="masterclasses.html#{mslug(t)}"><span class="foot-dat">{x.day} {MND[x.month-1][:3]}</span> {e(t)}</a><span class="foot-loc">{e(l)}</span></li>' for x, b_, t, l in ses)
+    except Exception:
+        mc = ''
+    f = f.replace('{{MASTERCLASSES}}', mc).replace('href="masterclasses.html', 'href="' + pre + 'masterclasses.html')
     f = f.replace('{{NIEUWS}}', nw).replace('href="branchenieuws.html', 'href="' + pre + 'branchenieuws.html').replace('href="nieuws-', 'href="' + pre + 'nieuws-')
     return f.replace('src="assets/', 'src="' + pre + 'assets/')
 
@@ -96,7 +108,7 @@ def pagina(pad, titel, oms, actief, sub, items, inhoud, extra_kop='', scripts=''
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;700&family=Ruda:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{pre}assets/style.css?v=20261217mq">
-<link rel="stylesheet" href="{pre}assets/info.css?v=13">
+<link rel="stylesheet" href="{pre}assets/info.css?v=14">
 <link rel="canonical" href="{canon}">
 <meta name="theme-color" content="#234765">
 <meta property="og:type" content="website">
