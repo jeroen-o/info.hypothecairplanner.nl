@@ -11,30 +11,13 @@ N = 'https://www.hypothecairplanner.nl'
 SITE = 'https://info.hypothecairplanner.nl/'
 
 # (naam, url, submenu)  – eigen pagina's als relatieve url
+# Alleen pagina's die op info.hypothecairplanner.nl zelf staan
 MENU = [
-    ('Kenniscentrum', N + '/adviseur/kenniscentrum', [
-        ('Kenniscentrum', N + '/adviseur/kenniscentrum'),
-        ('Masterclasses', 'masterclasses.html'),
-    ]),
-    ("Thema's", N + '/adviseur/themas', []),
-    ('Materialen', 'materialen.html', [
-        ('Brochures', 'brochures.html'),
-        ('Promotiematerialen', N + '/adviseur/materialen/promotiematerialen'),
-        ('Wettenbundel', N + '/adviseur/materialen/wettenbundel'),
-        ("Logo's NVHP", N + '/adviseur/materialen/logos-nvhp'),
-        ('Marketing Generator', N + '/adviseur/materialen/marketing-generator'),
-        ('Consumenten Marketing', './'),
-    ]),
-    ('Lidmaatschap', N + '/adviseur/lidmaatschap', []),
-    ('Over NVHP', N + '/adviseur/over-nvhp', []),
-    ('Publicaties', N + '/adviseur/publicaties', [
-        ("Thema's", N + '/adviseur/themas'),
-        ('Brochures', 'brochures.html'),
-        ('NVHP-nieuws', 'nvhp-nieuws.html'),
-        ('Nieuws voor de leden', N + '/adviseur/publicaties/nieuws'),
-        ('Nieuws voor de branche', N + '/adviseur/publicaties/nieuws-branche'),
-    ]),
-    ('Contact', N + '/adviseur/contact', []),
+    ('Consumenten Marketing', './', []),
+    ('Brochures', 'brochures.html', []),
+    ('Materialen', 'materialen.html', []),
+    ('Masterclasses', 'masterclasses.html', []),
+    ('NVHP-nieuws', 'nvhp-nieuws.html', []),
 ]
 
 ICONS = ('<link rel="icon" href="/favicon.ico" sizes="any">\n<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">\n'
@@ -49,7 +32,7 @@ def url(u, pre):
 def header(actief, sub=None, pre=''):
     li = []
     for naam, u, kids in MENU:
-        a = ' class="active"' if naam == actief else ''
+        a = ' class="active" aria-current="page"' if naam == (sub or actief) else ''
         if kids:
             s = ''.join('<li><a href="%s"%s>%s</a></li>' % (e(url(ku, pre)), ' class="active" aria-current="page"' if (naam == actief and kn == sub) else '', e(kn)) for kn, ku in kids)
             li.append('<li class="has-sub"><a href="%s"%s>%s</a><ul class="sub" aria-label="%s">%s</ul></li>' % (e(url(u, pre)), a, e(naam), e(naam), s))
