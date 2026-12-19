@@ -35,3 +35,5 @@
   .site-head .mainnav .sub{display:flex;position:static;box-shadow:none;border:0;padding:2px 0 6px 14px;min-width:0}
   .site-head .mainnav .sub a{padding:4px 0}
 }
+.mk-wakeuze select{font:400 14px var(--body);padding:5px 8px;border:1px solid #ced4da;border-radius:3px;margin-left:6px;width:auto;height:auto}
+.mk-toast{max-width:min(560px,92vw)}
