@@ -26,8 +26,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Playwright installeren
+      - name: Hulpmiddelen installeren
         run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+          pip install -q pillow
           npm install --no-save --no-package-lock playwright@1
           npx playwright install --with-deps chromium
       - name: Agenda ophalen
