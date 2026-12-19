@@ -2,7 +2,7 @@
 
 Data: masterclasses/data.json (kopie van de agenda op mc.hypothecairplanner.nl).
 Alle teksten op deze pagina zijn eigen redactie (niet gelijk aan finrecht.nl), met
-schema.org-data (Course, CourseInstance, FAQPage, BreadcrumbList) voor zoekmachines
+schema.org-data (Course, CourseInstance, FAQPage) voor zoekmachines
 en AI-zoekdiensten. Schrijft ook assets/mc-banner-data.js voor de banner.
 """
 import datetime as dt, json, os, re, urllib.parse
@@ -218,12 +218,7 @@ var q=new URLSearchParams(location.search);sel.forEach(function(s){var v=q.get(s
     ld = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'Organization', '@id': SITE + '#nvhp', 'name': 'Nederlandse Vereniging van Hypothecair Planners', 'alternateName': 'NVHP', 'url': N + '/', 'logo': SITE + 'assets/img/icon-512.png'},
         {'@type': 'WebPage', '@id': SITE + 'masterclasses.html', 'url': SITE + 'masterclasses.html', 'name': 'NVHP-masterclasses voor hypotheekadviseurs', 'inLanguage': 'nl',
-         'dateModified': opg.isoformat(), 'publisher': {'@id': SITE + '#nvhp'},
-         'breadcrumb': {'@type': 'BreadcrumbList', 'itemListElement': [
-             {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': N + '/'},
-             {'@type': 'ListItem', 'position': 2, 'name': 'Adviseur', 'item': N + '/adviseur'},
-             {'@type': 'ListItem', 'position': 3, 'name': 'Kenniscentrum', 'item': N + '/adviseur/kenniscentrum'},
-             {'@type': 'ListItem', 'position': 4, 'name': 'Masterclasses', 'item': SITE + 'masterclasses.html'}]}},
+         'dateModified': opg.isoformat(), 'publisher': {'@id': SITE + '#nvhp'}},
         {'@type': 'ItemList', 'name': 'Aanbod NVHP-masterclasses', 'numberOfItems': len(cursus_ld),
          'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'item': x} for i, x in enumerate(cursus_ld)]},
         {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in FAQ]},

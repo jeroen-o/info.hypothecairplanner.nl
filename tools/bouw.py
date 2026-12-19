@@ -56,7 +56,7 @@ def crumbs(items, pre=''):
     return '<nav class="crumbs" aria-label="Kruimelpad"><div class="crumbs-in">' + '<span class="sep">/</span>'.join(out) + '</div></nav>'
 
 def kop(actief, sub, items, pre=''):
-    return '<!--kop-->\n' + header(actief, sub, pre) + '\n' + crumbs(items, pre) + '\n<!--/kop-->'
+    return '<!--kop-->\n' + header(actief, sub, pre) + '\n<!--/kop-->'
 
 def footer(pre=''):
     f = open(os.path.join(R, 'tools/footer.html'), encoding='utf-8').read()
@@ -72,8 +72,7 @@ def pagina(pad, titel, oms, actief, sub, items, inhoud, extra_kop='', scripts=''
         bc = [('Home', N + '/'), ('Adviseur', N + '/adviseur')] + [(n, u if (u or '').startswith('http') else SITE + (u or pad)) for n, u in items]
         ld = {'@context': 'https://schema.org', '@graph': [
             {'@type': 'Organization', '@id': SITE + '#nvhp', 'name': 'Nederlandse Vereniging van Hypothecair Planners', 'alternateName': 'NVHP', 'url': N + '/', 'logo': SITE + 'assets/img/icon-512.png'},
-            {'@type': 'WebPage', '@id': canon, 'url': canon, 'name': titel, 'description': oms, 'inLanguage': 'nl', 'publisher': {'@id': SITE + '#nvhp'}, 'image': img,
-             'breadcrumb': {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(bc)]}}]}
+            {'@type': 'WebPage', '@id': canon, 'url': canon, 'name': titel, 'description': oms, 'inLanguage': 'nl', 'publisher': {'@id': SITE + '#nvhp'}, 'image': img}]}
         extra_kop = '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">\n<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>\n' + extra_kop
     s = f'''<!DOCTYPE html>
 <html lang="nl">
@@ -87,7 +86,7 @@ def pagina(pad, titel, oms, actief, sub, items, inhoud, extra_kop='', scripts=''
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;700&family=Ruda:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{pre}assets/style.css?v=20261217mq">
-<link rel="stylesheet" href="{pre}assets/info.css?v=7">
+<link rel="stylesheet" href="{pre}assets/info.css?v=8">
 <link rel="canonical" href="{canon}">
 <meta name="theme-color" content="#234765">
 <meta property="og:type" content="website">
