@@ -35,6 +35,7 @@
 </head>
 <body>
 <a class="skip" href="#inhoud">Naar inhoud</a>
+<!--kop-->
 <header class="site-head">
   <div class="head-in">
     <a class="logo" href="https://www.hypothecairplanner.nl/" aria-label="NVHP – Nederlandse Vereniging van Hypothecair Planners"><img src="assets/img/nvhp-logo.png" alt="NVHP – Nederlandse Vereniging van Hypothecair Planners. Voor een hypotheek die klopt" width="640" height="430"></a>
@@ -45,11 +46,12 @@
         <a class="btn-mint" href="https://www.hypothecairplanner.nl/user/login?destination=/portal">Leden inlog<svg class="chev" width="8" height="14" viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
       </div>
       <nav class="servnav" aria-label="Doelgroep"><ul><li><a href="https://www.hypothecairplanner.nl/consument">Consument</a></li><li><a class="active" href="https://www.hypothecairplanner.nl/adviseur">Adviseur</a></li><li><a href="https://www.hypothecairplanner.nl/examen-lhp">Examen LHP</a></li></ul></nav>
-      <nav class="mainnav" aria-label="Hoofdmenu"><ul><li><a href="https://www.hypothecairplanner.nl/adviseur/kenniscentrum">Kenniscentrum</a></li><li><a href="https://www.hypothecairplanner.nl/adviseur/themas">Thema's</a></li><li class="has-sub"><a href="https://www.hypothecairplanner.nl/adviseur/materialen" class="active">Materialen</a><ul class="sub" aria-label="Materialen"><li><a href="https://www.hypothecairplanner.nl/adviseur/publicaties/brochures">Brochures</a></li><li><a href="https://www.hypothecairplanner.nl/adviseur/materialen/promotiematerialen">Promotiematerialen</a></li><li><a href="https://www.hypothecairplanner.nl/adviseur/materialen/wettenbundel">Wettenbundel</a></li><li><a href="https://www.hypothecairplanner.nl/adviseur/materialen/logos-nvhp">Logo's NVHP</a></li><li><a href="https://www.hypothecairplanner.nl/adviseur/materialen/marketing-generator">Marketing Generator</a></li><li><a class="active" href="./" aria-current="page">Consumenten Marketing</a></li></ul></li><li><a href="https://www.hypothecairplanner.nl/adviseur/lidmaatschap">Lidmaatschap</a></li><li><a href="https://www.hypothecairplanner.nl/adviseur/over-nvhp">Over NVHP</a></li><li><a href="https://www.hypothecairplanner.nl/adviseur/publicaties">Publicaties</a></li><li><a href="https://www.hypothecairplanner.nl/adviseur/contact">Contact</a></li></ul></nav>
+      <nav class="mainnav" aria-label="Hoofdmenu"><ul><li><a href="https://www.hypothecairplanner.nl/adviseur/kenniscentrum">Kenniscentrum</a></li><li><a href="https://www.hypothecairplanner.nl/adviseur/themas">Thema&#x27;s</a></li><li class="has-sub"><a href="materialen.html" class="active">Materialen</a><ul class="sub" aria-label="Materialen"><li><a href="brochures.html">Brochures</a></li><li><a href="https://www.hypothecairplanner.nl/adviseur/materialen/promotiematerialen">Promotiematerialen</a></li><li><a href="https://www.hypothecairplanner.nl/adviseur/materialen/wettenbundel">Wettenbundel</a></li><li><a href="https://www.hypothecairplanner.nl/adviseur/materialen/logos-nvhp">Logo&#x27;s NVHP</a></li><li><a href="https://www.hypothecairplanner.nl/adviseur/materialen/marketing-generator">Marketing Generator</a></li><li><a href="./" class="active" aria-current="page">Consumenten Marketing</a></li></ul></li><li><a href="https://www.hypothecairplanner.nl/adviseur/lidmaatschap">Lidmaatschap</a></li><li><a href="https://www.hypothecairplanner.nl/adviseur/over-nvhp">Over NVHP</a></li><li class="has-sub"><a href="https://www.hypothecairplanner.nl/adviseur/publicaties">Publicaties</a><ul class="sub" aria-label="Publicaties"><li><a href="https://www.hypothecairplanner.nl/adviseur/themas">Thema&#x27;s</a></li><li><a href="brochures.html">Brochures</a></li><li><a href="nvhp-nieuws.html">NVHP-nieuws</a></li><li><a href="https://www.hypothecairplanner.nl/adviseur/publicaties/nieuws">Nieuws voor de leden</a></li><li><a href="https://www.hypothecairplanner.nl/adviseur/publicaties/nieuws-branche">Nieuws voor de branche</a></li></ul></li><li><a href="https://www.hypothecairplanner.nl/adviseur/contact">Contact</a></li></ul></nav>
     </div>
   </div>
 </header>
-<nav class="crumbs" aria-label="Kruimelpad"><div class="crumbs-in"><a href="https://www.hypothecairplanner.nl/">Home</a><span class="sep">/</span><a href="https://www.hypothecairplanner.nl/adviseur">Adviseur</a><span class="sep">/</span><a href="https://www.hypothecairplanner.nl/adviseur/materialen">Materialen</a><span class="sep">/</span><span>Consumenten Marketing</span></div></nav>
+<nav class="crumbs" aria-label="Kruimelpad"><div class="crumbs-in"><a href="https://www.hypothecairplanner.nl/">Home</a><span class="sep">/</span><a href="https://www.hypothecairplanner.nl/adviseur">Adviseur</a><span class="sep">/</span><a href="materialen.html">Materialen</a><span class="sep">/</span><span>Consumenten Marketing</span></div></nav>
+<!--/kop-->
 
 <main id="inhoud">
 <section class="band top"><div class="wrap">
@@ -138,7 +140,7 @@ var logoImg=null,fotoImg=null,mini={l:'',f:''},nvhp=null,fotos={},fmt='vierkant'
 /* ---------- opslag (alleen in deze browser) ---------- */
 function lees(){try{var s=localStorage.getItem(SLEUTEL);return s?JSON.parse(s):null}catch(e){return null}}
 function schoon(o){var x={n:'',k:'',t:'',e:'',w:'',r:false,mee:true,kort:false,wa:'web',logo:'',foto:'',teksten:{}};if(!o||typeof o!=='object')return x;
- VELDEN.forEach(function(k){if(typeof o[k]==='string')x[k]=o[k].slice(0,k==='w'?120:80)});x.r=!!o.r;if(o.mee===false)x.mee=false;x.kort=o.kort===true;if(o.wa==='app')x.wa='app';
+ VELDEN.forEach(function(k){if(typeof o[k]==='string')x[k]=o[k].slice(0,k==='w'?120:80)});x.r=!!o.r;if(o.mee===false)x.mee=false;x.kort=o.kort===true;if(typeof o.a==='string')x.a=o.a.slice(0,160);if(typeof o.lu==='string')x.lu=o.lu.slice(0,300);if(o.wa==='app')x.wa='app';
  if(typeof o.logo==='string'&&/^data:image\/png;base64,[A-Za-z0-9+\/=]+$/.test(o.logo)&&o.logo.length<1500000)x.logo=o.logo;
  if(typeof o.foto==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(o.foto)&&o.foto.length<1500000)x.foto=o.foto;
  if(o.teksten&&typeof o.teksten==='object')D.forEach(function(d){var t=o.teksten[d.s];if(typeof t==='string')x.teksten[d.s]=t.slice(0,3000)});return x}

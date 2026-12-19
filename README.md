@@ -1,9 +1,11 @@
 # info.hypothecairplanner.nl
 
-Consumenten Marketing (marketingmaterialen voor de Hypothecair Planner), in de huisstijl van hypothecairplanner.nl. Oorspronkelijk overgenomen van finrecht.nl/marketing-materialen.html.
+Materialen voor de Hypothecair Planner, in de huisstijl van hypothecairplanner.nl (GitHub Pages).
 
-- `index.html` – overzicht met deelknoppen
-- `deel/` – deelpagina per brochure/thema
-- `marketing-materialen.html` – doorverwijzing naar `/`
+- `index.html` – Consumenten Marketing (deelberichten en -afbeeldingen), deelpagina's in `deel/`
+- `brochures.html` – NVHP-brochures, ook als persoonlijke PDF (naam, logo, foto, contact) via `assets/brochure.js` + pdf-lib (lokaal in `assets/vendor/`)
+- `materialen.html` – overzicht materialen
+- `nvhp-nieuws.html` + `nieuws-*.html` – NVHP-nieuws, uit `nieuws/artikelen.json` (kopie uit de repo finrecht)
 
-Bron wordt gegenereerd in de repo `finrecht` (tools/marketing.py).
+Header, menu en footer: `python3 tools/bouw.py` (bouwt ook brochures, materialen en nieuws). Vereist `pdfinfo`/`pdftoppm` en Pillow.
+Het adviseursprofiel wordt alleen in de browser bewaard (localStorage) en gedeeld tussen Consumenten Marketing en Brochures.
