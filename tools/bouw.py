@@ -18,7 +18,6 @@ MENU = [
     ('Brochures met eigen naam en logo', 'brochures.html', []),
     ('Marketingstudio', 'marketingstudio.html', []),
     ('Materialen', 'materialen.html', []),
-    ('Masterclasses', 'masterclasses.html', []),
     ('Branchenieuws', 'branchenieuws.html', []),
 ]
 
