@@ -17,5 +17,11 @@ Het adviseursprofiel wordt alleen in de browser bewaard (localStorage) en gedeel
 - De agenda wordt elke dag om 04:17 UTC bijgewerkt door `.github/workflows/masterclasses.yml` (`node tools/masterclasses_ophalen.js` + `python3 tools/bouw.py`). Handmatig starten kan via Actions → Masterclasses bijwerken → Run workflow.
 
 ## Branchenieuws
-- Elke maandag om 07:23 (Amsterdam) zoekt een geplande Claude-taak het nieuws van de afgelopen week, schrijft 4–10 berichten in `nieuws/artikelen.json`, bouwt de site (`python3 tools/bouw.py`), test en publiceert.
+- Elke maandag om 07:23 (Amsterdam) zoekt een geplande Claude-taak (in een vaste sessie met deze repo als bron, zodat pushen werkt) het nieuws van de afgelopen week, schrijft 4–10 berichten in `nieuws/artikelen.json`, bouwt de site (`python3 tools/bouw.py`), test en publiceert.
+- Optioneel veld per bericht: `"consument": {"titel": …, "tekst": …}` – kort klantbericht in gewone taal; verschijnt op de berichtpagina als blok ‘Deel met je klanten’.
 - De berichten zijn AI-samenvattingen van openbare bronnen; op elke berichtpagina staat een verantwoording.
+
+## Marketingstudio
+- `marketingstudio.html` (gebouwd door `tools/studio.py`, inhoud in `tools/studio_data.py`, logica in `assets/studio.js`): LinkedIn-carrousel (PDF), story (PNG), flyer A5 met QR-code (PDF), e-mailbanner, nieuwsbriefblok, videoscript, reviewkaartje A6, klantbrieven, checklists en jaarplanner 2027 (.ics). Alles in de browser (canvas, pdf-lib, qrcode-generator 1.4.4, MIT).
+- `rekenhulp.html` en `adviseur.html`: adviseursgegevens via de URL (n, k, t, e, w, lu, r); geen opslag op een server. Niet in de sitemap (noindex).
+- Foto's in `assets/img/hp/` komen van hypothecairplanner.nl.
