@@ -90,7 +90,7 @@ def bouw():
 <label class="br-check"><input id="br-achter" type="checkbox" checked> Contactpagina achteraan toevoegen</label>
 </div>
 <p class="br-status" id="br-status" role="status" aria-live="polite"></p>
-<p class="br-noot">Je gegevens worden alleen op dit apparaat bewaard en ook gebruikt op de pagina <a href="consumenten-marketing.html">Consumenten Marketing</a>. <button type="button" class="br-weg" id="br-wis">Gegevens wissen</button></p>
+<p class="br-noot">Je gegevens worden alleen op dit apparaat bewaard en ook gebruikt op de pagina <a href="consumenten-marketing.html">Consumenten marketing met eigen naam en logo</a>. <button type="button" class="br-weg" id="br-wis">Gegevens wissen</button></p>
 </section>
 
 <div class="status-bar" role="note"><p><strong>Let op: jij bent verantwoordelijk voor wat je verstuurt.</strong> Vermeld alleen de titel Erkend Hypothecair Planner als je die titel daadwerkelijk voert, en controleer je gegevens voordat je de brochure deelt.</p></div>

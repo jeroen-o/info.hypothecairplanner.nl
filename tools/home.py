@@ -6,7 +6,7 @@ MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augu
 CHEV = '<svg class="chev" width="8" height="14" viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
 
 TEGELS = [
-    ('Consumenten Marketing', 'consumenten-marketing.html', 'Kant-en-klare berichten en afbeeldingen bij de NVHP-brochures en -thema’s. Vul één keer je gegevens in en deel direct via WhatsApp, e-mail, LinkedIn, Facebook of Instagram.', 'Berichten maken'),
+    ('Consumenten marketing met eigen naam en logo', 'consumenten-marketing.html', 'Kant-en-klare berichten en afbeeldingen bij de NVHP-brochures en -thema’s. Vul één keer je gegevens in en deel direct via WhatsApp, e-mail, LinkedIn, Facebook of Instagram.', 'Berichten maken'),
     ('Brochures met eigen naam en logo', 'brochures.html', 'De NVHP-brochures voor je klanten over onder meer aflossen, scheiden, schenken en funderingsrisico. Download het origineel of maak een persoonlijke PDF met je naam, logo, foto en contactgegevens.', 'Naar de brochures'),
     ('Masterclasses', 'masterclasses.html', 'Agenda en aanbod van de NVHP-masterclasses: PE-punten, docenten, locaties en prijzen. Dagelijks bijgewerkt en ook toegankelijk voor adviseurs die (nog) geen lid zijn.', 'Bekijk de agenda'),
     ('Branchenieuws', 'branchenieuws.html', 'Wekelijks de belangrijkste ontwikkelingen voor hypotheekadviseurs: wet- en regelgeving, toezicht, Kifid, NHG en de woningmarkt, kort samengevat.', 'Lees het nieuws'),
