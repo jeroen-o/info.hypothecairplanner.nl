@@ -513,5 +513,10 @@
   // onderwerp uit de link (#onderwerp) overnemen
   var h = decodeURIComponent(location.hash.slice(1)), hi = D.items.map(function (x) { return x.s; }).indexOf(h);
   if (hi >= 0) $('st-item').value = hi;
+  $('st-pb-down').addEventListener('click', function () { bewaar(); var r = NVHPProfiel.download(); toast(r === 'leeg' ? 'Vul eerst je gegevens in.' : 'Bestand gedownload. Bewaar het op een veilige plek.'); });
+  $('st-pb-up').addEventListener('change', function () {
+    var f = this.files && this.files[0]; this.value = '';
+    NVHPProfiel.upload(f, function (fout) { if (fout) { toast(fout); return; } P = lees(); beeld = {}; naarForm(); alles(); toast('Je gegevens zijn geladen en bewaard op dit apparaat.'); });
+  });
   naarForm(); alles();
 })();

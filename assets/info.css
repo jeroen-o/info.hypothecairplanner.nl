@@ -238,3 +238,9 @@
 .deelbalk-k a:hover,.deelbalk-k button:hover{background:#eef3f6}
 .deelbalk-k .db-wa{background:#25d366;border-color:#25d366;color:#fff}
 .deelbalk-k .db-wa:hover{background:#1ebe5b}
+/* gegevens als bestand */
+.pb-blok{border-top:1px solid #dde5ea;margin-top:16px;padding-top:14px}
+.pb-blok h3{font:700 16px var(--head);color:var(--navy);margin:0 0 6px}
+.pb-blok p{margin:0 0 10px;font-size:14px;max-width:860px}
+.pb-knoppen{display:flex;flex-wrap:wrap;gap:8px}
+.pb-knoppen .btn-n,.pb-up{min-height:40px;display:inline-flex;align-items:center;cursor:pointer;border:0}

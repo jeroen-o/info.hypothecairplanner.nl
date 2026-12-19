@@ -12,6 +12,8 @@ SITE = 'https://info.hypothecairplanner.nl/'
 
 # (naam, url, submenu)  – eigen pagina's als relatieve url
 # Alleen pagina's die op info.hypothecairplanner.nl zelf staan
+UITLEG_PB = 'Je gegevens staan alleen in deze browser, niet op een server van de NVHP. Dat is goed voor je privacy, maar ze zijn weg als je je browsergeschiedenis of cookies wist, een privévenster gebruikt of op een andere computer of telefoon werkt. Download daarom een bestand met je gegevens, logo en foto. Daarmee zet je alles in één keer terug of over naar een ander apparaat, en kunnen collega’s op kantoor starten met dezelfde kantoorgegevens en hetzelfde logo. Bewaar het bestand op een veilige plek: er staan je contactgegevens in. Het werkt op alle pagina’s met je gegevens: Brochures, Consumenten marketing en Marketingstudio.'
+
 MENU = [
     ('Home', './', []),
     ('Consumenten marketing met eigen naam en logo', 'consumenten-marketing.html', []),
@@ -91,6 +93,13 @@ def footer(pre=''):
     f = f.replace('{{NIEUWS}}', nw).replace('href="branchenieuws.html', 'href="' + pre + 'branchenieuws.html').replace('href="nieuws-', 'href="' + pre + 'nieuws-')
     return f.replace('src="assets/', 'src="' + pre + 'assets/')
 
+def profielbestand_html(p):
+    """Blok 'Je gegevens als bestand' (download/upload), p = voorvoegsel van de id's."""
+    return (f'<div class="pb-blok"><h3>Je gegevens als bestand</h3><p>{UITLEG_PB}</p><div class="pb-knoppen">'
+            f'<button type="button" class="btn-n" id="{p}-pb-down">Gegevens downloaden</button>'
+            f'<label class="btn-l pb-up">Gegevens uploaden<input id="{p}-pb-up" type="file" accept=".json,application/json" class="sr"></label></div></div>')
+
+
 def pagina(pad, titel, oms, actief, sub, items, inhoud, extra_kop='', scripts='', pre='', og=None):
     canon = SITE + ('' if pad == 'index.html' else pad)
     og = dict(og or {'kicker': 'NVHP', 'titel': titel})
@@ -115,7 +124,7 @@ def pagina(pad, titel, oms, actief, sub, items, inhoud, extra_kop='', scripts=''
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;700&family=Ruda:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{pre}assets/style.css?v=20261217mq">
-<link rel="stylesheet" href="{pre}assets/info.css?v=21">
+<link rel="stylesheet" href="{pre}assets/info.css?v=22">
 <link rel="canonical" href="{canon}">
 <meta name="theme-color" content="#234765">
 <meta property="og:type" content="website">

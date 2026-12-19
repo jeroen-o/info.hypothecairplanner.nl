@@ -1,7 +1,7 @@
 """Marketingstudio: extra marketingmaterialen met eigen naam en logo, alles in de browser.
 Ook de rekenhulp (rekenhulp.html) en de persoonlijke adviseurspagina (adviseur.html)."""
 import json, os, re
-from bouw import pagina, e, R, SITE
+from bouw import pagina, e, R, SITE, profielbestand_html
 from studio_data import FOTOS, THEMA, BRIEVEN, CHECKLISTS, PLANNER
 
 MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december']
@@ -44,6 +44,7 @@ PROFIEL = '''<section class="card" aria-labelledby="st-prof"><h2 class="card-h" 
   <button type="button" class="br-weg" id="st-foto-weg">Foto verwijderen</button></div>
 </div>
 <p class="br-status" id="st-status" role="status" aria-live="polite"></p>
+{PB}
 </section>'''
 
 
@@ -101,11 +102,12 @@ def bouw():
                   '<div><h3>Rekenhulp maandlasten</h3><p>Een eenvoudige rekenhulp die annuïtair, lineair en aflossingsvrij vergelijkt, met jouw gegevens. Te delen als link of in te sluiten op je website.</p>'
                   '<input id="st-rek-u" class="st-url" readonly aria-label="Link naar je rekenhulp"><div class="st-knoppen"><a class="btn-n" id="st-rek-open" target="_blank" rel="noopener">Bekijk rekenhulp</a>' + knop('st-rek-kopie', 'Kopieer link', 'btn-l') + knop('st-rek-embed', 'Kopieer insluitcode', 'btn-l') + '</div></div></div>'
                   '<p class="st-let">Logo op deze pagina’s: alleen via de logo-URL hierboven, want een geüpload logo past niet in een link.</p>')
+    profiel = PROFIEL.replace('{PB}', profielbestand_html('st'))
     inhoud = f'''<section class="band top"><div class="wrap">
 <h1 class="pag-h1">Marketingstudio</h1>
 <div class="intro-box"><p>Maak in een paar klikken marketingmateriaal met je eigen naam, logo en contactgegevens: een LinkedIn-carrousel, een story, een flyer met QR-code, een banner voor je e-mail, een nieuwsbriefblok, een videoscript, klantbrieven, checklists en een reviewkaartje. Alles wordt in je eigen browser gemaakt; er gaat niets naar een server.</p></div>
 <nav class="st-inhoud" aria-label="Onderdelen"><a href="#st-carrousel">Carrousel</a><a href="#st-story">Story</a><a href="#st-flyer">Flyer</a><a href="#st-mail">E-mailbanner</a><a href="#st-nb">Nieuwsbrief</a><a href="#st-video">Videoscript</a><a href="#st-review">Reviewkaartje</a><a href="#st-brief">Klantbrieven</a><a href="#st-check">Checklists</a><a href="#st-plan">Jaarplanner</a><a href="#st-online">Online pagina en rekenhulp</a></nav>
-{PROFIEL}
+{profiel}
 <div class="status-bar" role="note"><p><strong>Let op: jij bent verantwoordelijk voor wat je verstuurt.</strong> Vermeld alleen de titel Erkend Hypothecair Planner als je die titel daadwerkelijk voert. Controleer de teksten voordat je ze gebruikt; ze zijn algemeen en geen advies voor een individuele klant.</p></div>
 <section class="card st-onderwerp" aria-labelledby="st-ow"><h2 class="card-h" id="st-ow">Kies een onderwerp</h2><p class="st-uitleg">Dit onderwerp gebruiken de carrousel, story, flyer, e-mailbanner, nieuwsbrief en het videoscript. De foto’s komen van hypothecairplanner.nl.</p>{kies}</section>
 {''.join(blokken)}
@@ -117,7 +119,7 @@ def bouw():
 <div class="mk-toast" id="st-toast" role="status" aria-live="polite"></div>
 </div></section>
 <script id="st-data" type="application/json">{js(data)}</script>'''
-    scripts = '<script src="assets/vendor/qrcode.js?v=1.4.4"></script>\n<script src="assets/vendor/pdf-lib.min.js"></script>\n<script src="assets/studio.js?v=' + _v('assets/studio.js') + '"></script>'
+    scripts = '<script src="assets/profielbestand.js?v=' + _v('assets/profielbestand.js') + '"></script>\n<script src="assets/vendor/qrcode.js?v=1.4.4"></script>\n<script src="assets/vendor/pdf-lib.min.js"></script>\n<script src="assets/studio.js?v=' + _v('assets/studio.js') + '"></script>'
     pagina('marketingstudio.html', 'Marketingstudio', 'Maak marketingmateriaal met je eigen naam en logo: LinkedIn-carrousel, story, flyer met QR-code, e-mailbanner, nieuwsbriefblok, videoscript, klantbrieven, checklists en een reviewkaartje.',
            'Marketingstudio', None, [('Marketingstudio', None)], inhoud, scripts=scripts,
            og={'kicker': 'Marketingstudio', 'titel': 'Marketingmateriaal met je eigen naam en logo', 'sub': 'Carrousel, story, flyer, e-mailbanner, nieuwsbrief, klantbrieven en checklists'})

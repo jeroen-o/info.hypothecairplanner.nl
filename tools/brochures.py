@@ -1,6 +1,6 @@
 """Brochurepagina: NVHP-brochures met persoonlijke versie (gegevens adviseur in de PDF)."""
 import json, os, subprocess
-from bouw import pagina, e, R, N
+from bouw import pagina, e, R, N, profielbestand_html
 
 # slug, titel (zoals op hypothecairplanner.nl), thema
 BROCHURES = [
@@ -91,6 +91,7 @@ def bouw():
 </div>
 <p class="br-status" id="br-status" role="status" aria-live="polite"></p>
 <p class="br-noot">Je gegevens worden alleen op dit apparaat bewaard en ook gebruikt op de pagina <a href="consumenten-marketing.html">Consumenten marketing met eigen naam en logo</a>. <button type="button" class="br-weg" id="br-wis">Gegevens wissen</button></p>
+''' + profielbestand_html('br') + '''
 </section>
 
 <div class="status-bar" role="note"><p><strong>Let op: jij bent verantwoordelijk voor wat je verstuurt.</strong> Vermeld alleen de titel Erkend Hypothecair Planner als je die titel daadwerkelijk voert, en controleer je gegevens voordat je de brochure deelt.</p></div>
@@ -101,7 +102,7 @@ def bouw():
 <div class="mk-toast" role="status" aria-live="polite" id="br-toast"></div>
 </div></section>'''
     scripts = ('<script id="br-data" type="application/json">' + json.dumps(data, ensure_ascii=False) + '</script>\n'
-               '<script src="assets/vendor/pdf-lib.min.js"></script>\n<script src="assets/brochure.js?v=3"></script>\n')
+               '<script src="assets/vendor/pdf-lib.min.js"></script>\n<script src="assets/profielbestand.js?v=1"></script>\n<script src="assets/brochure.js?v=4"></script>\n')
     pagina('brochures.html', 'Brochures met eigen naam en logo', 'De NVHP-brochures voor je klanten, ook als persoonlijke PDF met je eigen naam, logo, foto en contactgegevens.',
            'Materialen', 'Brochures met eigen naam en logo', [('Materialen', 'materialen.html'), ('Brochures met eigen naam en logo', None)], inhoud, scripts=scripts,
            og={'kicker': 'Brochures', 'titel': 'NVHP-brochures met jouw naam en logo', 'sub': f'{len(BROCHURES)} brochures · ook als persoonlijke PDF met jouw naam, logo en foto', 'covers': ['brochures/cover/%s.jpg' % s for s, _ in BROCHURES[:3]]})

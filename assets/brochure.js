@@ -81,6 +81,12 @@
     P = lees(); naarForm(); status('Gegevens gewist.');
   });
 
+  $('br-pb-down').addEventListener('click', function () { bewaar(); var r = NVHPProfiel.download(); toast(r === 'leeg' ? 'Vul eerst je gegevens in.' : 'Bestand gedownload. Bewaar het op een veilige plek.'); });
+  $('br-pb-up').addEventListener('change', function () {
+    var f = this.files && this.files[0]; this.value = '';
+    NVHPProfiel.upload(f, function (fout) { if (fout) { toast(fout); return; } P = lees(); naarForm(); status('Gegevens geladen uit het bestand.'); toast('Je gegevens zijn geladen en bewaard op dit apparaat.'); });
+  });
+
   /* ---- hulpjes voor beelden ---- */
   function bytesUitDataUrl(u) { var b = atob(u.split(',')[1]), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
   function canvasPng(c) { return new Promise(function (ok) { c.toBlob(function (b) { b.arrayBuffer().then(function (x) { ok(new Uint8Array(x)); }); }, 'image/png'); }); }
