@@ -36,7 +36,7 @@ def bouw():
                      f'<a class="btn-mint" href="{u}" tabindex="-1" aria-hidden="true">{e(k)}{CHEV}</a></article>' for n, u, t, k in TEGELS)
     nw = nieuws()
     inhoud = f'''<section class="band top"><div class="wrap">
-<h1 class="pag-h1">Voor de Hypothecair Planner</h1>
+<h1 class="pag-h1">Marketing voor de Hypothecair Planner</h1>
 <div class="intro-box"><p class="kicker">info.hypothecairplanner.nl</p>
 <p>Praktische hulpmiddelen van de Nederlandse Vereniging van Hypothecair Planners: materialen om met je klanten te delen, persoonlijke brochures, de agenda van de masterclasses en het laatste nieuws uit de branche.</p>
 <p>Alles werkt in je browser. Je gegevens blijven op je eigen apparaat.</p></div>
@@ -53,7 +53,7 @@ def bouw():
 .intro-box p+p{margin-top:10px}
 </style>
 '''
-    pagina('index.html', 'Hulpmiddelen voor de Hypothecair Planner',
+    pagina('index.html', 'Marketing voor de Hypothecair Planner',
            'Consumentenmarketing, persoonlijke brochures, de masterclassagenda en het laatste nieuws voor hypotheekadviseurs, van de Nederlandse Vereniging van Hypothecair Planners.',
            'Home', None, [], inhoud, extra_kop=extra,
-           og={'kicker': 'NVHP', 'titel': 'Hulpmiddelen voor de Hypothecair Planner', 'sub': 'Consumenten Marketing · Brochures · Masterclasses · Branchenieuws', 'naam': 'home'})
+           og={'kicker': 'NVHP', 'titel': 'Marketing voor de Hypothecair Planner', 'sub': 'Consumentenmarketing · Brochures · Marketingstudio · Masterclasses · Branchenieuws', 'naam': 'home'})
