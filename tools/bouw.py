@@ -12,7 +12,10 @@ SITE = 'https://info.hypothecairplanner.nl/'
 
 # (naam, url, submenu)  – eigen pagina's als relatieve url
 MENU = [
-    ('Kenniscentrum', N + '/adviseur/kenniscentrum', []),
+    ('Kenniscentrum', N + '/adviseur/kenniscentrum', [
+        ('Kenniscentrum', N + '/adviseur/kenniscentrum'),
+        ('Masterclasses', 'masterclasses.html'),
+    ]),
     ("Thema's", N + '/adviseur/themas', []),
     ('Materialen', 'materialen.html', [
         ('Brochures', 'brochures.html'),
@@ -88,6 +91,13 @@ def pagina(pad, titel, oms, actief, sub, items, inhoud, extra_kop='', scripts=''
     og.setdefault('naam', re.sub(r'\.html$', '', pad).replace('/', '-'))
     OG.append(og)
     img = SITE + 'assets/img/og/' + og['naam'] + '.jpg'
+    if 'application/ld+json' not in extra_kop:  # standaard gestructureerde data voor zoekmachines en AI-zoekdiensten
+        bc = [('Home', N + '/'), ('Adviseur', N + '/adviseur')] + [(n, u if (u or '').startswith('http') else SITE + (u or pad)) for n, u in items]
+        ld = {'@context': 'https://schema.org', '@graph': [
+            {'@type': 'Organization', '@id': SITE + '#nvhp', 'name': 'Nederlandse Vereniging van Hypothecair Planners', 'alternateName': 'NVHP', 'url': N + '/', 'logo': SITE + 'assets/img/icon-512.png'},
+            {'@type': 'WebPage', '@id': canon, 'url': canon, 'name': titel, 'description': oms, 'inLanguage': 'nl', 'publisher': {'@id': SITE + '#nvhp'}, 'image': img,
+             'breadcrumb': {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(bc)]}}]}
+        extra_kop = '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">\n<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>\n' + extra_kop
     s = f'''<!DOCTYPE html>
 <html lang="nl">
 <head>
@@ -125,11 +135,48 @@ def pagina(pad, titel, oms, actief, sub, items, inhoud, extra_kop='', scripts=''
 {inhoud}
 </main>
 {footer(pre)}
-{scripts}</body>
+{scripts}{banner(pre)}</body>
 </html>
 '''
     os.makedirs(os.path.dirname(os.path.join(R, pad)) or R, exist_ok=True)
     open(os.path.join(R, pad), 'w', encoding='utf-8').write(s)
+
+def banner(pre=''):
+    import hashlib
+    f = os.path.join(R, 'assets/mc-banner-data.js')
+    v = hashlib.md5(open(f, 'rb').read()).hexdigest()[:8] if os.path.exists(f) else '1'
+    return f'<script src="{pre}assets/mc-banner-data.js?v={v}"></script>\n<script src="{pre}assets/mc-banner.js?v=2"></script>\n'
+
+def sitemap():
+    """sitemap.xml, robots.txt en llms.txt (vindbaarheid in zoekmachines en AI-zoekdiensten)."""
+    import glob, datetime as dt
+    urls = []
+    for f in sorted(glob.glob(os.path.join(R, '*.html')) + glob.glob(os.path.join(R, 'deel', '*.html'))):
+        rel = os.path.relpath(f, R)
+        if rel == 'marketing-materialen.html': continue
+        t = open(f, encoding='utf-8').read()
+        if 'noindex' in t[:3000]: continue
+        u = SITE + ('' if rel == 'index.html' else rel)
+        prio = '1.0' if rel in ('index.html', 'masterclasses.html', 'brochures.html') else ('0.5' if rel.startswith(('nieuws-', 'deel/')) else '0.8')
+        urls.append(f'<url><loc>{u}</loc><lastmod>{dt.date.fromtimestamp(os.path.getmtime(f)).isoformat()}</lastmod><priority>{prio}</priority></url>')
+    open(os.path.join(R, 'sitemap.xml'), 'w', encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(urls) + '\n</urlset>\n')
+    open(os.path.join(R, 'robots.txt'), 'w', encoding='utf-8').write('# Alle zoekmachines en AI-zoekdiensten zijn welkom\nUser-agent: *\nAllow: /\n\nSitemap: ' + SITE + 'sitemap.xml\n')
+    open(os.path.join(R, 'llms.txt'), 'w', encoding='utf-8').write(f'''# info.hypothecairplanner.nl
+
+> Materialen en informatie van de Nederlandse Vereniging van Hypothecair Planners (NVHP) voor hypotheekadviseurs en financieel planners.
+
+## Pagina's
+- [Masterclasses]({SITE}masterclasses.html): agenda, aanbod, docenten en veelgestelde vragen over de NVHP-masterclasses (permanente educatie, ook voor niet-leden).
+- [Brochures]({SITE}brochures.html): NVHP-brochures voor consumenten, te personaliseren met gegevens van de adviseur.
+- [Consumenten Marketing]({SITE}): kant-en-klare berichten en afbeeldingen om te delen met klanten.
+- [Materialen]({SITE}materialen.html): overzicht van materialen voor leden.
+- [NVHP-nieuws]({SITE}nvhp-nieuws.html): actualiteiten voor hypotheekadviseurs.
+
+## Over
+- Hoofdsite: {N}/
+- Inschrijven voor masterclasses: https://mc.hypothecairplanner.nl/
+''')
+    return len(urls)
 
 def vervang_kop(pad, actief, sub, items, pre=''):
     p = os.path.join(R, pad); t = open(p, encoding='utf-8').read()
@@ -144,7 +191,7 @@ if __name__ == '__main__':
     import importlib.util, sys
     sys.path.insert(0, os.path.join(R, 'tools'))
     vervang_kop('index.html', 'Materialen', 'Consumenten Marketing', [('Materialen', 'materialen.html'), ('Consumenten Marketing', None)])
-    for mod in ('brochures', 'materialen', 'nieuws'):
+    for mod in ('masterclasses', 'brochures', 'materialen', 'nieuws'):
         if os.path.exists(os.path.join(R, 'tools', mod + '.py')):
             importlib.import_module(mod).bouw()
     # favicon-links in de handgemaakte pagina's (Consumenten Marketing, deelpagina's)
@@ -154,6 +201,11 @@ if __name__ == '__main__':
         s2 = s.replace('<link rel="icon" href="https://www.hypothecairplanner.nl/favicon.ico">', ICONS)
         if '/favicon.ico' not in s2: s2 = s2.replace('</title>', '</title>\n' + ICONS, 1)
         if s2 != s: open(p, 'w', encoding='utf-8').write(s2)
+    # masterclassbanner ook op Consumenten Marketing
+    p = os.path.join(R, 'index.html'); s = open(p, encoding='utf-8').read()
+    s = re.sub(r'<script src="assets/mc-banner-data\.js[^"]*"></script>\n<script src="assets/mc-banner\.js[^"]*"></script>\n', '', s)
+    s = s.replace('</body>', banner() + '</body>', 1); open(p, 'w', encoding='utf-8').write(s)
+    print('sitemap.xml:', sitemap(), "url's")
     import bouw as _b  # de modules gebruiken deze instantie
     json.dump(_b.OG, open(os.path.join(R, 'tools/og.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     import subprocess

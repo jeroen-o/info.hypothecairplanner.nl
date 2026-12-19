@@ -9,3 +9,8 @@ Materialen voor de Hypothecair Planner, in de huisstijl van hypothecairplanner.n
 
 Header, menu en footer: `python3 tools/bouw.py` (bouwt ook brochures, materialen en nieuws). Vereist `pdfinfo`/`pdftoppm` en Pillow.
 Het adviseursprofiel wordt alleen in de browser bewaard (localStorage) en gedeeld tussen Consumenten Marketing en Brochures.
+
+## Masterclasses
+- `masterclasses.html` wordt gebouwd door `tools/masterclasses.py` uit `masterclasses/data.json` (kopie van de agenda op mc.hypothecairplanner.nl). Teksten, docentprofielen en FAQ zijn eigen redactie.
+- De banner (`assets/mc-banner.js` + `assets/mc-banner-data.js`) staat op alle pagina's.
+- `python3 tools/bouw.py` schrijft ook `sitemap.xml`, `robots.txt` en `llms.txt`.

@@ -1,0 +1,5 @@
+# Alle zoekmachines en AI-zoekdiensten zijn welkom
+User-agent: *
+Allow: /
+
+Sitemap: https://info.hypothecairplanner.nl/sitemap.xml
