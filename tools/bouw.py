@@ -40,11 +40,12 @@ def header(actief, sub=None, pre=''):
             li.append('<li><a href="%s"%s>%s</a></li>' % (e(url(u, pre)), a, e(naam)))
     return f'''<header class="site-head">
   <div class="head-in">
-    <a class="logo" href="{N}/" aria-label="NVHP – Nederlandse Vereniging van Hypothecair Planners"><img src="{pre}assets/img/nvhp-logo.png?v=2" alt="NVHP – Nederlandse Vereniging van Hypothecair Planners. Voor een hypotheek die klopt" width="1280" height="857"></a>
+    <a class="logo" href="{pre or './'}" aria-label="NVHP – startpagina info.hypothecairplanner.nl"><img src="{pre}assets/img/nvhp-logo.png?v=2" alt="NVHP – Nederlandse Vereniging van Hypothecair Planners. Voor een hypotheek die klopt" width="1280" height="857"></a>
     <div class="head-r">
       <div class="terug-nav"><a class="btn-terug" href="{N}/adviseur"><svg width="8" height="14" viewBox="0 0 8 14" aria-hidden="true"><path d="M7 1L1 7l6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Terug naar Hypothecairplanner.nl</a></div>
     </div>
   </div>
+  <nav class="info-nav" aria-label="Hoofdmenu"><ul>{''.join(li)}</ul></nav>
 </header>'''
 
 def crumbs(items, pre=''):
@@ -86,7 +87,7 @@ def pagina(pad, titel, oms, actief, sub, items, inhoud, extra_kop='', scripts=''
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;700&family=Ruda:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{pre}assets/style.css?v=20261217mq">
-<link rel="stylesheet" href="{pre}assets/info.css?v=8">
+<link rel="stylesheet" href="{pre}assets/info.css?v=11">
 <link rel="canonical" href="{canon}">
 <meta name="theme-color" content="#234765">
 <meta property="og:type" content="website">

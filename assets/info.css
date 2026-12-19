@@ -107,3 +107,30 @@
   .site-head .terug-nav{width:100%}
 }
 .band.top{padding-top:22px}
+/* eigen navigatie: alleen pagina's van info.hypothecairplanner.nl */
+.info-nav{background:var(--navy);margin-top:6px}
+.info-nav ul{list-style:none;margin:0 auto;padding:0 16px;max-width:1152px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.info-nav ul::-webkit-scrollbar{display:none}
+.info-nav li{flex:none}
+.info-nav a{display:block;padding:15px 16px 13px;color:#fff;text-decoration:none;font:700 15px/1.2 var(--body);white-space:nowrap;border-bottom:3px solid transparent}
+.info-nav a:hover{background:rgba(255,255,255,.08)}
+.info-nav a.active{border-bottom-color:var(--mint);color:#fff}
+.info-nav a:focus-visible{outline:2px solid var(--mint);outline-offset:-2px}
+.info-nav li:first-child a{padding-left:0}
+@media (max-width:600px){
+  .info-nav ul{gap:0;padding:0 8px}
+  .info-nav a{padding:13px 10px 11px;font-size:14px}
+  .info-nav li:first-child a{padding-left:8px}
+}
+@media print{.info-nav{display:none}}
+@media (max-width:600px){
+  .info-nav ul{flex-wrap:wrap;overflow:visible;justify-content:center;padding:4px 6px}
+  .info-nav a,.info-nav li:first-child a{padding:9px 9px 7px}
+}
+@media (max-width:600px){
+  .site-head .head-in{flex-wrap:nowrap;gap:12px;padding:10px 12px 8px}
+  .site-head .logo img{width:118px}
+  .site-head .head-r{flex-basis:auto;padding:0;justify-content:flex-end}
+  .site-head .terug-nav{width:auto}
+  .btn-terug{width:auto;font-size:13px;line-height:1.25;padding:9px 11px;gap:7px;text-align:left}
+}
