@@ -15,3 +15,7 @@ Het adviseursprofiel wordt alleen in de browser bewaard (localStorage) en gedeel
 - De banner (`assets/mc-banner.js` + `assets/mc-banner-data.js`) staat op alle pagina's.
 - `python3 tools/bouw.py` schrijft ook `sitemap.xml`, `robots.txt` en `llms.txt`.
 - De agenda wordt elke dag om 04:17 UTC bijgewerkt door `.github/workflows/masterclasses.yml` (`node tools/masterclasses_ophalen.js` + `python3 tools/bouw.py`). Handmatig starten kan via Actions → Masterclasses bijwerken → Run workflow.
+
+## Branchenieuws
+- Elke maandag om 07:23 (Amsterdam) zoekt een geplande Claude-taak het nieuws van de afgelopen week, schrijft 4–10 berichten in `nieuws/artikelen.json`, bouwt de site (`python3 tools/bouw.py`), test en publiceert.
+- De berichten zijn AI-samenvattingen van openbare bronnen; op elke berichtpagina staat een verantwoording.
