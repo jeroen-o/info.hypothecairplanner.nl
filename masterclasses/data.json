@@ -1,5 +1,5 @@
 {
- "opgehaald": "2026-12-19T09:00:26.350Z",
+ "opgehaald": "2026-12-20T10:08:52.546Z",
  "bron": "https://mc.hypothecairplanner.nl/",
  "cursussen": [
   {
@@ -337,7 +337,7 @@
      "eind": "17:00",
      "docent": "Frank Paalman",
      "locatie": "Hoevelaken",
-     "plaatsen": 1,
+     "plaatsen": 6,
      "prijs": "€ 167,50"
     }
    ]
@@ -377,7 +377,7 @@
      "eind": "13:00",
      "docent": "Eric Bastiaan Pothoven",
      "locatie": "Hoevelaken",
-     "plaatsen": 9,
+     "plaatsen": 8,
      "prijs": "€ 167,50"
     }
    ]
@@ -397,7 +397,7 @@
      "eind": "17:00",
      "docent": "Monique Londema Trainer en Opleider",
      "locatie": "Hoevelaken",
-     "plaatsen": 1,
+     "plaatsen": 2,
      "prijs": "€ 167,50"
     }
    ]
