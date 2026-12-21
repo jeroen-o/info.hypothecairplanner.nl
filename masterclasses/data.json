@@ -1,5 +1,5 @@
 {
- "opgehaald": "2026-12-20T10:08:52.546Z",
+ "opgehaald": "2026-12-21T11:49:30.222Z",
  "bron": "https://mc.hypothecairplanner.nl/",
  "cursussen": [
   {
@@ -36,7 +36,7 @@
      "eind": "17:00",
      "docent": "Rob Timmermans",
      "locatie": "Eindhoven Van der Valk",
-     "plaatsen": 22,
+     "plaatsen": 20,
      "prijs": "€ 167,50"
     },
     {
@@ -152,7 +152,7 @@
      "eind": "13:00",
      "docent": "Jasper Horsthuis",
      "locatie": "Eindhoven Van der Valk",
-     "plaatsen": 16,
+     "plaatsen": 14,
      "prijs": "€ 251"
     }
    ]
@@ -281,7 +281,7 @@
      "eind": "17:00",
      "docent": "Rob Timmermans",
      "locatie": "Hoevelaken",
-     "plaatsen": 20,
+     "plaatsen": 22,
      "prijs": "€ 167,50"
     },
     {
@@ -299,7 +299,7 @@
      "eind": "13:00",
      "docent": "Rob Timmermans",
      "locatie": "Eindhoven Van der Valk",
-     "plaatsen": 22,
+     "plaatsen": 20,
      "prijs": "€ 167,50"
     },
     {
@@ -397,7 +397,7 @@
      "eind": "17:00",
      "docent": "Monique Londema Trainer en Opleider",
      "locatie": "Hoevelaken",
-     "plaatsen": 2,
+     "plaatsen": 0,
      "prijs": "€ 167,50"
     }
    ]
