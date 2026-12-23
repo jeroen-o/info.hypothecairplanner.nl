@@ -110,7 +110,7 @@ def bouw():
                   '<p class="sv-noot-k">Een eigen omslagfoto wordt niet bewaard en geldt alleen voor deze afdruk of PDF. Kies een liggende foto van mensen in een gewone situatie.</p>')
         profiel = vervang(sv.PROFIEL).replace('<label class="sv-check">', omslag + '<label class="sv-check">', 1)
         pdf = f'brochures/handboek/nvhp-{slug}-2027.pdf'
-        pdfknop = f'<a class="btn-l" href="{pdf}">PDF zonder kantoorgegevens</a>' if os.path.exists(os.path.join(R, pdf)) else ''
+        pdfknop = f'<a class="btn-l" href="{pdf}" target="_blank" rel="noopener">PDF zonder kantoorgegevens</a>' if os.path.exists(os.path.join(R, pdf)) else ''
         inhoud = f'''<section class="band top"><div class="wrap">
 <p class="hb-terug"><a href="brochures-handboek.html">&lsaquo; Alle brochures volgens het handboek</a></p>
 <div class="sv-balk"><p class="sv-balk-t">Online te lezen, af te drukken en als PDF te bewaren met je eigen naam en logo.</p>
@@ -148,10 +148,10 @@ def bouw():
         kaarten.append((zelf, d['titel'], d['sub'], foto, pdf if pdfknop else None, n))
     lijst = ''.join(f'''<article class="hb-kaart"><a class="hb-kaart-f" href="{u}" tabindex="-1" aria-hidden="true"><img src="{f}" alt="" loading="lazy" width="660" height="440"></a>
 <div class="hb-kaart-t"><h2><a href="{u}">{e(t)}</a></h2><p>{e(s)}</p><p class="hb-kaart-m">{n} pagina's · versie {VERSIE}</p>
-<p class="hb-kaart-k"><a class="btn-n" href="{u}">Lezen en personaliseren</a>{f'<a class="btn-l" href="{p}">PDF</a>' if p else ''}</p></div></article>''' for u, t, s, f, p, n in kaarten)
+<p class="hb-kaart-k"><a class="btn-n" href="{u}">Lezen en personaliseren</a>{f'<a class="btn-l" href="{p}" target="_blank" rel="noopener">PDF</a>' if p else ''}</p></div></article>''' for u, t, s, f, p, n in kaarten)
     inhoud = f'''<section class="band top"><div class="wrap">
 <h1 class="pag-h1">Brochures - deze voldoen aan het handboek</h1>
-<div class="intro-box"><p class="kicker">Brochures volgens het handboek</p><p>Deze brochures voldoen aan het <a href="brochures/handboek-nvhp-brochures.pdf">Handboek NVHP-brochures</a>: leesbare tekst in plaats van een afbeelding, een vaste opbouw, een gelabeld fictief voorbeeld, een checklist, een versieregel met peiljaar en een disclaimer. Je zet er je eigen naam, logo, contactgegevens en omslagfoto in, drukt ze af of bewaart ze als PDF, en plaatst ze als bladerbare brochure op je eigen website.</p></div>
+<div class="intro-box"><p class="kicker">Brochures volgens het handboek</p><p>Deze brochures voldoen aan het <a href="brochures/handboek-nvhp-brochures.pdf" target="_blank" rel="noopener">Handboek NVHP-brochures</a>: leesbare tekst in plaats van een afbeelding, een vaste opbouw, een gelabeld fictief voorbeeld, een checklist, een versieregel met peiljaar en een disclaimer. Je zet er je eigen naam, logo, contactgegevens en omslagfoto in, drukt ze af of bewaart ze als PDF, en plaatst ze als bladerbare brochure op je eigen website.</p></div>
 <div class="status-bar" role="note"><p><strong>Ter vergelijking:</strong> de eerdere versies staan voorlopig nog op <a href="brochures.html">Brochures met eigen naam en logo</a>. <strong>Let op: jij bent verantwoordelijk voor wat je verstuurt.</strong> Vermeld de titel Erkend Hypothecair Planner alleen als je die daadwerkelijk voert.</p></div>
 <div class="hb-grid">{lijst}</div>
 </div></section>'''
