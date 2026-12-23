@@ -1,0 +1,185 @@
+{
+  "slug": "familiehypotheek-brochure",
+  "titel": "Familiehypotheek",
+  "kicker": "Lenen bij familie",
+  "sub": "Voor- en nadelen van het lenen van geld bij de familie voor je eigen woning.",
+  "chips": ["Renteaftrek en eisen", "Lenen en schenken", "Afspraken vooraf"],
+  "alt": "Een jong stel zit met twee oudere familieleden aan de eettafel, met koffie en een map met papieren.",
+  "inleiding": {
+    "kop": "Een hypotheek binnen de familie",
+    "p": [
+      "Bij een hypotheek denk je waarschijnlijk aan een lening bij een bank. Maar je mag het geld voor je woning ook bij familie lenen. Dat heet een familiehypotheek.",
+      "Voor beide kanten kan dat aantrekkelijk zijn. Jij leent binnen de familie en kunt de rente onder voorwaarden aftrekken. Je familielid ontvangt rente die vaak hoger is dan de rente op een spaarrekening. Sinds de ruime schenkingsvrijstelling voor de eigen woning in 2024 is afgeschaft, kiezen veel ouders deze weg.",
+      "Er staat wel iets tegenover. De Belastingdienst stelt strenge formele eisen. Wie zich daar niet aan houdt, verliest de renteaftrek of krijgt met schenkbelasting te maken.",
+      "Het wringt vaak pas later. Een familiehypotheek loopt al gauw dertig jaar. In die tijd kan er veel gebeuren: een scheiding, een overlijden, een baan die wegvalt. Dan blijkt of de afspraken goed genoeg waren, en of de familieverhouding ertegen kan.",
+      "Deze brochure legt op hoofdlijnen uit hoe een familiehypotheek werkt, wat zij kan opleveren en wat zij vraagt. Het is algemene informatie, geen persoonlijk advies. Of het voor jou en je familie verstandig is, hangt af van jullie cijfers en jullie verhoudingen. Dat beoordelen wij samen met jullie."
+    ],
+    "tip": "Bespreek een familiehypotheek niet alleen met degene die uitleent, maar ook met andere kinderen of erfgenamen. Een open gesprek of een regeling bij de notaris neemt veel onuitgesproken zorgen weg en voorkomt verrassingen na een overlijden."
+  },
+  "uitleg": [
+    {
+      "kicker": "Uitleg",
+      "kop": "Wat is een familiehypotheek",
+      "blokken": [
+        {"p": "Bij een familiehypotheek leen je het geld voor je woning niet bij een bank, maar bij een familielid. Vaak zijn dat ouders of grootouders. Ook een oom, tante, broer of zus kan geldverstrekker zijn. Je kunt het hele bedrag binnen de familie lenen, of een deel als aanvulling op een hypotheek bij de bank."},
+        {"p": "De rente die je betaalt is aftrekbaar in box 1 van de inkomstenbelasting, net als bij een bankhypotheek. Voorwaarde is dat je aan een aantal formele eisen voldoet. Je familielid ontvangt de rente als inkomen uit vermogen."},
+        {"h": "In welke situaties"},
+        {"ul": [
+          "De aankoop kost meer dan de bank mag financieren. Banken zijn gebonden aan wettelijke leennormen; familie kan het ontbrekende deel aanvullen.",
+          "Je wilt verbouwen of verduurzamen en zoekt een alternatief voor een extra lening bij de bank.",
+          "Je wilt een bestaande hypotheek met een hoge rente aflossen.",
+          "Je ouders of grootouders willen je helpen nu de ruime schenkingsvrijstelling voor de eigen woning niet meer bestaat.",
+          "Je koopt een tweede woning of kantoorruimte aan huis. Let op: dan gelden andere fiscale regels."
+        ]},
+        {"blok": {"k": "OOK BIJ EEN BV OF BUITENLANDSE BANK", "p": "De Belastingdienst hanteert dezelfde regels voor renteaftrek bij een lening van je eigen besloten vennootschap of van een bank die niet in Nederland is gevestigd. Voor ondernemers met een bv en voor expats gelden dus dezelfde voorwaarden als in deze brochure."}}
+      ]
+    },
+    {
+      "kicker": "Voordelen en keerzijde",
+      "kop": "Wat het oplevert en wat het vraagt",
+      "blokken": [
+        {"p": "Een familiehypotheek heeft voordelen voor wie leent en voor wie uitleent: deels fiscaal, deels financieel, deels emotioneel. Tegenover elk voordeel staat een aandachtspunt."},
+        {"tabel": {"kop": ["Wat het kan opleveren", "Wat ertegenover staat"], "rijen": [
+          ["Renteaftrek, net als bij een bank", "Alleen als je aan alle eisen voldoet en elk jaar de leninggegevens doorgeeft"],
+          ["Geen toets op de inkomensnormen van de bank", "Lukt betalen niet, door werkloosheid of arbeidsongeschiktheid, dan raakt dat de familie"],
+          ["Vaak lagere afsluitkosten en boetevrij vervroegd aflossen", "Jullie leggen de afspraken zelf vast en houden de administratie bij"],
+          ["Je familielid ontvangt meer dan spaarrente, volgens een vast contract", "Het vermogen ligt lang vast en telt mee in box 3"],
+          ["Vermogen gaat geleidelijk naar de volgende generatie", "Andere kinderen of kleinkinderen kunnen zich ongelijk behandeld voelen"],
+          ["Zekerheid met een hypotheekrecht is mogelijk", "Daarvoor is een akte bij de notaris nodig"]
+        ]}},
+        {"p": "Bij een familielening betaal je geen borgtochtprovisie voor de Nationale Hypotheek Garantie (NHG); de bescherming van die garantie heb je dan ook niet. Een lening die wordt afgelost of teruggeschonken kan de latere erfbelasting beperken. En de lening staat niet in het kredietregister van het BKR. Een bank ziet de schuld later dus niet vanzelf; je moet haar zelf melden."},
+        {"blok": {"k": "BOX 3 IN BEWEGING", "p": "Voor je familielid telt de lening als vordering mee in box 3. De regels voor box 3 worden herzien, en vorderingen worden daarin anders behandeld dan spaargeld. Wat dat voor jullie betekent, verschilt per jaar. Wij stemmen de fiscale gevolgen vooraf met jullie af."}}
+      ]
+    },
+    {
+      "kicker": "Fiscale eisen",
+      "kop": "Voorwaarden voor renteaftrek",
+      "blokken": [
+        {"p": "Een familielening levert pas fiscaal voordeel op als de Belastingdienst de rente accepteert als aftrekbare hypotheekrente. Voor leningen vanaf 1 januari 2013 gelden deze eisen."},
+        {"ul": [
+          "Je gebruikt de lening voor aankoop, verbouwing of onderhoud van je eigen woning, of voor de afkoop van erfpacht.",
+          "Je lost de lening volledig af in maximaal 360 maanden, annuïtair of lineair, volgens een vooraf vastgelegd schema.",
+          "De rente is marktconform en je betaalt haar daadwerkelijk. Kwijtschelden of verrekenen telt niet als betalen.",
+          "Jij en de geldverstrekker zijn geen fiscale partners van elkaar.",
+          "Je geeft de gegevens van de lening door in je aangifte inkomstenbelasting."
+        ]},
+        {"h": "Marktconforme rente"},
+        {"p": "Marktconform betekent: op het niveau dat een bank onder vergelijkbare omstandigheden zou rekenen. Afwijken mag, als je het kunt motiveren. Zonder hypotheekrecht ligt een hogere rente voor de hand, bij een sterke onderpandwaarde een lagere. Een vaste standaardopslag bovenop de marktrente accepteert de Belastingdienst niet; het meerdere is dan niet aftrekbaar. Is de rente te laag, dan kan de Belastingdienst het verschil als schenking zien, met schenkbelasting als gevolg."},
+        {"blok": {"k": "VOORBEELDEN VAN DE BELASTINGDIENST", "p": "De Belastingdienst heeft voorbeelden gepubliceerd. Een rente iets boven het banktarief werd aanvaard waar de familie geen directe zekerheid kreeg of achtergesteld was bij de bank. Een rente ver boven een beschikbaar alternatief voor een verduurzamingslening werd niet aanvaard. Welke rente bij jullie lening verdedigbaar is, moet per geval worden onderbouwd."}}
+      ]
+    },
+    {
+      "kicker": "Lenen en schenken",
+      "kop": "Lenen combineren met schenken",
+      "blokken": [
+        {"p": "De kracht van een familiehypotheek zit vaak in de combinatie met een jaarlijkse schenking. Jij betaalt rente en trekt die af in je aangifte. Los daarvan schenkt je familielid je een bedrag, bijvoorbeeld rond Kerst of op je verjaardag. De Belastingdienst accepteert dit, mits de twee handelingen aantoonbaar gescheiden zijn en je de rente daadwerkelijk betaalt."},
+        {"h": "Schenken mag, verrekenen niet"},
+        {"p": "Je familielid mag de rente niet kwijtschelden of wegstrepen tegen een schenking. Dan is de rente niet echt betaald en vervalt de aftrek. De keerzijde van schenken: je familielid houdt minder over van de ontvangen rente, en een schenking is een vrije keuze waar je niet op kunt rekenen."},
+        {"tabel": {"kop": ["Schenkingsvrijstelling", "Kenmerk"], "rijen": [
+          ["Jaarlijks, van ouders aan kind", "Elk jaar opnieuw"],
+          ["Jaarlijks, van anderen, zoals grootouders", "Elk jaar opnieuw, lager bedrag"],
+          ["Eenmalig verhoogd, vrij besteedbaar", "Kind tussen 18 en 40 jaar"],
+          ["Eenmalig verhoogd, dure studie", "Aan voorwaarden gebonden"]
+        ]}},
+        {"p": "Een eenmalig verhoogde vrijstelling vervangt de jaarlijkse vrijstelling in het jaar van de schenking. De bedragen wijzigen elk jaar."},
+        {"blok": {"k": "GELDSTROMEN GESCHEIDEN", "p": "Rente betalen en schenken zijn twee aparte transacties, op twee aparte momenten, met twee aparte boekingen. Betalingen lopen via de bank, niet contant, en met een duidelijke omschrijving. Zo kan de Belastingdienst de geldstroom volgen."}}
+      ]
+    },
+    {
+      "kicker": "Vastleggen",
+      "kop": "Afspraken, notaris en bank",
+      "blokken": [
+        {"h": "Onderhands of via de notaris"},
+        {"p": "Een familielening hoeft wettelijk niet via de notaris; een schriftelijke overeenkomst volstaat. Voor een hypotheekrecht is een notariële akte wel verplicht. Je familielid krijgt daarmee een positie die vergelijkbaar is met die van een bank. Bij grote bedragen is een akte ook zonder zekerheid aan te raden."},
+        {"h": "Wat er wordt vastgelegd"},
+        {"ul": [
+          "De hoofdsom en het doel van de lening.",
+          "De looptijd, de aflosvorm en het aflosbedrag per jaar.",
+          "Het rentepercentage, de rentevaste periode en het betaalmoment.",
+          "Wanneer de lening kan worden opgeëist, bijvoorbeeld bij verkoop, niet-nakomen of overlijden.",
+          "Of er zekerheid is: wel of geen hypotheekrecht, eerste of tweede in rang.",
+          "Een uitsluitingsclausule: de bepaling dat de lening of een schenking bij een scheiding niet wordt gedeeld."
+        ]},
+        {"h": "Samen met een bankhypotheek"},
+        {"p": "De bank telt de familielening mee als bestaande maandlast. Je kunt daardoor bij de bank minder lenen. Ook is er een grens aan wat een bank ten opzichte van de woningwaarde mag financieren. Een aanvullende familielening kan bovendien NHG in de weg zitten. Dat toetsen wij vooraf."},
+        {"blok": {"k": "WANNEER HET NIET PAST", "p": "Een familiehypotheek is niet verstandig als de geldverstrekker het bedrag op termijn zelf nodig heeft, als de verhoudingen al onder druk staan of als erfgenamen niet zijn geïnformeerd. Voor een vakantiehuis, beleggingspand of bedrijfspand is geen renteaftrek in box 1 mogelijk. En wie zelf een volledige bankhypotheek kan krijgen tegen vergelijkbare voorwaarden, is daar vaak mee geholpen."}}
+      ]
+    }
+  ],
+  "momenten": {
+    "kop": "Momenten waarop de lening op de proef komt",
+    "intro": "Een familiehypotheek loopt vaak dertig jaar. In die periode kan er veel veranderen. Op deze momenten blijkt wat de afspraken waard zijn.",
+    "items": [
+      {"t": "Je inkomen valt terug", "p": "Bij werkloosheid of arbeidsongeschiktheid kan het betalen van rente en aflossing in de knel komen. Bij een bank is dat een zakelijk gesprek, binnen de familie raakt het de verhoudingen. En rente die je niet betaalt, is ook niet aftrekbaar. Wat er dan gebeurt, hangt af van wat jullie vooraf hebben vastgelegd."},
+      {"t": "Je gaat scheiden", "p": "De familielening hoort bij de schulden die bij een scheiding worden verdeeld. Voor de schoonfamilie kan dat ongemakkelijk uitpakken. Wie blijft verantwoordelijk voor de schuld? Wordt de lening opgeëist, loopt zij door op één naam of wordt zij elders ondergebracht? Een uitsluitingsclausule en heldere afspraken vooraf bepalen hoe dit afloopt."},
+      {"t": "Je familielid overlijdt", "p": "Overlijdt de geldverstrekker, dan valt de vordering in de nalatenschap. De erfgenamen worden samen schuldeiser en kunnen in beginsel rente en aflossing blijven vragen. In een testament kan de schuld geheel of deels worden kwijtgescholden, of worden gebruikt om kinderen gelijk te behandelen. Dat moet dan wel zijn geregeld."},
+      {"t": "Jij overlijdt", "p": "Overlijd jij, dan gaat de schuld over op je partner of je erfgenamen. Zonder voorziening kan je partner met een last achterblijven die niet te dragen is. Een overlijdensrisicoverzekering, die uitkeert als je overlijdt, kan dat opvangen. Daar staat premie tegenover, en het verzekerde bedrag moet passen bij de schuld."},
+      {"t": "Je wilt bij de bank lenen", "p": "Wil je later verbouwen, verhuizen of overstappen naar een banklening, dan telt de familielening mee. De bank ziet de schuld niet in het kredietregister, maar rekent haar wel mee zodra zij ervan weet. Hoeveel ruimte er dan overblijft en of NHG mogelijk is, verschilt per situatie."}
+    ]
+  },
+  "voorbeeld": {
+    "kop": "Rekenvoorbeeld: lenen met en zonder schenking",
+    "intro": "Een kind leent € 200.000 van de ouders voor de eigen woning. In situatie A blijft het daarbij. In situatie B doen de ouders later in het jaar, los van de rentebetaling, een schenking binnen de jaarlijkse vrijstelling.",
+    "aannames": "Fictief voorbeeld. Lening € 200.000 tegen 4,50% rente, eerste jaar, zonder aflossing en zonder belastingeffecten zoals renteaftrek en box 3. De schenking van € 6.000 is een afgeronde aanname, geen wettelijk bedrag. Dit is geen aanbod en geen prognose; tarieven en vrijstellingen wijzigen jaarlijks.",
+    "tabel": {
+      "kop": ["", "A: alleen lenen", "B: lenen en schenken"],
+      "rijen": [
+        ["Lening", "€ 200.000", "€ 200.000"],
+        ["Rente die het kind betaalt", "€ 9.000", "€ 9.000"],
+        ["Aparte schenking van de ouders", "€ 0", "€ 6.000"],
+        ["Per saldo voor het kind", "€ 9.000", "€ 3.000"],
+        ["Per saldo voor de ouders", "€ 9.000", "€ 3.000"]
+      ]
+    },
+    "uitkomst": "De rente blijft in beide situaties volledig betaald; dat is nodig voor de aftrek. De schenking verlaagt wat het kind per saldo kwijt is, en ook wat de ouders overhouden. Wat het na belasting voor beide kanten betekent, hangt af van ieders inkomen en vermogen.",
+    "knoppen": [
+      {"t": "De hoogte van de rente", "p": "Een lagere rente verlaagt je last, een hogere levert je familie meer op. De prijs: te laag kan als schenking gelden, en wat boven marktconform uitkomt is niet aftrekbaar."},
+      {"t": "De schenking", "p": "Een jaarlijkse schenking verlaagt wat je per saldo betaalt. De prijs: je familie houdt minder over, de vrijstelling wijzigt elk jaar en de schenking moet aantoonbaar losstaan van de rente."},
+      {"t": "Wel of geen hypotheekrecht", "p": "Met een hypotheekrecht heeft je familie meer zekerheid, wat een lagere rente kan rechtvaardigen. De prijs: er is een notariële akte nodig, en dat brengt kosten mee."}
+    ]
+  },
+  "checklist": {
+    "kop": "Vragen voordat jullie iets vastleggen",
+    "intro": "Een familiehypotheek raakt twee huishoudens en vaak nog meer familieleden. Deze vragen hebben geen algemeen antwoord.",
+    "vragen": [
+      "Welke rente accepteert de Belastingdienst als marktconform voor jullie lening?",
+      "Kan degene die uitleent het bedrag tientallen jaren missen, ook bij een tegenvaller?",
+      "Wat betekent de lening voor de belasting in box 3 van je familielid, nu en na een wetswijziging?",
+      "Hoeveel kun je nog bij de bank lenen als de familielening meetelt, en blijft NHG mogelijk?",
+      "Wat gebeurt er met de lening als jij gaat scheiden?",
+      "Wat gebeurt er als de geldverstrekker overlijdt en de andere erfgenamen aflossing willen?",
+      "Kan je partner de schuld dragen als jij overlijdt?",
+      "Hoe voorkom je dat andere kinderen of kleinkinderen zich ongelijk behandeld voelen?",
+      "Is een jaarlijkse schenking haalbaar, en hoe blijft die los van de rentebetaling?",
+      "Is een onderhandse overeenkomst genoeg, of is een notariële akte met hypotheekrecht verstandiger?"
+    ],
+    "aanbod": "Wij lopen deze vragen met jullie door, het liefst met beide kanten aan tafel. Pas als de hoofdlijn helder is, heeft een gang naar de notaris zin."
+  },
+  "planner": {
+    "kop": "Wat een Erkend Hypothecair Planner toevoegt",
+    "p": [
+      "Een familiehypotheek is in veel situaties aantrekkelijk, maar de formele eisen zijn streng en de fiscale regels veranderen. Een Erkend Hypothecair Planner beoordeelt eerst of een familiehypotheek voor jullie verstandig is, financieel en in de onderlinge verhoudingen. Soms is de uitkomst dat het niet past. Ook dat hoor je van ons.",
+      "Past het wel, dan onderbouwen wij een marktconforme rente die tegenover de inspecteur te verdedigen is. Wij kijken hoe de lening samengaat met een bankhypotheek, hoe schenken daarin een plaats kan krijgen en wat er in de overeenkomst moet staan. Waar een notaris of belastingadviseur nodig is, stemmen wij dat af. Daarna helpen wij bij het doorgeven van de leninggegevens aan de Belastingdienst.",
+      "Wat vandaag geldt, hoeft volgend jaar niet meer hetzelfde te zijn. Wij houden de ontwikkelingen bij, zodat jullie afspraken blijven passen. De titel is beschermd: planners scholen zich elk jaar bij en zijn gebonden aan een strenge gedragscode. Er zijn ruwweg twaalfhonderd planners, tegenover ruim twintigduizend adviseurs."
+    ],
+    "uitnodiging": "Overwegen jullie een familiehypotheek? Begin met een gesprek met ons, voordat er iets op papier staat. Dat voorkomt bijsturen achteraf."
+  },
+  "citaat": "Goede afspraken vooraf voorkomen ruzie achteraf, en wat vandaag geldt, hoeft volgend jaar niet meer hetzelfde te zijn.",
+  "controle": [
+    "Afschaffing van de verruimde schenkingsvrijstelling eigen woning (jubelton) per 1 januari 2024.",
+    "Eisen renteaftrek voor leningen vanaf 1 januari 2013: volledige aflossing in maximaal 360 maanden, annuïtair of lineair; besteding aan aankoop, verbouwing of onderhoud eigen woning of afkoop erfpacht; geen fiscale partners; gegevens doorgeven via de aangifte inkomstenbelasting.",
+    "Stelling dat de Belastingdienst een vaste standaardopslag bovenop de marktrente niet accepteert en het meerdere niet aftrekbaar is (bron noemt een opslag van 25%; percentage bewust weggelaten).",
+    "Stelling dat een te lage rente als schenking kan worden aangemerkt, met schenkbelasting als gevolg.",
+    "Voorbeelden van de Belastingdienst (publicatie IB 818, voorbeelden van rentepercentages voor familieleningen) zijn kwalitatief samengevat zonder bedragen en percentages; nalopen of de samenvatting de publicatie juist weergeeft.",
+    "Box 3: stelling dat de vordering bij de geldverstrekker meetelt in box 3 en dat het stelsel wordt herzien waarbij vorderingen anders worden behandeld dan spaargeld. De bron noemt invoering van het nieuwe stelsel 'vanaf 2027'; jaartal bewust weggelaten, actuele stand nalopen.",
+    "Schenkingsvrijstellingen: soorten (jaarlijks ouders-kind, jaarlijks overigen, eenmalig verhoogd vrij besteedbaar voor kind van 18 tot 40 jaar, eenmalig verhoogd dure studie) en de regel dat een eenmalig verhoogde vrijstelling de jaarlijkse vervangt in dat jaar. Bedragen bewust weggelaten (bron 2026: € 6.908, € 2.769, € 33.129, € 69.009); bestaan van elke vrijstelling in 2027 nalopen.",
+    "Rekenvoorbeeld: fictieve rente 4,50% en fictieve schenking € 6.000; controleren dat € 6.000 onder de jaarlijkse vrijstelling ouders-kind van 2027 blijft en dat de rente niet als aanbod leest.",
+    "Stelling dat de Belastingdienst lenen en apart terugschenken accepteert mits de handelingen gescheiden zijn en de rente daadwerkelijk wordt betaald.",
+    "NHG: geen borgtochtprovisie bij een familielening; aanvullende familielening kan NHG in de weg zitten. Kostengrens bewust weggelaten (bron 2026: € 470.000, met energiebesparende voorzieningen € 498.200). De toevoeging dat zonder NHG ook de bescherming ontbreekt staat niet letterlijk in de bron.",
+    "Maximale financiering door de bank ten opzichte van de woningwaarde: percentage bewust weggelaten (bron 2026: 100%).",
+    "Stelling dat een familielening niet bij het BKR wordt geregistreerd en dat de bank haar wel meetelt bij de inkomenstoets.",
+    "Stelling dat dezelfde renteaftrekregels gelden voor een lening bij de eigen bv of een niet in Nederland gevestigde bank.",
+    "Stelling dat voor een hypotheekrecht een notariële akte verplicht is en een onderhandse overeenkomst voor de lening zelf volstaat.",
+    "Stelling dat een afgeloste of teruggeschonken lening de erfbelasting kan beperken."
+  ]
+}

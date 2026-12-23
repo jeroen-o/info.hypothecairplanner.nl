@@ -1,0 +1,106 @@
+{
+  "slug": "duurzaam-verbouwen",
+  "titel": "Duurzaam verbouwen",
+  "kicker": "Verduurzamen",
+  "sub": "Wat verduurzamen van je woning vraagt, wat het kan opleveren en waarom de financiering een persoonlijke afweging is.",
+  "chips": ["Isoleren en opwekken", "Spaargeld of lenen", "Energielabel"],
+  "alt": "Een stel bekijkt thuis aan de keukentafel een bouwtekening van hun woning, met een laptop ernaast.",
+  "inleiding": {
+    "kop": "Verduurzamen begint met een rekensom",
+    "p": [
+      "Ga je een woning bouwen of verbouwen, of koop je binnenkort een bestaande woning? Dan is dat een logisch moment om ook naar duurzaamheid te kijken. Maatregelen zijn vaak tegen lagere kosten uit te voeren als er toch al gebouwd of verbouwd wordt.",
+      "Er zijn twee redenen om te investeren. De eerste is het klimaat: we willen zorgvuldiger omgaan met onze planeet. De tweede is financieel: een zuiniger woning kan op langere termijn lagere woonlasten geven en meer waard worden.",
+      "Toch wringt het vaak later. De investering betaal je nu, de besparing komt in de jaren daarna. Spaargeld dat in je woning zit, is niet meer vrij beschikbaar. En een hogere lening betekent een hogere maandlast, ook als je inkomen verandert.",
+      "Hoeveel je bespaart, wat je mag lenen en welke regeling bij jou past, hangt af van je woning, je inkomen en je plannen voor de toekomst. Dat is voor iedereen anders.",
+      "Deze brochure legt op hoofdlijnen uit hoe verduurzamen en financieren samenhangen. Het is algemene informatie en geen persoonlijk advies. Wat het voor jou betekent, rekenen wij graag met je door."
+    ],
+    "tip": "Betrek ons bij je plannen voordat je offertes tekent. De volgorde van maatregelen, subsidie en financiering bepaalt mede wat er mogelijk is, en sommige keuzes zijn achteraf lastig te herstellen."
+  },
+  "uitleg": [
+    {
+      "kicker": "Uitleg",
+      "kop": "Wat kun je doen en hoe betaal je het?",
+      "blokken": [
+        {"h": "Drie stappen bij energiemaatregelen"},
+        {"ul": [
+          "Eerst de energiebehoefte beperken, bijvoorbeeld met dak-, vloer- en gevelisolatie.",
+          "Dan de resterende energie zo veel mogelijk duurzaam opwekken, zoals met zonnepanelen en een warmtepomp.",
+          "Is er toch nog fossiele brandstof nodig, dan zo efficiënt mogelijk, bijvoorbeeld met een hoogrendementsketel."
+        ]},
+        {"p": "Duurzaam is breder dan energie. Denk ook aan materialen die rekening houden met milieu en gezondheid, en aan een tuin waarin regenwater in de grond kan weglopen."},
+        {"h": "Spaargeld, subsidie of lenen"},
+        {"p": "Spaargeld gebruiken kost geen rente, maar het geld zit daarna opgesloten in je woning. Het is er dan niet meer voor andere wensen of tegenvallers. Subsidies van Rijk, provincie of gemeente kunnen bijdragen. Of je in aanmerking komt, hangt af van de maatregel en de voorwaarden, en budgetten kunnen opraken."},
+        {"p": "Je kunt de investering ook meefinancieren in je hypotheek. Voor energiebesparende voorzieningen, zoals isolatie, isolerend glas, een warmtepomp of zonnepanelen, geldt wettelijk extra leenruimte boven de woningwaarde. Hoe slechter het energielabel, hoe groter de extra ruimte op basis van je inkomen. Daar staat tegenover: meer lenen betekent een hogere schuld en een hogere maandlast, die doorloopt als de besparing tegenvalt. Daarnaast bestaan er aparte leningen voor energiebesparing, met eigen voorwaarden en een eigen looptijd."},
+        {"blok": {"k": "HET ENERGIELABEL", "p": "Het energielabel laat zien hoe zuinig een woning is. De labels lopen van zeer zuinig tot G, het laagste label. Verkoop je je woning, dan ben je verplicht een geldig label te tonen en aan de koper te overhandigen."}}
+      ]
+    }
+  ],
+  "momenten": {
+    "kop": "Wanneer gaat verduurzamen spelen?",
+    "intro": "Verduurzamen kan op elk moment, maar op sommige momenten valt er meer te combineren. Dan is ook de financiële afweging groter.",
+    "items": [
+      {"t": "Je koopt een bestaande woning", "p": "Bij de aankoop sluit je toch al een hypotheek af. Maatregelen kun je dan in één keer meenemen in de financiering. Daarvoor moet vooraf duidelijk zijn welk energielabel de woning heeft en welke maatregelen je wilt uitvoeren. Dat vraagt voorbereiding, juist in een periode waarin er al veel op je afkomt."},
+      {"t": "Je gaat verbouwen of bouwen", "p": "Ligt de vloer er toch uit of gaat het dak open, dan zijn isolatie en installaties vaak tegen lagere kosten mee te nemen. De keerzijde is dat de totale investering in één keer hoger wordt. Dan is de vraag of je lasten ook op langere termijn te dragen blijven."},
+      {"t": "Je cv-ketel of dak is aan vervanging toe", "p": "Een vervanging die toch moet gebeuren, is een natuurlijk moment om een zuiniger alternatief te overwegen. Dat alternatief kost meestal meer dan de standaardoplossing. Of het verschil zich terugverdient, hangt af van je woning, je verbruik en de manier waarop je het betaalt."},
+      {"t": "Je wilt later verkopen", "p": "Een beter energielabel kan de waarde en de verkoopbaarheid van je woning ondersteunen. Hoeveel dat uitmaakt, verschilt per woning en per markt. Een investering vlak voor verkoop verdien je niet vanzelf terug in de verkoopprijs, en de lagere energierekening komt dan bij de volgende bewoner terecht."},
+      {"t": "Je inkomen gaat veranderen", "p": "Ga je minder werken, met pensioen of verwacht je gezinsuitbreiding? Dan verandert wat je kunt lenen en wat je maandelijks kunt missen. Een lagere energierekening helpt dan, maar een hogere maandlast drukt juist. Welke van de twee zwaarder weegt, verschilt per situatie en vraagt om een doorrekening."}
+    ]
+  },
+  "voorbeeld": {
+    "kop": "Een rekenvoorbeeld: spaargeld of meefinancieren",
+    "intro": "Sanne en Tom willen hun woning isoleren en zonnepanelen laten leggen. De investering is € 30.000. Ze twijfelen: betalen uit spaargeld of meefinancieren in de hypotheek?",
+    "aannames": "Fictief voorbeeld. Aannames: investering € 30.000, spaargeld vooraf € 40.000, extra lening annuïtair over 30 jaar tegen een rekenrente van 4,00%, bruto maandlast zonder belastingeffect, geschatte besparing op de energierekening € 120 per maand, geen subsidie.",
+    "tabel": {
+      "kop": ["", "Uit spaargeld", "Meefinancieren"],
+      "rijen": [
+        ["Investering", "€ 30.000", "€ 30.000"],
+        ["Extra lening", "€ 0", "€ 30.000"],
+        ["Extra bruto maandlast", "€ 0", "circa € 143"],
+        ["Geschatte lagere energierekening per maand", "€ 120", "€ 120"],
+        ["Spaargeld na de verbouwing", "€ 10.000", "€ 40.000"]
+      ]
+    },
+    "uitkomst": "Uit spaargeld betalen geeft de laagste maandlast, maar de buffer slinkt van € 40.000 naar € 10.000. Meefinancieren houdt de buffer intact, maar de extra maandlast is in dit voorbeeld hoger dan de geschatte besparing. Die besparing staat bovendien niet vast.",
+    "knoppen": [
+      {"t": "Een deel uit spaargeld, een deel lenen", "p": "Een mix verlaagt de extra maandlast en laat een deel van je buffer staan. Je hebt dan wel minder spaargeld achter de hand én een hogere schuld dan zonder verbouwing."},
+      {"t": "Subsidie aanvragen", "p": "Subsidie verlaagt het bedrag dat je zelf moet betalen. Je moet aan de voorwaarden voldoen, vaak eerst zelf voorschieten, en een regeling kan veranderen of uitgeput raken."},
+      {"t": "Maatregelen in fasen uitvoeren", "p": "Spreiden verlaagt de investering per keer. Je loopt dan wel het voordeel mis van alles tegelijk uitvoeren, en later bijlenen kan opnieuw kosten en een andere rente meebrengen."}
+    ]
+  },
+  "checklist": {
+    "kop": "Vragen die om een antwoord vragen",
+    "intro": "Hoe meer van deze vragen je niet kunt beantwoorden, hoe meer reden er is om je plannen eerst te laten doorrekenen.",
+    "vragen": [
+      "Welke maatregelen leveren in jouw woning het meeste op, en in welke volgorde?",
+      "Hoeveel extra kun je voor verduurzaming lenen met jouw inkomen en het energielabel van je woning?",
+      "Voor welke landelijke, provinciale of gemeentelijke subsidie kom je in aanmerking?",
+      "Hoeveel spaargeld kun je missen zonder je andere wensen in de weg te zitten?",
+      "Wat doet een hogere lening met je maandlast, nu en na je pensioen?",
+      "Blijven de lasten te dragen bij ziekte, werkloosheid, overlijden of scheiding?",
+      "Binnen hoeveel jaar verdien je de investering terug, en woon je er dan nog?",
+      "Past een aparte lening voor energiebesparing bij jou, of juist meefinancieren in de hypotheek?"
+    ],
+    "aanbod": "Leg ons je plannen en offertes voor. Wij zetten de mogelijkheden naast elkaar en laten zien wat elke keuze doet met je maandlasten, je buffer en je ruimte voor later."
+  },
+  "planner": {
+    "kop": "Wat een Erkend Hypothecair Planner toevoegt",
+    "p": [
+      "Een offerte van een installateur vertelt wat een maatregel kost. Zij vertelt niet of die uitgave past bij de rest van je leven. Dat is het werk van een Erkend Hypothecair Planner: kijken naar de financiële gevolgen, nu en later, van een beslissing die je nu neemt.",
+      "Wij rekenen niet alleen uit wat je kunt lenen. Wij kijken of je de lasten van je woning kunt blijven dragen en of er daarnaast ruimte blijft voor je andere wensen. Daarbij nemen wij ook de momenten mee waarop het tegenzit: ziekte, werkloosheid, overlijden of scheiding. Subsidies en regelingen die bij jouw maatregelen horen, zoeken wij voor je uit.",
+      "De titel Erkend Hypothecair Planner is voorbehouden aan adviseurs die de hoogste opleiding op het gebied van hypothecair krediet hebben afgerond. Op hun advies is de Gedragscode Erkend Hypothecair Planner van toepassing: jouw belang staat centraal. In Nederland voeren ruwweg twaalfhonderd planners deze titel, tegenover ruim twintigduizend adviseurs."
+    ],
+    "uitnodiging": "Heb je plannen om te verduurzamen, of twijfel je waar je moet beginnen? Neem contact met ons op. Dan rekenen wij jouw situatie met je door."
+  },
+  "citaat": "Verduurzamen is een investering in je woning; of zij ook bij je financiële toekomst past, reken je vooraf door.",
+  "controle": [
+    "Bewust zonder getal beschreven; de bron noemt: financiering tot 100% van de woningwaarde en tot 106% bij energiebesparende voorzieningen. Nalopen of dit in 2027 ongewijzigd geldt.",
+    "Bewust zonder getal beschreven; de bron noemt voor 2026 extra leenbedragen per energielabel (€ 20.000 bij E, F en G; € 15.000 bij C en D; € 10.000 bij A++ tot en met B en woningen zonder geldig label; vervallen voor A+++ en A++++). Bedragen 2027 nalopen; ook de stelling 'hoe slechter het label, hoe meer extra leenruimte'.",
+    "Bewust zonder naam en getal beschreven ('aparte leningen voor energiebesparing'); de bron noemt de Energiebespaarlening van het Nationaal Warmtefonds (maximaal € 29.000, 0% rente bij verzamelinkomen onder € 60.000, geen maximale leeftijd). Naam van de aanbieder is weggelaten vanwege handboek hoofdstuk 4.",
+    "Stelling: bij verkoop van een woning ben je verplicht een geldig energielabel te tonen en aan de koper te overhandigen (bron noemt ook vermelding van de labelklasse in advertenties).",
+    "Stelling: labels lopen 'van zeer zuinig tot G' (bron: A++++ tot en met G).",
+    "Lijst energiebesparende voorzieningen waarvoor extra leenruimte geldt (isolatie, isolerend glas, warmtepomp, zonnepanelen) nalopen tegen de regeling 2027.",
+    "Rekenvoorbeeld: annuïteit € 30.000, 30 jaar, rekenrente 4,00% geeft circa € 143 bruto per maand; besparing € 120 per maand is een fictieve aanname.",
+    "De verwijzing uit de bron naar duurzaamheidsprofiel.nl en warmtefonds.nl is niet overgenomen (handboek hoofdstuk 4).",
+    "Schaarstecijfer: bron noemt circa 1.150 Erkend Hypothecair Planners; tekst gebruikt 'ruwweg twaalfhonderd' conform handboek."
+  ]
+}

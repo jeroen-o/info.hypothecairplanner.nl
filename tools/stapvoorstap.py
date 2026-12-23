@@ -101,11 +101,7 @@ def bouw():
 </section>
 <nav class="sv-blader" id="sv-blader" aria-label="Bladeren"><button type="button" id="sv-vorige">&lsaquo; Vorige</button><span class="sv-teller" id="sv-teller" aria-live="polite"></span><button type="button" id="sv-volgende">Volgende &rsaquo;</button></nav>
 </div>'''
-    inhoud = f'''<section class="band top"><div class="wrap">
-<div class="sv-balk"><p class="sv-balk-t">Online te lezen, af te drukken en als PDF te bewaren met je eigen naam en logo.</p>
-<button type="button" class="btn-mint" id="sv-print">Afdrukken of PDF maken</button></div>
-{profiel}
-<details class="sv-profiel sv-web" id="sv-web"><summary><span>Op je eigen website (iframe of link)</span><span class="sv-status">Insluitcode met je eigen gegevens</span></summary>
+    web = '''<details class="sv-profiel sv-web" id="sv-web"><summary><span>Op je eigen website (iframe of link)</span><span class="sv-status">Insluitcode met je eigen gegevens</span></summary>
 <div class="sv-form">
 <p class="sv-uitleg">Zet het boekje op je eigen website, met je naam, kantoor en contactgegevens erin. Bezoekers lezen het daar online en kunnen het afdrukken of als PDF bewaren. Je gegevens zitten in de link zelf; er wordt niets opgeslagen bij de bezoeker.</p>
 <label class="sv-code">Insluitcode (iframe)<textarea id="sv-iframe" rows="4" readonly></textarea></label>
@@ -113,9 +109,16 @@ def bouw():
 <label class="sv-code">Link naar je persoonlijke boekje<input id="sv-link" readonly></label>
 <div class="sv-rij"><button type="button" class="btn-l" id="sv-link-kopie">Link kopiëren</button><a class="btn-l" id="sv-voorbeeld" href="stap-voor-stap-embed.html" target="_blank" rel="noopener">Voorbeeld bekijken</a></div>
 <p class="sv-noot-k">Een geüpload logo past niet in een link. Wil je je logo in het ingesloten boekje, vul dan hierboven bij <em>Logo-URL</em> het webadres van je logo in (beginnend met https://). Plak de insluitcode in een HTML-blok van je website (bijvoorbeeld WordPress: blok "Aangepaste HTML").</p>
-</div></details>
+</div></details>'''
+    inhoud = f'''<section class="band top"><div class="wrap">
+<div class="sv-balk"><p class="sv-balk-t">Online te lezen, af te drukken en als PDF te bewaren met je eigen naam en logo.</p>
+<button type="button" class="btn-mint" id="sv-print">Afdrukken of PDF maken</button></div>
+{profiel}
+{web}
 {boek}
 </div></section>'''
+    global PROFIEL, WEB
+    PROFIEL, WEB = profiel, web
     lijst = [f'assets/profielbestand.js?v={_v("assets/profielbestand.js")}', f'assets/stapvoorstap.js?v={_v("assets/stapvoorstap.js")}']
     inhoud = ('<section class="band top"><div class="wrap">' + POORT + _slot(inhoud) + '</div></section>')
     kop = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">\n'

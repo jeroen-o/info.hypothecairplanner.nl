@@ -13,6 +13,7 @@
     o.r = o.r === '1';
     return o;
   }
+  var BOEK = document.getElementById('sv-boek'), CFG = { embed: BOEK.getAttribute('data-embed') || 'stap-voor-stap-embed.html', titel: BOEK.getAttribute('data-titel') || 'Stap voor stap uitleg over een hypotheek', naam: BOEK.getAttribute('data-naam') || 'nvhp-stap-voor-stap-hypotheek-2027' };
   var P = EMBED ? uitLink() : lees();
   function melding(t) { var s = $('sv-status'); if (s) s.textContent = t; }
   function el(tag, cls, txt) { var x = document.createElement(tag); if (cls) x.className = cls; if (txt != null) x.textContent = txt; return x; }
@@ -43,7 +44,7 @@
     if (!EMBED) { melding(heeft() ? 'Ingevuld voor ' + (P.k || P.n) : 'Nog geen gegevens ingevuld'); insluit(); }
   }
   function linkUrl() {
-    var basis = location.href.replace(/[#?].*$/, '').replace(/[^\/]*$/, '') + 'stap-voor-stap-embed.html', d = [];
+    var basis = location.href.replace(/[#?].*$/, '').replace(/[^\/]*$/, '') + CFG.embed, d = [];
     LINKVELDEN.forEach(function (k) {
       if (k === 'r') { if (P.r) d.push('r=1'); return; }
       if (k === 'lu' && !/^https:\/\//.test(P.lu || '')) return;
@@ -56,7 +57,7 @@
     if (!$('sv-iframe')) return;
     var u = linkUrl();
     $('sv-link').value = u; $('sv-voorbeeld').href = u;
-    $('sv-iframe').value = '<iframe src="' + esc(u) + '" title="Stap voor stap uitleg over een hypotheek' + (P.k ? ' – ' + esc(P.k) : '') +
+    $('sv-iframe').value = '<iframe src="' + esc(u) + '" title="' + esc(CFG.titel) + (P.k ? ' – ' + esc(P.k) : '') +
       '" style="width:100%;max-width:960px;height:' + $('sv-iframe-h').value + 'px;border:0" loading="lazy"></iframe>';
   }
   function kopieer(tekst, ok) {
@@ -113,13 +114,24 @@
     var boek = $('sv-boek').cloneNode(true);
     boek.querySelectorAll('.sv-terug, .sv-blader, .sv-lees').forEach(function (x) { x.remove(); });
     boek.classList.remove('sv-boekje'); boek.querySelectorAll('.sv-weg').forEach(function (x) { x.classList.remove('sv-weg'); });
-    var naam = 'nvhp-stap-voor-stap-hypotheek-2027' + (P.k ? '-' + P.k.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') : '');
+    var naam = CFG.naam + (P.k ? '-' + P.k.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') : '');
     w.document.open();
     w.document.write('<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><title>' + naam + '</title><base href="' + basis + '">' +
-      '<link rel="stylesheet" href="' + fonts + '"><link rel="stylesheet" href="' + css + '"></head><body class="sv-afdruk">' + boek.outerHTML + '</body></html>');
+      '<link rel="stylesheet" href="' + fonts + '"><link rel="stylesheet" href="' + css + '">' +
+      (BOEK.classList.contains('hb') ? '<style>@page{@bottom-left{content:"' + CFG.titel.replace(/["\\]/g, '') + '";font:8.5pt "Source Sans 3",Verdana,sans-serif;color:#8a8f9c}@bottom-right{content:counter(page);font:8.5pt "Source Sans 3",Verdana,sans-serif;color:#8a8f9c}}@page:first{@bottom-left{content:""}@bottom-right{content:""}}</style>' : '') + '</head><body class="sv-afdruk">' + boek.outerHTML + '</body></html>');
     w.document.close();
     var klaar = false;
-    function druk() { if (klaar) return; klaar = true; w.focus(); w.print(); }
+    function pas() {  // elke pagina moet binnen het vel passen: eerst de volle breedte benutten, daarna licht verkleinen
+      if (!BOEK.classList.contains('hb')) return;
+      var max = 269 * 96 / 25.4;
+      w.document.querySelectorAll('.sv-cover, .sv-blad').forEach(function (s) {
+        if (s.getBoundingClientRect().height <= max) return;
+        s.classList.add('hb-breed');
+        var h = s.getBoundingClientRect().height;
+        if (h > max) s.style.zoom = Math.max(0.8, max / h).toFixed(3);
+      });
+    }
+    function druk() { if (klaar) return; klaar = true; try { pas(); } catch (e) {} w.focus(); w.print(); }
     w.onload = function () { (w.document.fonts && w.document.fonts.ready ? w.document.fonts.ready : Promise.resolve()).then(function () { setTimeout(druk, 300); }); };
     setTimeout(druk, 4000);
   });
@@ -175,4 +187,20 @@
 
   if (!EMBED) { vulForm(); if (!heeft()) { var d = $('sv-profiel'); if (d) d.open = true; } }
   toon();
+
+  var omslag = $('sv-omslag');
+  if (omslag) {
+    var foto = BOEK.querySelector('.sv-foto'), standaard = foto.getAttribute('src');
+    omslag.addEventListener('change', function () {
+      var f = omslag.files[0]; if (!f) return;
+      var u = URL.createObjectURL(f), i = new Image();
+      i.onload = function () {
+        var c = document.createElement('canvas'), s = Math.min(1, 1600 / i.width); c.width = Math.round(i.width * s); c.height = Math.round(i.height * s);
+        c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); foto.src = c.toDataURL('image/jpeg', 0.86); URL.revokeObjectURL(u); melding('Eigen omslagfoto geplaatst (wordt niet bewaard).');
+      };
+      i.onerror = function () { foto.src = standaard; melding('Deze foto kan niet worden gelezen; de standaardfoto blijft staan.'); };
+      i.src = u;
+    });
+    $('sv-omslag-weg').addEventListener('click', function () { foto.src = standaard; omslag.value = ''; });
+  }
 })();

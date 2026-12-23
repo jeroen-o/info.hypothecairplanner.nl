@@ -30,3 +30,11 @@ Het adviseursprofiel wordt alleen in de browser bewaard (localStorage) en gedeel
 - Pagina `stap-voor-stap.html`, gebouwd door `tools/stapvoorstap.py` uit `tools/stapvoorstap_data.json` (31 hoofdstukken, editie 2027).
 - Stijl volgens het Handboek NVHP-brochures (deel B). Bewuste uitzondering op de omvangregel (4, 8 of 12 pagina's): dit naslagboekje telt circa 42 A4-pagina's. Akkoord van de eigenaar, december 2026.
 - Jaarlijks in november nalopen: bedragen, tarieven, de fictieve rentetabel en het versienummer (`VERSIE` in `tools/stapvoorstap.py`).
+
+## Brochures volgens het handboek
+- Pagina `brochures-handboek.html` en per brochure `brochure-<slug>.html` (+ `-embed.html` voor een iframe), gebouwd door `tools/hb.py` uit `tools/hb/<slug>.json`.
+- Opzet volgens het Handboek NVHP-brochures (`brochures/handboek-nvhp-brochures.pdf`): omslag, inleiding, uitleg, momenten, voorbeeld, checklist, de planner, afsluiting. Bestaande brochures met meer inhoud hebben extra uitlegpagina's (12 pagina's); nieuwe brochures houden 8 pagina's aan.
+- Algemene PDF's (zonder kantoorgegevens) staan in `brochures/handboek/`; ze worden met Playwright gemaakt uit de pagina zelf en na een tekstwijziging opnieuw gemaakt.
+- `tools/hb/CONTROLE.md` bevat per brochure de punten die vóór publicatie moeten worden nagelopen.
+- De oude brochures (pagina-afbeeldingen) staan voorlopig nog op `brochures.html`, ter vergelijking.
+- `stap-voor-stap.html` staat achter een wachtwoord (inhoud versleuteld; sleutel in `tools/slot.json`). Let op: deze repo is openbaar, dus de brontekst in `tools/` is voor technische bezoekers wel leesbaar.

@@ -9,7 +9,6 @@ from bouw import pagina, e, R, N, profielbestand_html
 # slug, titel (zoals op hypothecairplanner.nl), thema
 BROCHURES = [
     ('funderingsrisico-eigen-woning', "Funderingsrisico's eigen woning"),
-    ('stap-voor-stap-hypotheek', 'Stap voor stap uitleg over een hypotheek'),
     ('laten-we-gaan-bouwen', 'Laten we gaan bouwen!'),
     ('echtscheiding-hypotheek', 'Echtscheiding en de gevolgen voor je hypotheek'),
     ('aflossingsvrije-hypotheek', 'De aflossingsvrije hypotheek'),

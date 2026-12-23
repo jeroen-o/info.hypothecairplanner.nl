@@ -1,0 +1,105 @@
+{
+  "slug": "echtscheiding-hypotheek",
+  "titel": "Echtscheiding en de gevolgen voor je hypotheek",
+  "kicker": "Scheiden en wonen",
+  "sub": "Wat een scheiding betekent voor je woning, je hypotheek en je woonlasten in de jaren daarna.",
+  "chips": ["Blijven of verkopen", "Eén inkomen", "Woonlasten op termijn"],
+  "alt": "Een vrouw zit aan de keukentafel met papieren voor zich, op de achtergrond speelt een kind op de vloer.",
+  "inleiding": {
+    "kop": "Een scheiding raakt ook je hypotheek",
+    "p": [
+      "Er zijn geen eenvoudige scheidingen. Naast de emotie spelen kinderen, vermogen, de eigen woning en de fiscale regels mee. Dat maakt elke scheiding ingewikkeld, en elke scheiding anders.",
+      "In korte tijd krijg je met veel mensen te maken. Een mediator begeleidt het gesprek tussen jullie. Een advocaat dient het verzoek in bij de rechtbank en de rechter beslist. Soms komen daar een notaris voor je testament en een makelaar voor de taxatie bij.",
+      "Ieder van hen brengt een eigen deskundigheid in. Wat vaak ontbreekt, is iemand die het geheel overziet vanuit jouw woning en jouw huishoudboekje. Want bijna elke afspraak die je nu maakt, werkt door in je woonlasten.",
+      "Het wringt meestal later. Een keuze past bij vandaag, maar niet bij het moment dat de alimentatie stopt, de kinderen gaan studeren of je minder wilt werken.",
+      "Deze brochure laat op hoofdlijnen zien welke onderwerpen bij een scheiding je hypotheek raken. Het is algemene informatie, geen persoonlijk advies. Hoe het voor jou uitpakt, hangt af van je inkomen, je woning en de afspraken die jullie maken. Dat rekenen wij met je door."
+    ],
+    "tip": "Neem geen besluit over de woning voordat je weet of je de hypotheek alleen kunt dragen. Een afspraak in het convenant, de overeenkomst waarin jullie de scheiding vastleggen, draai je later moeilijk terug. Wij rekenen het vooraf met je door."
+  },
+  "uitleg": [
+    {
+      "kicker": "Uitleg",
+      "kop": "De onderwerpen die je woonlasten raken",
+      "blokken": [
+        {"p": "Elke scheiding verloopt anders. Toch komen dezelfde onderwerpen steeds terug, en bijna allemaal hebben ze financiële of fiscale gevolgen. Het is belangrijk dat je die gevolgen kent voordat je een beslissing neemt."},
+        {"h": "De woning en de hypotheek"},
+        {"p": "Wil een van jullie in de woning blijven, dan toetst de bank opnieuw, nu op één inkomen. Daarbij gelden ook grenzen voor het aflossingsvrije deel van de hypotheek. Is de woning minder waard dan de gezamenlijke schuld, dan moeten jullie afspreken wie het tekort draagt. Keuzes die klein lijken, kunnen hier grote fiscale gevolgen hebben."},
+        {"h": "Wat er verder op tafel komt"},
+        {"ul": [
+          "Ouderschapsplan: hoe jullie de zorg voor de kinderen regelen, bepaalt veel van de keuzes daarna.",
+          "Pensioen: de wet regelt dat pensioen dat tijdens het huwelijk is opgebouwd tussen jullie wordt verdeeld. Bij lijfrentes kan de een een aftrekpost krijgen en de ander een bijtelling.",
+          "Overlijden tijdens de scheiding: je nalatenschap loopt volgens de oude regeling, tot je die aanpast.",
+          "Verzekeringen: bijna elke polis verandert van bedrag of van naam. Zo ontstaan er gemakkelijk gaten.",
+          "Alimentatie: inzicht in beide financiële situaties, nu en later, helpt om er samen uit te komen. Alimentatie stopt als de betaler overlijdt."
+        ]},
+        {"blok": {"k": "GOED OM TE WETEN", "p": "Partneralimentatie is in tijd begrensd. Sinds 2020 duurt zij in de meeste gevallen de helft van het huwelijk, met een maximum van vijf jaar. Er gelden uitzonderingen, onder meer bij jonge kinderen en lange huwelijken. Je woonlasten moeten dus ook passen als de alimentatie wegvalt."}}
+      ]
+    }
+  ],
+  "momenten": {
+    "kop": "Wanneer de scheiding je hypotheek raakt",
+    "intro": "Een scheiding is geen enkel moment. De gevolgen voor je woning en je hypotheek komen in etappes, sommige direct en andere pas jaren later.",
+    "items": [
+      {"t": "Het besluit is genomen", "p": "Vanaf nu lopen er gesprekken met een mediator, een advocaat en soms een notaris of makelaar. In die gesprekken vallen afspraken die je woonlasten bepalen. Wie vooraf weet wat financieel haalbaar is, voert die gesprekken anders. Daarom is dit het moment om de cijfers op een rij te laten zetten."},
+      {"t": "De woning wordt verdeeld", "p": "Blijft een van jullie wonen, dan moet de ander worden uitgekocht en uit de hypotheek worden ontslagen. De bank beoordeelt of het inkomen van de blijver daarvoor toereikend is. Lukt dat niet, dan komt verkoop in beeld. Bij een woning die minder waard is dan de schuld, speelt ook de vraag wie het tekort draagt."},
+      {"t": "De alimentatie stopt", "p": "Partneralimentatie eindigt na een aantal jaren en ook kinderalimentatie stopt op een gegeven moment. Betaal je alimentatie, dan krijg je ruimte terug. Ontvang je alimentatie, dan valt er inkomen weg terwijl de hypotheek doorloopt. Wat dat voor jouw maandbudget betekent, hangt af van je afspraken en je inkomen op dat moment."},
+      {"t": "De kinderen gaan studeren", "p": "Studerende kinderen brengen andere kosten mee dan thuiswonende kinderen. Vaak valt dit moment in dezelfde jaren als het einde van de alimentatie. Twee veranderingen kort na elkaar kunnen je bestedingsruimte flink verschuiven. Een hypotheek die nu past, is op dat moment niet vanzelf nog passend."},
+      {"t": "Minder werken of met pensioen", "p": "Na een scheiding is het pensioen verdeeld en bouw je alleen verder op. Wil je op een bepaalde leeftijd minder gaan werken, dan moet je hypotheek daar ruimte voor laten. Hoeveel inkomen je later hebt en welke woonlast daarbij hoort, vraagt om een berekening over de hele looptijd."}
+    ]
+  },
+  "voorbeeld": {
+    "kop": "Rekenvoorbeeld: blijven wonen op één inkomen",
+    "intro": "Sanne en haar partner gaan scheiden. Sanne wil met de kinderen in de woning blijven. Zij koopt haar partner uit en leent dat bedrag bij. De eerste jaren ontvangt zij partneralimentatie; daarna valt die weg.",
+    "aannames": "Fictief voorbeeld met afgeronde bedragen. Woningwaarde € 400.000, hypotheek € 300.000, uitkoop € 50.000 die volledig wordt bijgeleend. Maandlasten en inkomens zijn aannames, zonder belastingeffecten en zonder kinderalimentatie. Dit is geen aanbod en geen prognose; tarieven en normen wijzigen jaarlijks.",
+    "tabel": {
+      "kop": ["", "Samen", "Alleen, met alimentatie", "Alleen, na de alimentatie"],
+      "rijen": [
+        ["Hypotheekschuld", "€ 300.000", "€ 350.000", "€ 350.000"],
+        ["Bruto maandlast hypotheek", "€ 1.300", "€ 1.550", "€ 1.550"],
+        ["Netto inkomen per maand", "€ 6.000", "€ 3.200", "€ 2.700"],
+        ["Maandlast als deel van het inkomen", "circa 22%", "circa 48%", "circa 57%"]
+      ]
+    },
+    "uitkomst": "De schuld stijgt en het inkomen daalt, in twee stappen. De echte druk komt pas als de alimentatie stopt. Of de bank deze hypotheek op één inkomen verstrekt, is daarnaast een aparte vraag. Die toets valt voor iedereen anders uit.",
+    "knoppen": [
+      {"t": "De woning verkopen", "p": "Een andere woning kan lagere lasten geven en maakt de overwaarde vrij. De prijs: verhuizen, mogelijk een andere buurt of school voor de kinderen, en afhankelijkheid van de woningmarkt op dat moment."},
+      {"t": "Anders verdelen", "p": "Een lagere uitkoopsom in ruil voor ander vermogen houdt de hypotheek kleiner. De prijs: je levert elders in, bijvoorbeeld spaargeld of een deel van de verdeling, en de fiscale gevolgen kunnen meespelen."},
+      {"t": "De hypotheek anders inrichten", "p": "Een andere looptijd of aflosvorm kan de maandlast verlagen. De prijs: je lost langzamer af, betaalt over de hele looptijd meer rente en de bank moet ermee instemmen."}
+    ]
+  },
+  "checklist": {
+    "kop": "Vragen die je nu nog niet kunt beantwoorden",
+    "intro": "Deze vragen spelen bij bijna elke scheiding met een koopwoning. Het antwoord staat nergens; het moet voor jouw situatie worden uitgerekend.",
+    "vragen": [
+      "Kun je de hypotheek op alleen jouw inkomen krijgen, en tot welk bedrag?",
+      "Wat gebeurt er met het aflossingsvrije deel van jullie hypotheek als één van jullie blijft wonen?",
+      "Welke fiscale gevolgen heeft de verdeling van de woning voor ieder van jullie?",
+      "Wie draagt het tekort als de woning minder waard is dan de schuld?",
+      "Passen je woonlasten nog als de partneralimentatie of kinderalimentatie stopt?",
+      "Wat betekent de verdeling van pensioen en lijfrentes voor je inkomen later?",
+      "Welke verzekeringen moeten worden aangepast, en is er een nieuwe nodig op het leven van de alimentatiebetaler?",
+      "Is je nalatenschap tijdens de scheiding geregeld zoals je dat nu wilt?",
+      "Kun je de hypotheek blijven betalen als je later minder gaat werken?"
+    ],
+    "aanbod": "Herken je vragen waar je het antwoord niet op hebt? Wij zetten ze met je op een rij en rekenen door wat ze voor jou betekenen, nu en in de jaren hierna."
+  },
+  "planner": {
+    "kop": "Wat een Erkend Hypothecair Planner toevoegt",
+    "p": [
+      "Een Erkend Hypothecair Planner is een financieel adviseur die is gespecialiseerd in vraagstukken waarbij de financiering van de eigen woning een rol speelt. Dat is bij de aankoop van een woning zo, maar ook bij een scheiding. Voor jou betekent het dat iemand je woning, je inkomen en je toekomst in samenhang bekijkt.",
+      "Bij een scheiding zijn veel deskundigen betrokken. Waar de kennis van een advocaat of notaris nodig is, coördineren en begeleiden wij die contacten namens jou. Zo sluiten de juridische afspraken aan op wat financieel haalbaar is.",
+      "Het woord planner zegt het al: wij kijken verder dan vandaag. De keuze die je nu maakt, moet ook passen bij wat nu al te voorzien is. Denk aan het einde van de alimentatie, studerende kinderen, minder werken en je pensioen.",
+      "De titel is beschermd. Wie hem voert, heeft een gespecialiseerde opleiding op hbo-niveau gevolgd, schoolt zich elk jaar bij en is gebonden aan een gedragscode. Er zijn ruwweg twaalfhonderd planners, tegenover ruim twintigduizend adviseurs in Nederland."
+    ],
+    "uitnodiging": "Sta je voor een scheiding of zit je er middenin? Neem contact met ons op. Samen bespreken we waar wij je bij kunnen helpen."
+  },
+  "citaat": "De keuze die je nu maakt, moet ook passen bij het moment dat de alimentatie stopt en de kinderen de deur uit gaan.",
+  "controle": [
+    "Partneralimentatie: sinds 2020 in de meeste gevallen de helft van de huwelijksduur met een maximum van vijf jaar, met uitzonderingen bij onder meer jonge kinderen en lange huwelijken (bron vermeldt dit met peiljaar 2026; nalopen voor 2027).",
+    "Stelling dat de wet voorschrijft dat tijdens het huwelijk opgebouwd pensioen tussen de partners wordt verdeeld: nalopen op de stand van de wetgeving pensioenverdeling bij scheiding in 2027.",
+    "Stelling dat bij toedeling van lijfrentes de ene partner een aftrekpost en de andere een bijtelling kan krijgen (uit de bron overgenomen).",
+    "Stelling dat banken bij uitkoop opnieuw toetsen op één inkomen en grenzen stellen aan het aflossingsvrije deel (uit de bron overgenomen; geen percentage genoemd).",
+    "Stelling dat alimentatie stopt bij overlijden van de alimentatieplichtige (uit de bron overgenomen).",
+    "Rekenvoorbeeld is volledig fictief (bedragen, maandlasten en inkomens zijn aannames, geen rente genoemd); controleren of de verhoudingen als illustratie aanvaardbaar zijn."
+  ]
+}

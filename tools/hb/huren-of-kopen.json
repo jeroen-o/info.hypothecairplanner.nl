@@ -1,0 +1,102 @@
+{
+  "slug": "huren-of-kopen",
+  "titel": "Woning: huren of kopen?",
+  "kicker": "Huren of kopen",
+  "sub": "Wat de keuze tussen huren en kopen betekent voor je woonlasten, je vrijheid en je vermogen.",
+  "chips": ["Woonlasten nu en later", "Flexibiliteit", "Vermogen opbouwen"],
+  "alt": "Een stel zit thuis aan de keukentafel met een laptop en bekijkt samen een plattegrond van een woning.",
+  "inleiding": {
+    "kop": "Een vraag die vaker terugkomt dan je denkt",
+    "p": [
+      "Huren of kopen: die vraag stel je jezelf niet één keer. Hij komt terug wanneer je voor het eerst zelfstandig gaat wonen, een gezin sticht of voor je werk verhuist. En later opnieuw, als je kleiner of aangepast wilt wonen.",
+      "Op het eerste gezicht lijkt het een rekensom: huur tegenover hypotheeklasten. In werkelijkheid spelen er meer dingen mee. Hoe lang blijf je er wonen? Wie betaalt het onderhoud? Wat gebeurt er met je lasten als de huur stijgt of je rentevaste periode afloopt?",
+      "Daar wringt het vaak pas later. Een huur die elk jaar stijgt, drukt steeds zwaarder op je inkomen. Een koopwoning brengt kosten mee die je als huurder niet kent, en verkopen gaat niet in elke markt snel.",
+      "Deze brochure zet de afwegingen op een rij en laat zien hoe ze op elkaar inwerken. Het is algemene informatie, geen persoonlijk advies. Wat voor jou verstandig is, hangt af van jouw inkomen, je plannen en de woning die je op het oog hebt.",
+      "Die persoonlijke afweging maken wij graag samen met jou. Wij rekenen door wat huren en kopen betekenen voor het bedrag dat je elke maand vrij te besteden overhoudt, nu en over een aantal jaren."
+    ],
+    "tip": "Kijk niet alleen naar de maandlast van vandaag. Vraag je af hoe lang je in de woning wilt blijven en hoe je inkomen zich naar verwachting ontwikkelt. Die twee antwoorden bepalen een groot deel van de uitkomst."
+  },
+  "uitleg": [
+    {
+      "kicker": "Uitleg",
+      "kop": "De afwegingen in één oogopslag",
+      "blokken": [
+        {"tabel": {"kop": ["Afweging", "Huren", "Kopen"], "rijen": [
+          ["Keuze", "Beperkt aanbod; bij sociale huur vaak wachtlijsten", "Doorgaans breder aanbod, al is ook die markt krap"],
+          ["Woonlasten", "Jaarlijkse verhoging, die doortelt over eerdere verhogingen", "Rente voor langere tijd vast te zetten: stabielere lasten"],
+          ["Flexibiliteit", "Snel op te zeggen, geen verkooprisico", "Kosten bij aankoop en verkoop; de verkoop kan tegenvallen"],
+          ["Onderhoud", "Bouwkundig onderhoud is voor de verhuurder", "Zelf betalen en ervoor reserveren"],
+          ["Belasting en toeslagen", "Mogelijk huurtoeslag", "Vaak hypotheekrenteaftrek; voor jonge starters soms een vrijstelling van overdrachtsbelasting"],
+          ["Vermogen", "Geen opbouw via de woning", "Aflossing en mogelijke waardestijging; de waarde kan ook dalen"]
+        ]}},
+        {"h": "Kosten die een huurder niet kent"},
+        {"p": "Als koper betaal je onroerendezaakbelasting en een opstalverzekering, een verzekering voor schade aan het pand zelf. Reken die mee, net als een reservering voor het dak, de cv-installatie en het schilderwerk."},
+        {"h": "Aflossen is ook sparen"},
+        {"p": "Renteaftrek krijg je doorgaans alleen als je de lening in uiterlijk 30 jaar volledig aflost. Zo wordt de schuld elke maand kleiner. Is de woning afbetaald, dan houd je na je pensioen meer inkomen over. Daar staat tegenover dat dit geld in de woning vastzit: je kunt er niet vrij over beschikken."},
+        {"blok": {"k": "VUISTREGEL, GEEN UITKOMST", "p": "Gemiddeld is huren in het begin goedkoper dan kopen, vooral als je verzekering en onderhoud meerekent. Vaak wordt gerekend met een omslagpunt rond zeven jaar: daarna zijn de maandlasten van een koopwoning gemiddeld lager. Waar dat punt bij jou ligt, hangt af van jouw inkomen, de woning en de rente. Wij rekenen het voor je door."}}
+      ]
+    }
+  ],
+  "momenten": {
+    "kop": "Wanneer de vraag gaat spelen",
+    "intro": "De vraag huren of kopen hoort bij veranderingen in je leven. Op elk van deze momenten valt de afweging anders uit.",
+    "items": [
+      {"t": "Je gaat voor het eerst zelfstandig wonen", "p": "Je inkomen is vaak nog in ontwikkeling en je plannen liggen niet vast. Huren geeft dan vrijheid. Kopen kan interessant zijn als je verwacht langer te blijven; voor jonge starters bestaat onder voorwaarden een vrijstelling van overdrachtsbelasting. Of je daarvoor in aanmerking komt, hangt af van je leeftijd en de woning."},
+      {"t": "Je gaat een gezin stichten", "p": "Meer ruimte wordt belangrijker, en ook de buurt en de school. Tegelijk kan het gezinsinkomen veranderen als een van jullie minder gaat werken. De vraag is dan niet alleen wat je nu kunt dragen, maar ook wat er gebeurt als inkomen en woonlasten uit elkaar gaan lopen."},
+      {"t": "Je verhuist voor je werk", "p": "Weet je nog niet hoe lang je op de nieuwe plek blijft, dan weegt flexibiliteit zwaar. Bij kopen betaal je eenmalige kosten bij aankoop en opnieuw bij verkoop. Moet je naar verwachting binnen enkele jaren weer verhuizen, dan pakt huren financieel vaak gunstiger uit."},
+      {"t": "Je wilt kleiner of aangepast wonen", "p": "Op latere leeftijd verandert de vraag van richting. Heb je een woning met weinig of geen hypotheek, dan zit daar vermogen in. Blijf je eigenaar, koop je iets kleiners of ga je huren en maak je het vermogen vrij? Elke keuze werkt anders door in je inkomen na pensionering."}
+    ]
+  },
+  "voorbeeld": {
+    "kop": "Wat een jaarlijkse huurverhoging doet",
+    "intro": "Een huurverhoging lijkt per jaar klein. Omdat elke verhoging doortelt over de vorige, loopt het bedrag sneller op dan je verwacht. Dit fictieve voorbeeld maakt dat zichtbaar.",
+    "aannames": "Fictief voorbeeld: een huur van € 1.100 per maand, die tien jaar lang elk jaar met 2% of met 4% stijgt. Het is geen aanbod en geen prognose; de toegestane huurverhoging wordt jaarlijks opnieuw vastgesteld en verschilt per soort woning.",
+    "tabel": {"kop": ["", "Bij 2% per jaar", "Bij 4% per jaar"], "rijen": [
+      ["Huur bij de start", "€ 1.100", "€ 1.100"],
+      ["Huur na 5 jaar", "€ 1.214", "€ 1.338"],
+      ["Huur na 10 jaar", "€ 1.341", "€ 1.628"],
+      ["Stijging na 10 jaar", "€ 241", "€ 528"]
+    ]},
+    "uitkomst": "Bij 4% per jaar betaal je na tien jaar bijna de helft meer huur. Groeit je inkomen niet minstens even hard mee, dan gaat een steeds groter deel ervan op aan wonen. Bij een koopwoning met een lang vaste rente blijven de hypotheeklasten in die periode stabieler.",
+    "knoppen": [
+      {"t": "Hoe lang je blijft wonen", "p": "Hoe langer je blijft, hoe meer jaren je de eenmalige koopkosten kunt terugverdienen. De prijs: je bent minder wendbaar, en bij verkoop op een ongunstig moment kan de opbrengst tegenvallen."},
+      {"t": "De rentevaste periode", "p": "Een lange rentevaste periode geeft stabiele lasten. Daar betaal je doorgaans een hogere rente voor, en bij tussentijds aflossen, bijvoorbeeld bij verkoop, kan de geldverstrekker een vergoeding rekenen."},
+      {"t": "Reserveren voor onderhoud", "p": "Wie maandelijks geld opzijzet voor dak, cv en schilderwerk, wordt niet verrast door een grote uitgave. Dat bedrag komt wel boven op je hypotheeklasten en verkleint je vrije bestedingsruimte."}
+    ]
+  },
+  "checklist": {
+    "kop": "Vragen die om jouw cijfers vragen",
+    "intro": "Deze vragen bepalen de uitkomst, maar het antwoord staat nergens kant-en-klaar. Het hangt af van jouw situatie.",
+    "vragen": [
+      "Wat houd ik netto per maand over als ik huur, en wat als ik koop?",
+      "Na hoeveel jaar ligt het omslagpunt tussen huren en kopen in mijn situatie?",
+      "Wat gebeurt er met mijn woonlasten als mijn inkomen daalt of minder snel stijgt dan de huur?",
+      "Hoeveel moet ik als eigenaar reserveren voor onderhoud, belasting en verzekering?",
+      "Heb ik recht op huurtoeslag, renteaftrek of een vrijstelling van overdrachtsbelasting, en hoe lang?",
+      "Wat kost het mij als ik de woning binnen enkele jaren weer moet verkopen?",
+      "Welke rentevaste periode past bij de tijd die ik verwacht te blijven wonen?",
+      "Hoeveel vermogen bouw ik op via aflossing, en wat betekent dat voor mijn inkomen na pensionering?"
+    ],
+    "aanbod": "Wij zetten jouw wensen en cijfers naast elkaar en rekenen beide routes door. Zo zie je wat huren en kopen voor jou betekenen, nu en later."
+  },
+  "planner": {
+    "kop": "Wat een Erkend Hypothecair Planner toevoegt",
+    "p": [
+      "Huren of kopen is geen keuze tussen twee maandbedragen. Het is een keuze over hoe je de komende jaren wilt wonen, hoeveel vrijheid je wilt houden en wat je later aan vermogen wilt hebben. Een Erkend Hypothecair Planner kijkt daarom verder dan de hypotheek van vandaag.",
+      "Wij rekenen niet alleen uit wat je kunt lenen. Wij brengen in beeld wat je per maand vrij te besteden overhoudt bij huren en bij kopen, en hoe dat verandert als de huur stijgt, je inkomen wijzigt of je met pensioen gaat. Ook wat zich niet in cijfers laat vangen, nemen wij mee: hoe belangrijk je flexibiliteit vindt en waar je je thuis voelt.",
+      "Die brede blik is niet vanzelfsprekend. Nederland telt ruim twintigduizend hypotheekadviseurs, van wie er ruwweg twaalfhonderd de titel Erkend Hypothecair Planner voeren. Zij volgen jaarlijks aanvullende opleidingen en zijn gebonden aan een eigen gedragscode. Voor jou betekent dat: een afweging waarin jouw belang en de lange termijn vooropstaan, ook als de uitkomst is dat huren op dit moment verstandiger is."
+    ],
+    "uitnodiging": "Twijfel je tussen huren en kopen? Neem contact met ons op. Wij zetten beide routes voor je op een rij."
+  },
+  "citaat": "Het antwoord op huren of kopen is voor iedereen anders; het begint bij de vraag hoe jij wilt wonen.",
+  "controle": [
+    "Renteaftrek alleen bij volledige aflossing in uiterlijk 30 jaar: nalopen of de aflossingseis en de termijn van 30 jaar in 2027 ongewijzigd gelden.",
+    "Vrijstelling overdrachtsbelasting voor jonge starters: de bron noemt 18 tot 35 jaar en een woningwaardegrens van € 555.000 (2026). Beide getallen zijn bewust weggelaten; nalopen of de regeling in 2027 nog bestaat en zo ja of leeftijdsgrens en woningwaardegrens (2027) alsnog genoemd moeten worden.",
+    "Vuistregel 'omslagpunt rond zeven jaar' en 'huren is in het begin gemiddeld goedkoper dan kopen': overgenomen uit de bron, geen wettelijke norm; nalopen of de NVHP deze vuistregel bij het huidige rente- en huurniveau nog onderschrijft.",
+    "Rekenvoorbeeld: 2% en 4% huurverhoging zijn fictieve aannames (4% komt uit de bron, 2% is toegevoegd als vergelijking); nalopen dat deze percentages niet worden gelezen als de wettelijke maximale huurverhoging 2027.",
+    "Stelling dat een langere rentevaste periode doorgaans een hogere rente kent en dat bij tussentijds aflossen een vergoeding kan gelden: algemene marktpraktijk, staat niet in deze bron (wel in de brochure over hypotheekonderhoud).",
+    "Stelling 'de waarde kan ook dalen' is als keerzijde toegevoegd; de bron noemt alleen waardestijging.",
+    "Aantallen op de plannerpagina: ruwweg twaalfhonderd Erkend Hypothecair Planners (bron: ruim 1.150) tegenover ruim twintigduizend adviseurs.",
+    "Huurtoeslag: alleen als mogelijkheid genoemd, zonder grenzen; nalopen of de formulering na wijzigingen in de huurtoeslag nog klopt."
+  ]
+}

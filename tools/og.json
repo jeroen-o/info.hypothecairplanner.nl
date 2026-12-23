@@ -8,11 +8,11 @@
  {
   "kicker": "Brochures",
   "titel": "NVHP-brochures met jouw naam en logo",
-  "sub": "15 brochures · ook als persoonlijke PDF met jouw naam, logo en foto",
+  "sub": "14 brochures · ook als persoonlijke PDF met jouw naam, logo en foto",
   "covers": [
    "brochures/cover/funderingsrisico-eigen-woning.jpg",
-   "brochures/cover/stap-voor-stap-hypotheek.jpg",
-   "brochures/cover/laten-we-gaan-bouwen.jpg"
+   "brochures/cover/laten-we-gaan-bouwen.jpg",
+   "brochures/cover/echtscheiding-hypotheek.jpg"
   ],
   "naam": "brochures"
  },
@@ -393,6 +393,96 @@
   "titel": "Stap voor stap uitleg over een hypotheek",
   "sub": "31 onderwerpen, met je eigen naam en logo",
   "naam": "stap-voor-stap"
+ },
+ {
+  "kicker": "Fundering en taxatie",
+  "titel": "Funderingsrisico's eigen woning",
+  "sub": "Brochure met je eigen naam en logo",
+  "naam": "brochure-funderingsrisico-eigen-woning"
+ },
+ {
+  "kicker": "Bouwen en verbouwen",
+  "titel": "Laten we gaan bouwen",
+  "sub": "Brochure met je eigen naam en logo",
+  "naam": "brochure-laten-we-gaan-bouwen"
+ },
+ {
+  "kicker": "Scheiden en wonen",
+  "titel": "Echtscheiding en de gevolgen voor je hypotheek",
+  "sub": "Brochure met je eigen naam en logo",
+  "naam": "brochure-echtscheiding-hypotheek"
+ },
+ {
+  "kicker": "Aflossingsvrij",
+  "titel": "De aflossingsvrije hypotheek",
+  "sub": "Brochure met je eigen naam en logo",
+  "naam": "brochure-aflossingsvrije-hypotheek"
+ },
+ {
+  "kicker": "Einde van de looptijd",
+  "titel": "De aflossing van je hypotheek",
+  "sub": "Brochure met je eigen naam en logo",
+  "naam": "brochure-aflossing-hypotheek"
+ },
+ {
+  "kicker": "Verduurzamen",
+  "titel": "Duurzaam verbouwen",
+  "sub": "Brochure met je eigen naam en logo",
+  "naam": "brochure-duurzaam-verbouwen"
+ },
+ {
+  "kicker": "De Erkend Hypothecair Planner",
+  "titel": "Omdat het om jouw toekomst gaat",
+  "sub": "Brochure met je eigen naam en logo",
+  "naam": "brochure-omdat-het-om-jouw-toekomst-gaat"
+ },
+ {
+  "kicker": "Huren of kopen",
+  "titel": "Woning: huren of kopen?",
+  "sub": "Brochure met je eigen naam en logo",
+  "naam": "brochure-huren-of-kopen"
+ },
+ {
+  "kicker": "Hypotheek en huishouding",
+  "titel": "Passen de maandlasten in jouw financiële huishouding?",
+  "sub": "Brochure met je eigen naam en logo",
+  "naam": "brochure-maandlasten-huishouding"
+ },
+ {
+  "kicker": "Onderhoud van je hypotheek",
+  "titel": "Je hypotheek is jouw en onze blijvende aandacht waard",
+  "sub": "Brochure met je eigen naam en logo",
+  "naam": "brochure-hypotheek-onderhoud"
+ },
+ {
+  "kicker": "Ondernemer en hypotheek",
+  "titel": "De ondernemer en \"zijn\" hypotheek",
+  "sub": "Brochure met je eigen naam en logo",
+  "naam": "brochure-ondernemer-hypotheek"
+ },
+ {
+  "kicker": "Schenken voor de woning",
+  "titel": "Schenking vanuit familie voor de eigen woning",
+  "sub": "Brochure met je eigen naam en logo",
+  "naam": "brochure-schenking-familie"
+ },
+ {
+  "kicker": "De Gedragscode",
+  "titel": "Waarom de NVHP gedragscode van belang is",
+  "sub": "Brochure met je eigen naam en logo",
+  "naam": "brochure-gedragscode"
+ },
+ {
+  "kicker": "Lenen bij familie",
+  "titel": "Familiehypotheek",
+  "sub": "Brochure met je eigen naam en logo",
+  "naam": "brochure-familiehypotheek-brochure"
+ },
+ {
+  "kicker": "Brochures",
+  "titel": "Brochures volgens het handboek",
+  "sub": "15 brochures met je eigen naam en logo",
+  "naam": "brochures-handboek"
  },
  {
   "kicker": "NVHP",

@@ -1,0 +1,102 @@
+{
+  "slug": "hypotheek-onderhoud",
+  "titel": "Je hypotheek is jouw en onze blijvende aandacht waard",
+  "kicker": "Onderhoud van je hypotheek",
+  "sub": "Een hypotheek loopt vaak dertig jaar. Jouw leven verandert in die tijd, en je hypotheek moet mee kunnen veranderen.",
+  "chips": ["Rente en opslag", "Verzekeringen", "Fiscale wijzigingen"],
+  "alt": "Een gezin zit thuis op de bank en bladert samen door een fotoalbum met oude vakantiefoto's.",
+  "inleiding": {
+    "kop": "Dertig jaar is een lange tijd",
+    "p": [
+      "Wie dertig jaar geleden op vakantie ging, kwam thuis met een filmrolletje. Dat ging naar de fotograaf, en een week later bekeek je de foto's. Internet en mobiele telefoons waren er nauwelijks. De kans is groot dat de komende dertig jaar net zoveel verandert.",
+      "Een hypotheek is vaak een overeenkomst voor diezelfde dertig jaar. Het advies dat je bij het afsluiten kreeg, paste bij je situatie van toen: je inkomen, je gezin, de regels en de rente van dat moment.",
+      "Daarna verandert er van alles, vaak ongemerkt. Je woning wordt meer waard, je lost af, je relatie of je werk verandert, de belastingregels worden aangepast. Je hypotheek en de verzekeringen die erbij horen, veranderen niet vanzelf mee.",
+      "In deze brochure schetsen wij de veranderingen die gevolgen kunnen hebben voor je financiële situatie. Het is algemene informatie, geen persoonlijk advies. Of en wanneer een aanpassing voor jou zinvol is, hangt af van jouw hypotheek en jouw plannen.",
+      "Daarom kijken wij graag regelmatig met je mee. Niet omdat er iets mis is, maar omdat een hypotheek net als een huis onderhoud vraagt."
+    ],
+    "tip": "Wacht niet tot je rentevaste periode afloopt. Een verhuizing, een andere baan, een scheiding of een verbouwing is net zo goed een moment om je hypotheek en verzekeringen tegen het licht te houden."
+  },
+  "uitleg": [
+    {
+      "kicker": "Uitleg",
+      "kop": "Waar je hypotheek onderhoud vraagt",
+      "blokken": [
+        {"h": "De risico-opslag"},
+        {"p": "Geldverstrekkers rekenen vaak een basisrente plus een risico-opslag. Die opslag hangt af van de hoogte van je schuld ten opzichte van de waarde van je woning. Stijgt de waarde of los je af, dan kan de opslag mogelijk omlaag. Dat gaat meestal niet vanzelf: je moet er uitdrukkelijk om vragen."},
+        {"h": "Rentevaste periode en oversluiten"},
+        {"p": "Loopt je rentevaste periode af, dan kies je opnieuw voor hoe lang je de rente vastlegt. Lang vast geeft zekerheid over je lasten. Los je tussentijds af, bijvoorbeeld bij verkoop, dan is de vergoeding aan de geldverstrekker hoger naarmate de rente langer vaststaat. Betaal je nu meer dan de actuele marktrente, dan kan oversluiten interessant zijn. Ook daarvoor rekent de geldverstrekker meestal kosten."},
+        {"h": "Aflossingsvrij"},
+        {"p": "Bij een aflossingsvrije hypotheek betaal je alleen rente en blijft de schuld staan. Aan het einde van de looptijd moet er geld zijn om af te lossen. Spaar of beleg je daarvoor, dan is de vraag of je op koers ligt. Bijsturen kost bestedingsruimte, en beleggen kent risico."},
+        {"blok": {"k": "FISCALE WIJZIGINGEN", "p": "Hypotheekrente is maximaal 30 jaar aftrekbaar, en het tarief waartegen je mag aftrekken is de afgelopen jaren verlaagd. Dat raakt je besteedbaar inkomen. Extra aandacht vraagt de periode na je pensionering: daalt je inkomen en vervalt in dezelfde jaren ook de renteaftrek, dan kan die combinatie hard aankomen. Wanneer dat bij jou speelt, rekenen wij voor je uit."}}
+      ]
+    }
+  ],
+  "momenten": {
+    "kop": "Wanneer het tijd is om opnieuw te kijken",
+    "intro": "Dit zijn de situaties waarin wij met klanten het vaakst tot een aanpassing komen. Er zijn er meer; ook een zeldzame gebeurtenis verdient tijdig aandacht.",
+    "items": [
+      {"t": "Je woning is meer waard of je hebt afgelost", "p": "De verhouding tussen je schuld en de woningwaarde is dan veranderd. Mogelijk past daar een lagere risico-opslag bij. De geldverstrekker past die zelden uit zichzelf aan en kan om een actuele waardebepaling vragen. Of de aanvraag opweegt tegen de moeite en eventuele kosten, verschilt per hypotheek."},
+      {"t": "Je rentevaste periode loopt af", "p": "Je kiest opnieuw: kort, lang of iets ertussenin. De keuze hangt samen met je plannen. Verwacht je te verhuizen of extra af te lossen, dan weegt een lange periode anders dan wanneer je blijft wonen en vooral vaste lasten wilt."},
+      {"t": "Je leven verandert", "p": "Na een scheiding, een nieuwe relatie of de komst van kinderen klopt de overlijdensrisicoverzekering niet vanzelf meer. Is het verzekerde bedrag nog genoeg voor wie achterblijft, ook naast de hypotheekschuld? Staat de juiste persoon als begunstigde vermeld, dus als ontvanger van de uitkering? En ben je gestopt met roken, dan kan de premie na een wachttijd mogelijk omlaag."},
+      {"t": "Je gaat verbouwen", "p": "Een verbouwing is een logisch moment om je woning ook duurzamer te maken. Dat kan je energiekosten verlagen en het wooncomfort vergroten. Er bestaan aparte mogelijkheden om verduurzaming te financieren. Het blijft een lening of een uitgave: of de investering zich terugverdient, hangt af van de woning en de maatregel."},
+      {"t": "Je pensioen komt in zicht", "p": "Je inkomen wordt dan meestal lager. Rond die tijd kan ook de renteaftrek eindigen en moet een aflossingsvrij deel worden afgelost of opnieuw gefinancierd. Die drie zaken vallen niet vanzelf samen. Hoe eerder je weet hoe ze bij jou uitpakken, hoe meer keuzes je nog hebt."}
+    ]
+  },
+  "voorbeeld": {
+    "kop": "Wat een lagere risico-opslag kan betekenen",
+    "intro": "Dit fictieve voorbeeld laat zien wat er gebeurt als de woning meer waard wordt en de schuld daalt, terwijl de opslag ongemerkt gelijk blijft.",
+    "aannames": "Fictief voorbeeld: een hypotheek van € 300.000 op een woning van € 300.000, na enkele jaren een schuld van € 280.000 en een woningwaarde van € 400.000. De rentes van 4,00% en 3,70% zijn aannames. Het is geen aanbod en geen prognose; tarieven en opslagen verschillen per geldverstrekker en wijzigen jaarlijks.",
+    "tabel": {"kop": ["", "Bij afsluiten", "Nu"], "rijen": [
+      ["Woningwaarde", "€ 300.000", "€ 400.000"],
+      ["Hypotheekschuld", "€ 300.000", "€ 280.000"],
+      ["Schuld als deel van de woningwaarde", "100%", "70%"],
+      ["Rente inclusief opslag (aanname)", "4,00%", "3,70% na aanpassing"],
+      ["Rente per jaar over € 280.000", "€ 11.200", "€ 10.360"]
+    ]},
+    "uitkomst": "In dit voorbeeld scheelt de aangepaste opslag € 840 rente per jaar, ofwel € 70 per maand, vóór belasting. Wie er niet om vraagt, blijft de oude opslag betalen. Hoe groot het verschil bij jou is, hangt af van je geldverstrekker en je voorwaarden.",
+    "knoppen": [
+      {"t": "De opslag laten aanpassen", "p": "Een lagere opslag verlaagt je rente. De geldverstrekker kan om een actuele waardebepaling van je woning vragen; die kost geld. Minder rente betekent ook minder renteaftrek."},
+      {"t": "Oversluiten", "p": "Een nieuwe hypotheek tegen de actuele marktrente kan je lasten verlagen. Bij voortijdig beëindigen rekent de geldverstrekker meestal een vergoeding, en een nieuwe hypotheek brengt opnieuw kosten mee."},
+      {"t": "De rente langer vastzetten", "p": "Een lange rentevaste periode geeft zekerheid over je lasten. Los je tussentijds af, dan is de vergoeding hoger naarmate de rente langer vaststaat."}
+    ]
+  },
+  "checklist": {
+    "kop": "De aandachtspunten op een rij",
+    "intro": "Deze vragen komen in onze gesprekken het vaakst terug. Het antwoord ligt in jouw polissen, jouw voorwaarden en jouw plannen.",
+    "vragen": [
+      "Kan de risico-opslag op mijn hypotheek omlaag?",
+      "Kan de premie voor mijn overlijdensrisicoverzekering omlaag, bijvoorbeeld nu ik gestopt ben met roken?",
+      "Is het verzekerde bedrag bij overlijden nog voldoende voor mijn nabestaanden?",
+      "Staat de juiste begunstigde nog op mijn polis?",
+      "Welke nieuwe rentevaste periode past bij mijn plannen?",
+      "Wanneer weegt oversluiten van mijn hypotheek op tegen de kosten?",
+      "Hoe los ik het aflossingsvrije deel van mijn hypotheek af, en lig ik op koers?",
+      "Wat betekenen de fiscale wijzigingen voor mijn inkomen, ook na mijn pensionering?",
+      "Kan ik mijn woning duurzamer maken, en hoe financier ik dat?",
+      "Kloppen de uitgangspunten van mijn arbeidsongeschiktheidsverzekering nog met mijn inkomen en hypotheeklasten?"
+    ],
+    "aanbod": "Wij lopen deze punten graag met je door. Vaak blijkt alles nog te kloppen. Soms is een aanpassing verstandig, en dan weet je dat op tijd."
+  },
+  "planner": {
+    "kop": "Wat een Erkend Hypothecair Planner toevoegt",
+    "p": [
+      "Een hypotheek afsluiten is één moment. Hem passend houden vraagt dertig jaar aandacht. Een Erkend Hypothecair Planner ziet zijn werk daarom niet als afgerond wanneer de akte is getekend.",
+      "Wij kijken met je verder dan de directe gevolgen van een aanpassing. Een lagere maandlast nu kan later anders uitpakken, bijvoorbeeld wanneer je met pensioen gaat. Daarom leggen wij je hypotheek naast je inkomen, je verzekeringen en je plannen voor de lange termijn. Een overlijdensrisicoverzekering of een arbeidsongeschiktheidsverzekering beoordelen wij niet los, maar als onderdeel van hetzelfde geheel: kunnen jij en je gezin blijven wonen als het tegenzit?",
+      "Die brede blik is een specialisme. Van de ruim twintigduizend hypotheekadviseurs in Nederland voeren ruwweg twaalfhonderd de titel Erkend Hypothecair Planner. Zij hebben een aanvullende opleiding op het gebied van hypothecair krediet afgerond en werken volgens de Gedragscode Erkend Hypothecair Planner, waarin jouw belang centraal staat. Voor jou betekent dat: iemand met wie je je hypotheek regelmatig opnieuw bekijkt, ook als er op het eerste gezicht niets aan de hand is."
+    ],
+    "uitnodiging": "Laten we regelmatig om tafel gaan over je bestaande hypotheek. Neem contact met ons op voor een afspraak."
+  },
+  "citaat": "Een hypotheek sluit je af voor dertig jaar, maar je leven houdt zich niet aan het plan van toen.",
+  "controle": [
+    "Hypotheekrente is maximaal 30 jaar aftrekbaar: nalopen of de termijn in 2027 ongewijzigd geldt (de bron voegt toe 'besloten in 2001'; dat jaartal is weggelaten).",
+    "Het aftrektarief is 'de afgelopen jaren verlaagd': de bron zegt 'verlaagd naar het basistarief'. Er is bewust geen percentage genoemd; nalopen of de formulering voor 2027 klopt.",
+    "Rekenvoorbeeld risico-opslag: rentes 4,00% en 3,70%, woningwaarden en schuld zijn fictieve aannames, geen aanbod. Uitkomst € 11.200 en € 10.360 per jaar, verschil € 840 per jaar (€ 70 per maand) vóór belasting; nalopen of de omvang van het verschil in opslag (0,30 procentpunt) als illustratie aanvaardbaar is.",
+    "Stelling dat de geldverstrekker de risico-opslag meestal niet uit zichzelf aanpast en dat je erom moet vragen: overgenomen uit de bron; nalopen tegen de huidige praktijk, omdat een deel van de geldverstrekkers de opslag na aflossing inmiddels automatisch verlaagt.",
+    "Stelling dat de geldverstrekker om een actuele waardebepaling kan vragen en dat die geld kost: toegevoegd als keerzijde, staat niet in de bron.",
+    "Wachttijd na stoppen met roken: de bron noemt 'soms twee jaar, soms korter'; in de tekst staat alleen 'na een wachttijd'. Nalopen of dat volstaat.",
+    "De bron noemt rentevaste perioden van 1, 5, 10, 15 jaar of langer en 'tot wel 30 jaar'; deze getallen zijn weggelaten om niet op productinformatie te lijken.",
+    "De bron noemt 'aantrekkelijke mogelijkheden' voor financiering van verduurzaming en dat investeringen zich bij een verbouwing 'het snelst terugverdienen'; dit is neutraal herschreven zonder regelingen of bedragen. Nalopen of een verwijzing naar actuele regelingen gewenst is.",
+    "De bron stelt dat oversluiten 'een aanzienlijke besparing' kan opleveren en dat er 'hevige concurrentie' is op premies voor overlijdensrisicoverzekeringen; beide zijn afgezwakt tot een mogelijkheid met kosten erbij.",
+    "Aantallen op de plannerpagina: ruwweg twaalfhonderd Erkend Hypothecair Planners (bron: circa 1.150) tegenover ruim twintigduizend adviseurs. De bron spreekt van 'de hoogste opleiding op het gebied van Hypothecair Krediet'; dat is verzacht tot 'een aanvullende opleiding'."
+  ]
+}

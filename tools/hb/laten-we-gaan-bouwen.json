@@ -1,0 +1,162 @@
+{
+  "slug": "laten-we-gaan-bouwen",
+  "titel": "Laten we gaan bouwen",
+  "kicker": "Bouwen en verbouwen",
+  "sub": "Wat je moet weten voordat je begint met het bouwen of verbouwen van je huis.",
+  "chips": ["Zelf of samen bouwen", "Dubbele lasten", "Contracten en risico's"],
+  "alt": "Een stel staat met een bouwtekening in de hand op een bouwkavel waar de fundering van een woning ligt.",
+  "inleiding": {
+    "kop": "Bouwen is meer dan het stapelen van stenen",
+    "p": [
+      "Een huis is meer dan onderdak. Een woning moet zitten als een jas: je wilt je er comfortabel en veilig voelen. Als je zelf bouwt of verbouwt, kun je het huis op maat maken. Dat is het mooie ervan.",
+      "Er komt ook veel bij kijken. Je moet van alles regelen en afspraken maken met veel verschillende partijen: een architect, een aannemer, de gemeente, de notaris en de geldverstrekker.",
+      "Een bouwproject loopt zelden precies volgens plan. De kans is groot dat je onderweg met een tegenvaller te maken krijgt: een vertraging, hogere kosten of een afspraak die anders uitpakt. Dat is geen reden om niet te bouwen. Het is wel een reden om je voor te bereiden en de risico's vooraf in beeld te brengen.",
+      "Wat die risico's voor jou betekenen, hangt af van je budget, je huidige woning, je contracten en de duur van de bouw. Dat is voor elk project anders.",
+      "Deze brochure legt op hoofdlijnen uit wat er komt kijken bij bouwen en verbouwen, met tips van deskundigen uit de praktijk. Het is algemene informatie en geen persoonlijk advies. Hoe het in jouw situatie uitpakt, bespreken wij graag met je."
+    ],
+    "tip": "Kom bij ons langs voordat je een koop- of aannemingsovereenkomst tekent. Dan stellen wij eerst samen je budget vast en weet je welke ruimte je nodig hebt voor tegenvallers."
+  },
+  "uitleg": [
+    {
+      "kicker": "Uitleg · Bouwvormen",
+      "kop": "Drie manieren om een huis te bouwen",
+      "blokken": [
+        {"p": "Er zijn verschillende manieren om een nieuwbouwhuis te realiseren. Ze verschillen in keuzevrijheid, in werk en in wie het risico draagt."},
+        {"h": "Zelf bouwen"},
+        {"p": "Bouw je zelf een huis op een kavel, dan heet dat Particulier Opdrachtgeverschap (PO). Je koopt zelf de grond, vaak van een gemeente, en bepaalt zelf welke partijen je huis bouwen. Je stelt zelf een budget vast en kiest binnen de gemeentelijke regels wat je met de kavel doet. Die maximale vrijheid heeft een prijs: je bouwt op eigen risico en rekening en moet zelf alle partijen zoeken en aansturen."},
+        {"h": "Bouwen met een projectontwikkelaar"},
+        {"p": "Bij Medeopdrachtgeverschap (MO) bouw je binnen een nieuwbouwproject. Een professional begeleidt het hele project en zorgt dat alles op het juiste moment wordt geleverd en uitgevoerd. De aannemer heeft direct contact met de mensen die je huis bouwen, zoals metselaars, loodgieters en elektriciens. Je hebt daardoor minder zorgen, maar ook minder vrijheid om alles zelf te bepalen."},
+        {"h": "Gezamenlijk bouwen"},
+        {"p": "Bij Collectief Particulier Opdrachtgeverschap (CPO) koop je met een groep mensen een stuk grond en start je samen een nieuwbouwproject. Door materiaal groot in te kopen en kosten te delen, kunnen de kosten lager uitvallen. Je draagt ook samen de risico's, en je bent afhankelijk van de besluiten van de groep."},
+        {"blok": {"k": "WAT DE KEUZE BEPAALT", "p": "De bouwvorm bepaalt welke contracten je tekent, wanneer je moet betalen en hoeveel risico bij jou ligt. Daarmee bepaalt zij ook hoe de financiering eruitziet."}}
+      ]
+    },
+    {
+      "kicker": "Uitleg · Het traject",
+      "kop": "Van budget tot bouw",
+      "blokken": [
+        {"p": "Voor welke bouwvorm je ook kiest, je doorloopt grofweg drie fases: de voorbereiding, het ontwerp en de bouw zelf. Daarbinnen komen steeds dezelfde onderwerpen terug."},
+        {"h": "Financiering"},
+        {"p": "Hoe je project en je woning eruit gaan zien, hangt voor een groot deel af van je budget. Dat budget stel je daarom in de eerste fase vast. De hypotheek zelf sluit je pas af als de koop- of aannemingsovereenkomst is getekend."},
+        {"h": "Zoeken"},
+        {"p": "Bouw je zelf, dan zoek je een kavel. Niet op elk stuk grond kun je bouwen: een bodemonderzoek en de benodigde vergunningen horen erbij. Bij MO of CPO zoek je de partijen met wie je samenwerkt, zoals medebouwers, een aannemer of een projectontwikkelaar."},
+        {"h": "Woonwensen en tekenen"},
+        {"p": "Breng je woonwensen in kaart voordat het ontwerp begint: hoeveel kamers, welke stijl, wat weegt het zwaarst? Niet elke wens past binnen de mogelijkheden en het budget. Daarna worden de wensen omgezet in bouwkundige tekeningen. In het contract met de architect horen alle afspraken te staan, met een maximaal budget per onderdeel. Werk je met een projectontwikkelaar of aannemer, dan is die verantwoordelijk voor de tekeningen."},
+        {"h": "Bouwen"},
+        {"p": "Ligt er een uitvoerbare tekening, dan begint de bouw. Die fase kan lang duren. Blijf in die tijd alert, zodat wat er gebouwd wordt ook is wat je hebt afgesproken."},
+        {"blok": {"k": "WAAR HET VAAK WRINGT", "p": "Elke fase kost geld, en een deel betaal je tijdens de bouw met eigen geld. Wie zijn budget pas na het ontwerp vaststelt, ontdekt te laat wat er niet past."}}
+      ]
+    },
+    {
+      "kicker": "Uitleg · Financiering",
+      "kop": "De hypotheek en tijdelijk dubbele lasten",
+      "blokken": [
+        {"p": "Pas als duidelijk is hoeveel je kunt lenen, kun je verder plannen. Minstens zo belangrijk is hoeveel je wilt lenen. Het is prettig om na de bouw geld over te houden voor leuke dingen en voor tegenvallers. Een hypotheekaanvraag duurt bij zelfbouw langer dan bij een bestaande woning, en de geldverstrekker vraagt veel documenten op: over je inkomen, je vermogen, je schulden en je huidige woning."},
+        {"h": "Dubbele lasten"},
+        {"p": "De lasten van je huidige woning betaal je door tot die is verkocht en de oude hypotheek is afgelost. Ondertussen loopt de hypotheek voor de nieuwe woning al. Hoe langer de bouw of de verkoop duurt, hoe langer je dubbele lasten hebt. De overwaarde van je huidige woning kun je vooruit gebruiken met een overbruggingshypotheek: een tijdelijke lening tot de verkoop. Daar zitten grenzen aan in hoogte en looptijd, en je betaalt er rente over."},
+        {"h": "Verduurzamen en tegenvallers"},
+        {"p": "Nieuwbouw is dé kans om te verduurzamen. Dat heeft invloed op je maandlasten en dus op de hoogte van je hypotheek. Daarnaast valt een nieuwe woning vaak duurder uit dan gedacht. Ruimte voor tegenvallers hoort daarom in het plan."},
+        {"blok": {"k": "TIPS VAN DE NVHP", "p": "Informeer jezelf goed voordat je begint. Wees eerlijk in het adviesgesprek en leg alles op tafel. Ga na of de onderneming die je adviseert is ingeschreven bij de AFM. En vraag je adviseur naar zijn ervaring met nieuwbouwprojecten."}}
+      ]
+    },
+    {
+      "kicker": "Uitleg · Bouwpartners",
+      "kop": "Verzekeringen, architect en aannemer",
+      "blokken": [
+        {"h": "Je verzekeringen tijdens de bouw"},
+        {"p": "Een inboedel- of opstalverzekering geldt niet vanzelf voor zowel je huidige als je nieuwe huis. Als je gaat bouwen of verbouwen, wijzigt bovendien de dekking. Sommige schades zijn tijdens de bouw niet gedekt. Denk aan een nieuwe keuken die een week onbeheerd op een lege bouwlocatie staat en wordt gestolen. Daarom is het verstandig de bouw ruim vooraf te melden bij wie je verzekeringen beheert."},
+        {"p": "Tijdens de bouw ben je ook afhankelijk van de verzekeringen van de mensen die het werk uitvoeren. Vergeet een installateur een leiding af te doppen en is hij niet goed verzekerd, dan wordt de waterschade verhalen lastig. Een aannemer met een CAR-verzekering, een verzekering voor schade tijdens de bouw, geeft meer houvast. Goedkoop kan hier duurkoop zijn."},
+        {"h": "Architect en aannemer"},
+        {"p": "De architect is verantwoordelijk voor het ontwerp: creatief, bouwkundig en volgens de regels. De aannemer is verantwoordelijk voor de uitvoering. Een mooi ontwerp moet ook haalbaar en betaalbaar zijn. Houdt het geen rekening met prijsstijgingen of leveringsproblemen, dan merk je dat in je kosten. Laat architect en aannemer daarom vanaf het begin samenwerken."},
+        {"blok": {"k": "TIPS UIT DE PRAKTIJK", "p": "Zoek een architect en aannemer die vaker vergelijkbare klussen hebben gedaan. Controleer hun referenties. Vraag of de aannemer is aangesloten bij een keurmerk of garantieregeling, en vraag naar zijn netwerk: hij zet ook anderen voor jou aan het werk."}}
+      ]
+    },
+    {
+      "kicker": "Uitleg · Afspraken",
+      "kop": "Contracten: wat je tekent en wat je afspreekt",
+      "blokken": [
+        {"h": "De notaris"},
+        {"p": "Bij de overdracht van een woning of grond is een notaris nodig. Die onderzoekt alles juridisch, is onpartijdig en zorgt dat je weet waarvoor je tekent. Veel mensen denken: er is een contract en een notaris, dus het zal wel goed zijn. Meestal is dat zo. Toch gaat het waar het misgaat vaak om contracten waaraan te weinig aandacht is besteed. Komen ongunstige afspraken pas na het tekenen boven water, dan is het eigenlijk te laat."},
+        {"h": "Een contract is aan te passen"},
+        {"p": "Contracten zijn lang en staan vol jargon. Een jurist of vastgoedadvocaat kan ze vooraf nalezen. Dat kost geld, maar een contract dat goed in elkaar zit, kan later veel kosten voorkomen. Wat in een contract staat, spreek je samen af en is dus te wijzigen. Een voorbeeld is de termijnenregeling, die bepaalt wanneer je welk deel betaalt. Die berust op een inschatting. Betalen naar de werkelijke stand van het werk beschermt je."},
+        {"h": "Zwart op wit"},
+        {"p": "Tijdens de bouw worden vaak mondelinge afspraken gemaakt als iets anders loopt dan gedacht. Afspraken kun je pas goed afdwingen als ze ergens genoteerd staan. Een e-mail of een appbericht volstaat."},
+        {"blok": {"k": "TIPS UIT DE PRAKTIJK", "p": "Laat koopakte en leveringsakte door dezelfde notaris opstellen of controleren. Let op de termijnen in voorwaarden en contracten. Zorg voor een afbouwgarantie, die de afbouw regelt als de bouwer wegvalt. En laat bij de oplevering een opleverkeuring doen door een bouwkundig bedrijf."}}
+      ]
+    }
+  ],
+  "momenten": {
+    "kop": "Wanneer gaat het spelen?",
+    "intro": "Een bouwproject kent een paar momenten waarop een keuze lang doorwerkt. Op die momenten wil je weten waar je financieel staat.",
+    "items": [
+      {"t": "Voordat je een kavel of woning uitkiest", "p": "Je budget bepaalt wat je kunt bouwen. Stel je het pas vast nadat je verliefd bent geworden op een kavel of een ontwerp, dan moet je achteraf schrappen of meer lenen dan je wilde. Vooraf rekenen kost tijd, en de uitkomst kan zijn dat je wensen moet bijstellen."},
+      {"t": "Voordat je tekent", "p": "Met je handtekening onder een koop- of aannemingsovereenkomst zit je vast aan prijs, termijnen en voorwaarden. Daarna is aanpassen lastig. Laten nalezen kost geld en tijd, terwijl de verkoper of bouwer vaak haast heeft. Toch is dit het moment waarop je nog kunt onderhandelen."},
+      {"t": "Tijdens de bouw", "p": "De bouw duurt lang en loopt soms uit. In die periode betaal je mogelijk dubbele lasten, komen er rekeningen voor meerwerk en verandert er soms iets in de afspraken. Elke maand uitloop kost geld. Een buffer vangt dat op, maar dat geld kun je dan niet in je huis steken."},
+      {"t": "Als je huidige woning nog niet is verkocht", "p": "Zolang je oude woning niet is verkocht, lopen de lasten daarvan door. Een overbruggingshypotheek, een tijdelijke lening op je overwaarde, kan helpen. Die heeft een grens in hoogte en looptijd en kost rente. Valt de verkoopprijs lager uit dan verwacht, dan ontstaat er een gat."},
+      {"t": "Als je situatie verandert", "p": "Een bouwtraject duurt lang genoeg om je leven te zien veranderen: een andere baan, gezinsuitbreiding, een relatie die eindigt of een inkomen dat daalt. Dat heeft gevolgen voor wat je kunt lenen en dragen. Hoe eerder wij het weten, hoe meer oplossingen er nog open liggen."}
+    ]
+  },
+  "voorbeeld": {
+    "kop": "Een rekenvoorbeeld: als de bouw uitloopt",
+    "intro": "Mila en Daan laten een woning bouwen en wonen tot de oplevering in hun huidige huis. Tijdens de bouw betalen zij naast hun huidige lasten al rente over de nieuwe hypotheek. Wat gebeurt er als de bouw een half jaar uitloopt?",
+    "aannames": "Fictief voorbeeld. Aannames: gemiddeld € 600 per maand aan extra lasten voor de nieuwe woning tijdens de bouw, een geplande bouwtijd van 12 maanden, een uitloop van 6 maanden en € 15.000 aan meerwerk en tegenvallers in de situatie met uitloop.",
+    "tabel": {
+      "kop": ["", "Volgens planning", "Met uitloop"],
+      "rijen": [
+        ["Dubbele lasten per maand", "€ 600", "€ 600"],
+        ["Aantal maanden", "12", "18"],
+        ["Totaal dubbele lasten", "€ 7.200", "€ 10.800"],
+        ["Meerwerk en tegenvallers", "€ 0", "€ 15.000"],
+        ["Totaal uit eigen middelen", "€ 7.200", "€ 25.800"]
+      ]
+    },
+    "uitkomst": "Een half jaar uitloop en een paar tegenvallers maken in dit voorbeeld een verschil van € 18.600. Dat bedrag moet ergens vandaan komen: uit spaargeld, uit het budget voor de afwerking of uit een hogere lening.",
+    "knoppen": [
+      {"t": "Een buffer aanhouden", "p": "Een reserve vangt uitloop en meerwerk op. Dat geld kun je niet in je huis steken, dus je bouwt mogelijk iets soberder dan je voor ogen had."},
+      {"t": "Ruimer financieren", "p": "Een hogere hypotheek geeft meer lucht tijdens de bouw. Je schuld en je maandlast zijn daarna ook hoger, voor de hele looptijd."},
+      {"t": "Eerst verkopen, dan bouwen", "p": "Verkoop je je huidige woning vooraf, dan vervallen de dubbele hypotheeklasten. Je moet dan wel tijdelijk ergens anders wonen, en dat kost ook geld."}
+    ]
+  },
+  "checklist": {
+    "kop": "Vragen die om een antwoord vragen",
+    "intro": "Hoe meer van deze vragen je niet kunt beantwoorden, hoe meer reden er is om je plannen eerst met ons door te nemen.",
+    "vragen": [
+      "Hoeveel kun je lenen voor jouw bouwproject, en hoeveel wil je lenen?",
+      "Welke kosten betaal je tijdens de bouw met eigen geld, en op welk moment?",
+      "Hoelang kun je dubbele lasten dragen als de bouw of de verkoop uitloopt?",
+      "Hoeveel overwaarde kun je vooruit gebruiken, en voor hoelang?",
+      "Hoe groot moet jouw buffer voor meerwerk en tegenvallers zijn?",
+      "Wat doet verduurzamen met je maandlasten en met de hoogte van je hypotheek?",
+      "Sluit de termijnenregeling in je contract aan op de manier waarop je hypotheek wordt uitbetaald?",
+      "Wat gebeurt er met je financiering als de aannemer vertraagt of wegvalt?",
+      "Zijn jij en je bouwpartners tijdens de bouw voldoende verzekerd?",
+      "Blijven de lasten te dragen als je inkomen of gezinssituatie verandert?"
+    ],
+    "aanbod": "Neem deze vragen mee naar een gesprek met ons. Wij zoeken de antwoorden met je uit en leggen ze vast in een financieel woonplan voor de lange termijn."
+  },
+  "planner": {
+    "kop": "Wat een Erkend Hypothecair Planner toevoegt",
+    "p": [
+      "Bij een bouwproject kijk je snel alleen naar wat je kunt lenen en betalen. Een Erkend Hypothecair Planner kijkt verder. Bij nieuwbouw spelen bijzondere dingen mee: de bouw duurt lang, je hebt mogelijk dubbele lasten en je krijgt de kans om te verduurzamen. Een advies dat daar geen rekening mee houdt, kan vervelende gevolgen hebben.",
+      "Wij halen geen algemene normen uit een boekje. Wij kijken naar jouw situatie en wensen. Gaat een gemiddeld gezin twee keer per jaar op vakantie, maar steek jij dat geld liever in je huis? Dan ziet jouw advies er anders uit. Het resultaat is een persoonlijk financieel woonplan voor de lange termijn, met zekerheid vóór en na de bouw als doel.",
+      "De titel Erkend Hypothecair Planner staat voor de hoogste opleiding op het gebied van hypotheken en voor een gedragscode die integriteit, permanente educatie en naast de klant staan vereist. Ruwweg twaalfhonderd planners voeren de titel, tegenover ruim twintigduizend adviseurs."
+    ],
+    "uitnodiging": "Heb je bouwplannen, of verandert er tijdens de bouw iets in je situatie? Laat het ons weten. Dan zoeken wij een oplossing die bij je past."
+  },
+  "citaat": "Een tegenvaller tijdens de bouw komt niet als donderslag bij heldere hemel als je hem vooraf hebt doorgerekend.",
+  "controle": [
+    "Geen wettelijke of fiscale bedragen, percentages of termijnen opgenomen.",
+    "Stelling: de hypotheek sluit je pas af nadat de koop- of aannemingsovereenkomst is getekend (uit de bron).",
+    "Stelling: een overbruggingshypotheek kent grenzen in hoogte en looptijd (uit de bron, zonder getallen).",
+    "Stelling: 'afspraken kun je pas goed afdwingen als ze ergens genoteerd staan; een e-mail of appbericht volstaat'. De bron zegt 'pas afdwingbaar'; afgezwakt omdat een mondelinge afspraak juridisch ook bindt maar lastig te bewijzen is. Formulering laten toetsen.",
+    "Stelling: de notaris is onpartijdig; de architect is verantwoordelijk voor het ontwerp en de aannemer voor de uitvoering (uit de bron).",
+    "Uitleg CAR-verzekering ('verzekering voor schade tijdens de bouw') en afbouwgarantie ('regelt de afbouw als de bouwer wegvalt') zijn eigen korte omschrijvingen; de bron legt deze termen niet uit. Nalopen.",
+    "De bron noemt de keurmerken Bouwgarant, SWK en Woningborg; deze namen zijn weggelaten en vervangen door 'een keurmerk of garantieregeling' (handboek hoofdstuk 4). NVHP beslist of de namen terug mogen.",
+    "Tips van de voorzitter zijn zonder naam overgenomen als 'TIPS VAN DE NVHP'. De tip 'zoek goed uit welke Hypothecair Planner het beste bij jou past' is niet overgenomen, omdat die de lezer verder laat kijken dan het verspreidende kantoor; de AFM-controle is wel overgenomen.",
+    "De overige deskundigen (verzekeringsdeskundige, bouwkundige, notaris, vastgoedadvocaat) zijn niet als interview maar als uitleg verwerkt; verwijzing naar een verzekeringsadviseur is geneutraliseerd tot 'wie je verzekeringen beheert'. De adviezen om een aankoopmakelaar of jurist in te schakelen zijn beperkt tot 'een jurist of vastgoedadvocaat kan ze vooraf nalezen'.",
+    "De lijst met op te vragen documenten uit de bron is samengevat tot categorieën (inkomen, vermogen, schulden, huidige woning), omdat een brochure geen doe-het-zelflijst hoort te zijn.",
+    "Rekenvoorbeeld is fictief: € 600 per maand, 12 tegenover 18 maanden, € 15.000 meerwerk; verschil € 18.600.",
+    "Knop 'Eerst verkopen, dan bouwen' en de keerzijden bij MO en CPO (minder vrijheid, afhankelijk van de groep) staan niet letterlijk in de bron; nalopen of de NVHP deze toevoegingen wil.",
+    "Schaarstecijfer 'ruwweg twaalfhonderd planners tegenover ruim twintigduizend adviseurs' conform handboek."
+  ]
+}

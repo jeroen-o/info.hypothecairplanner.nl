@@ -155,3 +155,24 @@ body.be{margin:0;background:var(--sv-mist);font-family:'Source Sans 3',Verdana,s
 .sv-poort input{width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border:1px solid #c9d3dd;border-radius:4px;margin-bottom:12px}
 .sv-poort button{font:600 16px 'Source Sans 3',Verdana,sans-serif;background:#1B2A6B;color:#fff;border:0;border-radius:4px;padding:10px 22px;cursor:pointer}
 .sv-poort-m{color:#BE0A2F;min-height:1.4em;margin:10px 0 0}
+/* brochures volgens het handboek */
+.hb-mom{list-style:none;margin:14px 0 0;padding:0}
+.hb-mom li{display:flex;gap:12px;align-items:flex-start;margin:0 0 12px;padding:0}
+.sv-boek .hb-mom li::before{display:none}
+.hb-nr{flex:0 0 26px;width:26px;height:26px;border-radius:50%;background:var(--sv-navy);color:#fff;font:700 13px/26px 'Source Sans 3',Verdana,sans-serif;text-align:center;margin-top:2px}
+.hb-mom h3{margin:0 0 2px}.hb-mom p{margin:0}
+.hb-check{list-style:none;margin:12px 0 16px;padding:0}
+.hb-check li{position:relative;padding:0 0 0 30px;margin:0 0 9px}
+.sv-boek .hb-check li::before{content:"";display:block;position:absolute;left:0;top:.28em;width:15px;height:15px;border:1.5px solid var(--sv-navy);border-radius:3px;background:#fff}
+.hb-bijschrift{font-size:.88em;color:var(--sv-zacht);margin:6px 0 14px}
+.hb-citaat{margin:18px 0}
+.hb .sv-tabel td.r,.hb .sv-tabel th.r{text-align:right;font-variant-numeric:tabular-nums}
+.hb-terug{margin:0 0 10px;font-size:15px}
+.hb-knoppen{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+body.sv-afdruk .hb .sv-blad{break-inside:avoid}
+body.sv-afdruk .sv-kantoor:has(.sv-leeg){display:none}
+.sv-boek .hb-check li{padding-left:30px}
+.sv-boek .hb-mom li{padding-left:0;margin-bottom:12px}
+.sv-kantoor:empty{display:none}
+body.sv-afdruk .hb-breed .sv-tekst{max-width:none}
+body.sv-afdruk .sv-boek{width:170mm;max-width:170mm;margin:0 auto;padding:0;box-sizing:border-box}

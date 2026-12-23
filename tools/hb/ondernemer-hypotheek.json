@@ -1,0 +1,102 @@
+{
+  "slug": "ondernemer-hypotheek",
+  "titel": "De ondernemer en \"zijn\" hypotheek",
+  "kicker": "Ondernemer en hypotheek",
+  "sub": "Waarom een hypotheek voor ondernemers andere vragen oproept dan voor wie in loondienst werkt.",
+  "chips": ["Wisselend inkomen", "Vangnet bij uitval", "Lenen uit eigen bedrijf"],
+  "alt": "Een ondernemer zit thuis aan een werktafel met een laptop en papieren, een kop koffie binnen handbereik.",
+  "inleiding": {
+    "kop": "Ondernemen en een huis kopen",
+    "p": [
+      "Als ondernemer krijg je bij een hypotheek andere vragen dan iemand in loondienst. Dat geldt voor de zelfstandige zonder personeel, en evengoed voor de directeur-grootaandeelhouder: de ondernemer die eigenaar of mede-eigenaar is van een bv.",
+      "De reden is begrijpelijk. Een geldverstrekker mag je geen lening geven die je niet kunt dragen, en wil zelf ook zekerheid dat het geld terugkomt. Bij een vast salaris is die inschatting snel gemaakt. Jouw inkomen kan per jaar flink verschillen.",
+      "Daar wringt het. Een goed jaar telt niet vanzelf mee, een minder jaar vaak wel. En wat gebeurt er met je woonlasten als je door ziekte niet kunt werken, of als je later stopt met ondernemen?",
+      "Deze brochure legt uit hoe geldverstrekkers naar ondernemers kijken en welke keuzes daarbij horen. Het is algemene informatie, geen persoonlijk advies. Hoe het voor jou uitpakt, hangt af van jouw onderneming, je cijfers en je plannen.",
+      "Die vertaling naar jouw situatie maken wij graag. Wij kennen de vragen die geldverstrekkers stellen en gaan waar nodig rechtstreeks met hen in gesprek over wat voor jou een verantwoorde lening is."
+    ],
+    "tip": "Betrek ons vroeg, liefst voordat je een woning op het oog hebt. Hoe je jaarcijfers worden gelezen, bepaalt mede wat je kunt lenen. Dat wil je weten voordat je een bod uitbrengt."
+  },
+  "uitleg": [
+    {
+      "kicker": "Uitleg",
+      "kop": "Hoe een geldverstrekker naar jouw inkomen kijkt",
+      "blokken": [
+        {"h": "Verantwoord lenen is een wettelijke plicht"},
+        {"p": "Geldverstrekkers moeten voorkomen dat je meer leent dan je kunt dragen. Dat heet het verbod op overkreditering. Zonder vast salaris zoeken zij een ander houvast."},
+        {"h": "Bestendig inkomen"},
+        {"p": "Dat houvast is je bestendig inkomen: het inkomen waarvan mag worden aangenomen dat je het blijft verdienen. De meeste geldverstrekkers nemen het gemiddelde van de afgelopen drie jaar. Sommige accepteren een kortere periode of een inkomensverklaring, een berekening door een gespecialiseerde rekenexpert."},
+        {"p": "De uitkomst staat niet vast. Was je laatste jaar veel lager, dan rekenen veel geldverstrekkers alleen met dat jaar. Was het veel hoger, dan leidt dat niet vanzelf tot een hoger leenbedrag. Ook de vraag of afschrijvingen bij een eenmanszaak meetellen, wordt verschillend beantwoord."},
+        {"h": "Lenen uit je eigen onderneming"},
+        {"p": "Is er voldoende geld in je onderneming, dan kun je de woning deels of helemaal daaruit financieren. Bij een deel leent de geldverstrekker minder dan de woning waard is, en loopt dus minder risico. Dat kan een lagere rente opleveren. Financier je alles zelf, dan vloeit de rente terug naar je onderneming."},
+        {"blok": {"k": "DE KEERZIJDE", "p": "De Belastingdienst eist dat de rente die je met jezelf afspreekt marktconform is: vergelijkbaar met wat een buitenstaander zou betalen. En geld dat in je woning zit, is niet meer beschikbaar voor je bedrijf. Leen je vanuit de werkmaatschappij of de holding, en met welke rentevaste periode? Dat vraagt overleg tussen jou, je accountant en ons."}}
+      ]
+    }
+  ],
+  "momenten": {
+    "kop": "Situaties waarin het gaat spelen",
+    "intro": "Bij deze situaties loopt een hypotheek voor een ondernemer anders dan je misschien verwacht.",
+    "items": [
+      {"t": "Je onderneemt nog geen drie jaar", "p": "Dan ontbreekt de inkomensgeschiedenis waarop een geldverstrekker normaal rekent. Een perspectiefverklaring kan uitkomst bieden: een onderbouwde voorspelling van wat je als ondernemer verdient, of in loondienst zou kunnen verdienen als ondernemen niet meer lukt. Of die voorspelling voldoende is voor de lening die je zoekt, is vooraf niet te zeggen."},
+      {"t": "Je inkomen wisselt sterk", "p": "Een uitschieter naar boven of beneden roept vragen op. Was het goede jaar een toevalstreffer of de opgaande lijn van een jonge onderneming? Het antwoord ligt niet in de cijfers alleen. Wij lichten jouw verhaal toe bij de geldverstrekker; die beslist uiteindelijk zelf."},
+      {"t": "Je raakt arbeidsongeschikt", "p": "Als ondernemer val je niet terug op de werknemersverzekeringen die iemand in loondienst heeft. Valt je inkomen weg, dan komen de hypotheeklasten in gevaar en kan verkoop van de woning nodig worden. Een vangnet regel je vooraf; het kost premie of eenmalige kosten en kent voorwaarden."},
+      {"t": "Je koopt een woning met werkruimte", "p": "Gebruik je een deel van het pand om te wonen en een ander deel voor je onderneming, bijvoorbeeld een kantoor of praktijkruimte aan huis, dan gelden er aparte fiscale regels. Welk deel waar onder valt, verschilt per situatie en werkt door in je lasten."},
+      {"t": "Je stopt met ondernemen", "p": "Aan de fiscale status van ondernemer zijn voordelen verbonden die je netto inkomen verhogen. Die status kan vervallen bij arbeidsongeschiktheid, na pensionering of als je weer in loondienst gaat. Woonlasten die nu passen, moeten ook dan nog te dragen zijn."}
+    ]
+  },
+  "voorbeeld": {
+    "kop": "Hetzelfde gemiddelde, een andere uitkomst",
+    "intro": "Twee ondernemers verdienen over drie jaar gemiddeld evenveel. Toch kan een geldverstrekker bij de een van een lager inkomen uitgaan dan bij de ander. De volgorde van de jaren maakt het verschil.",
+    "aannames": "Fictief voorbeeld met ronde winstcijfers over drie opeenvolgende jaren. Het is geen aanbod en geen prognose; geldverstrekkers hanteren elk hun eigen rekenregels en normen wijzigen jaarlijks.",
+    "tabel": {"kop": ["", "Ondernemer A", "Ondernemer B"], "rijen": [
+      ["Winst jaar 1", "€ 60.000", "€ 50.000"],
+      ["Winst jaar 2", "€ 70.000", "€ 60.000"],
+      ["Winst jaar 3 (laatste jaar)", "€ 50.000", "€ 70.000"],
+      ["Gemiddelde over drie jaar", "€ 60.000", "€ 60.000"],
+      ["Inkomen waarmee kan worden gerekend", "€ 50.000", "€ 60.000"]
+    ]},
+    "uitkomst": "Bij ondernemer A is het laatste jaar het laagste; veel geldverstrekkers rekenen dan met dat jaar. Bij ondernemer B telt het hoge laatste jaar niet vanzelf mee en blijft het gemiddelde het uitgangspunt. Hetzelfde gemiddelde leidt zo tot een ander leenbedrag.",
+    "knoppen": [
+      {"t": "Een inkomensverklaring", "p": "Een rekenexpert beoordeelt je cijfers en je vooruitzichten. Dat kan een vollediger beeld geven dan het kale gemiddelde. Het kost tijd en geld, en de uitkomst kan ook lager uitvallen dan je hoopt."},
+      {"t": "Meer eigen geld inbrengen", "p": "Leen je minder ten opzichte van de woningwaarde, dan loopt de geldverstrekker minder risico. Het geld dat je inbrengt, uit privé of uit je onderneming, is daarna niet meer vrij beschikbaar."},
+      {"t": "Een vangnet regelen", "p": "Zekerheid voor het geval je inkomen wegvalt, maakt de lening beter te dragen voor jou en de geldverstrekker. Daar staan kosten en voorwaarden tegenover."}
+    ]
+  },
+  "checklist": {
+    "kop": "Vragen die om jouw cijfers vragen",
+    "intro": "Op deze vragen bestaat geen algemeen antwoord. Ze hangen af van jouw onderneming en jouw plannen.",
+    "vragen": [
+      "Met welk inkomen rekent een geldverstrekker in mijn geval: het gemiddelde of mijn laatste jaar?",
+      "Tellen mijn afschrijvingen mee als inkomen?",
+      "Ik onderneem korter dan drie jaar: is een hypotheek voor mij haalbaar?",
+      "Hoe betaal ik mijn hypotheek als ik door ziekte of een ongeval niet kan werken?",
+      "Kom ik in aanmerking voor Nationale Hypotheek Garantie, en wat levert dat mij op?",
+      "Is lenen uit mijn eigen onderneming verstandig, en vanuit welke vennootschap dan?",
+      "Welke rente moet ik met mijn eigen bv afspreken, en voor hoe lang?",
+      "Wat betekent een kantoor of praktijk aan huis voor mijn hypotheek en mijn belasting?",
+      "Wat houd ik netto over als ik stop met ondernemen of met pensioen ga?"
+    ],
+    "aanbod": "Wij lopen deze vragen met je door, samen met je accountant als dat nodig is. Zo weet je waar je staat voordat je een woning koopt."
+  },
+  "planner": {
+    "kop": "Wat een Erkend Hypothecair Planner toevoegt",
+    "p": [
+      "Een hypotheek voor een ondernemer is geen standaardaanvraag. De rekenregels laten ruimte voor uitleg, en juist daar maakt het verschil wie jouw dossier voorbereidt. Een Erkend Hypothecair Planner leest je jaarcijfers zoals een geldverstrekker dat doet, en weet welke toelichting erbij hoort.",
+      "Wij gaan waar nodig één-op-één het gesprek aan met de geldverstrekker over wat voor jou een verantwoorde lening is. Daarnaast kijken wij naar wat er buiten de aanvraag speelt: wat gebeurt er met je woonlasten bij arbeidsongeschiktheid, na je pensioen of als je weer in loondienst gaat en je fiscale voordelen als ondernemer vervallen? En als je uit je eigen onderneming wilt lenen, stemmen wij dat af met je accountant.",
+      "Die combinatie van hypotheekkennis en financiële planning is schaars. Tegenover ruim twintigduizend hypotheekadviseurs staan ruwweg twaalfhonderd planners met deze titel. Zij scholen zich elk jaar bij en zijn gebonden aan een eigen gedragscode. Voor jou betekent dat een advies waarin je onderneming en je privésituatie samen worden bekeken, over een langere termijn."
+    ],
+    "uitnodiging": "Ben je ondernemer en denk je aan een hypotheek? Neem contact met ons op, liefst voordat je gaat bieden."
+  },
+  "citaat": "Je inkomen als ondernemer laat zich niet in één getal vangen; daarom begint je hypotheek met een goed gesprek.",
+  "controle": [
+    "Bestendig inkomen op basis van het gemiddelde over de afgelopen drie jaar: marktpraktijk uit de bron, geen wettelijke termijn; nalopen of dit in 2027 nog de gangbare norm is (ook voor NHG) en of 'sommige accepteren een kortere periode' nog klopt.",
+    "Stelling dat veel geldverstrekkers bij een veel lager laatste jaar alleen met dat jaar rekenen en dat een hoger laatste jaar niet vanzelf meetelt: overgenomen uit de bron; nalopen tegen actuele acceptatieregels.",
+    "Stelling dat ondernemers bij arbeidsongeschiktheid niet terugvallen op de werknemersverzekeringen: nalopen in het licht van de voorgenomen verplichte arbeidsongeschiktheidsverzekering voor zelfstandigen en de positie van de dga.",
+    "Nationale Hypotheek Garantie wordt bij naam genoemd in de checklist (staat in de bron: ook ondernemers kunnen van NHG gebruikmaken). Nalopen of deze vermelding past binnen de regel 'geen productinformatie' en of de voorwaarden voor ondernemers in 2027 ongewijzigd zijn. Er zijn geen NHG-grenzen of kosten genoemd.",
+    "Perspectiefverklaring en inkomensverklaring zijn als soortnaam gebruikt, zonder aanbieder; nalopen of deze termen niet als productnaam van een specifieke partij worden gezien.",
+    "Fiscale eis dat de rente op een lening uit de eigen onderneming marktconform (zakelijk) moet zijn: overgenomen uit de bron, zonder percentages. Nalopen of aanvullende regels voor lenen van de eigen bv (zoals de wet over excessief lenen bij de eigen vennootschap) een voorbehoud in de tekst vragen.",
+    "Stelling dat de fiscale status van ondernemer en de bijbehorende voordelen kunnen vervallen bij arbeidsongeschiktheid, pensionering of loondienst: overgenomen uit de bron, zonder bedragen.",
+    "De bron noemt 'zo'n 1,3 miljoen ondernemers zonder personeel'; dit cijfer is weggelaten omdat de actualiteit niet vaststaat.",
+    "Aantallen op de plannerpagina: ruwweg twaalfhonderd Erkend Hypothecair Planners (bron: ruim 1.150) tegenover ruim twintigduizend adviseurs.",
+    "Keerzijden die niet letterlijk in de bron staan en zijn toegevoegd: een inkomensverklaring kost tijd en geld en kan lager uitvallen; een vangnet kost premie of eenmalige kosten en kent voorwaarden; ingebracht eigen geld is niet meer vrij beschikbaar."
+  ]
+}

@@ -1,0 +1,161 @@
+"""Brochures volgens het Handboek NVHP-brochures: leesbare tekst, vaste opbouw, personalisatie, bladeren, afdrukken en insluiten."""
+import json, os
+from bouw import pagina, e, R
+import stapvoorstap as sv
+from brochures import BROCHURES
+
+VERSIE = '2027.1'
+FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">')
+BIJSCHRIFT = 'Dit is geen aanbod en geen prognose. Tarieven, normen en bedragen wijzigen jaarlijks; jouw uitkomst hangt af van je eigen situatie.'
+SLOT = ('Deze brochure schetst de hoofdlijnen. Wat het thema voor jou betekent, hangt af van jouw situatie en je plannen. '
+        'Die bespreken wij graag persoonlijk met je. Bel of mail ons voor een afspraak.')
+
+
+M = 'assets/img/marketing/foto/'
+FOTO = {  # omslagbeeld per brochure, met een alt-tekst die beschrijft wat er te zien is
+    'aflossing-hypotheek': (M + 'aflossing-hypotheek.jpg', 'Een lachend stel voor een vrijstaand huis met een gazon'),
+    'aflossingsvrije-hypotheek': (M + 'aflossingsvrije-hypotheek.jpg', 'Twee mensen lopen hand in hand over een stoep in een woonstraat'),
+    'duurzaam-verbouwen': ('assets/img/hp/zonnepanelen.jpg', 'Een bakstenen woning met zonnepanelen op het pannendak'),
+    'echtscheiding-hypotheek': (M + 'echtscheiding-hypotheek.jpg', 'Een vrouw kijkt peinzend naar beneden'),
+    'familiehypotheek-brochure': ('assets/img/hp/gezin.jpg', 'Een gezin met twee kinderen rent lachend door de duinen'),
+    'funderingsrisico-eigen-woning': ('assets/img/hp/fundering.jpg', 'Een man bekijkt gehurkt de fundering van een bakstenen woning'),
+    'gedragscode': (M + 'gedragscode.jpg', 'Een man en een vrouw kijken lachend in de camera'),
+    'huren-of-kopen': (M + 'huren-of-kopen.jpg', 'Een vrouw staat met een kop thee bij de voordeur van een woning'),
+    'hypotheek-onderhoud': (M + 'hypotheek-onderhoud.jpg', 'Een vrouw bekijkt met een vergrootglas twee kleine modelhuisjes op tafel'),
+    'laten-we-gaan-bouwen': (M + 'laten-we-gaan-bouwen.jpg', 'Een woning in aanbouw met steigers tegen een blauwe lucht'),
+    'maandlasten-huishouding': (M + 'maandlasten-huishouding.jpg', 'Twee lachende kinderen liggen samen met hun ouders op de grond'),
+    'omdat-het-om-jouw-toekomst-gaat': (M + 'omdat-het-om-jouw-toekomst-gaat.jpg', 'Een stel staat voor een woning; de man houdt een sleutelbos omhoog'),
+    'ondernemer-hypotheek': (M + 'ondernemer-hypotheek.jpg', 'Een man zit aan tafel te bellen met een kop koffie voor zich'),
+    'schenking-familie': (M + 'schenking-familie.jpg', 'Een stel tussen verhuisdozen; de man houdt een duimstok omhoog'),
+}
+
+
+def tabel(t, cls=''):
+    kop = ''.join(f'<th scope="col"{" class=r" if i else ""}>{e(k)}</th>' for i, k in enumerate(t['kop']))
+    rij = ''.join('<tr>' + ''.join(f'<td{" class=r" if i else ""}>{e(c)}</td>' for i, c in enumerate(r)) + '</tr>' for r in t['rijen'])
+    return f'<table class="sv-tabel {cls}"><thead><tr>{kop}</tr></thead><tbody>{rij}</tbody></table>'
+
+
+def blok(b):
+    if 'h' in b: return f'<h3>{e(b["h"])}</h3>'
+    if 'p' in b: return f'<p>{e(b["p"])}</p>'
+    if 'ul' in b: return '<ul class="sv-lijst">' + ''.join(f'<li>{e(x)}</li>' for x in b['ul']) + '</ul>'
+    if 'blok' in b: return f'<aside class="sv-blok"><p class="sv-blok-k">{e(b["blok"]["k"])}</p><p>{e(b["blok"]["p"])}</p></aside>'
+    if 'tabel' in b: return tabel(b['tabel'])
+    return ''
+
+
+def boek(d, foto):
+    kantoor = '<div class="sv-kantoor" data-kantoor><p class="sv-leeg">Vul hierboven je gegevens in; dan staat hier je kantoorblok.</p></div>'
+    blad = lambda kicker, kop, inhoud, extra='': f'<section class="sv-blad{extra}"><p class="sv-kicker">{e(kicker)}</p><h2>{e(kop)}</h2><div class="sv-tekst">{inhoud}</div></section>'
+    i, m, v, c, p = d['inleiding'], d['momenten'], d['voorbeeld'], d['checklist'], d['planner']
+    bladen = [blad('Inleiding', i['kop'], ''.join(f'<p>{e(x)}</p>' for x in i['p']) + f'<aside class="sv-blok"><p class="sv-blok-k">Tip</p><p>{e(i["tip"])}</p></aside>')]
+    bladen += [blad(u['kicker'], u['kop'], ''.join(blok(b) for b in u['blokken'])) for u in d['uitleg']]
+    bladen.append(blad('De momenten', m['kop'], f'<p>{e(m["intro"])}</p><ol class="hb-mom">' + ''.join(
+        f'<li><span class="hb-nr" aria-hidden="true">{n}</span><div><h3>{e(x["t"])}</h3><p>{e(x["p"])}</p></div></li>' for n, x in enumerate(m['items'], 1)) + '</ol>'))
+    vb = f'<p>{e(v["intro"])}</p>' + (tabel(v['tabel'], 'hb-vb') if v.get('tabel') else '')
+    vb += f'<p class="hb-bijschrift"><strong>Fictief voorbeeld.</strong> Aannames: {e(v["aannames"])} {BIJSCHRIFT}</p><p>{e(v["uitkomst"])}</p>'
+    vb += '<h3>Knoppen waaraan te draaien valt</h3><ul class="sv-lijst">' + ''.join(f'<li><strong>{e(k["t"])}.</strong> {e(k["p"])}</li>' for k in v['knoppen']) + '</ul>'
+    bladen.append(blad('Rekenvoorbeeld' if v.get('tabel') else 'Praktijkvoorbeeld', v['kop'], vb))
+    bladen.append(blad('Checklist', c['kop'], f'<p>{e(c["intro"])}</p><ul class="hb-check">' + ''.join(f'<li>{e(q)}</li>' for q in c['vragen']) +
+                       f'</ul><aside class="sv-blok"><p class="sv-blok-k">Samen beantwoorden</p><p>{e(c["aanbod"])}</p></aside>'))
+    bladen.append(blad('De planner', p['kop'], ''.join(f'<p>{e(x)}</p>' for x in p['p']) +
+                       f'<aside class="sv-blok"><p class="sv-blok-k">Uitnodiging</p><p>{e(p["uitnodiging"])}</p></aside>'))
+    chips = ''.join(f'<li>{e(x)}</li>' for x in d['chips'][:3])
+    return f'''<div class="sv-boek hb" id="sv-boek" data-embed="brochure-{d["slug"]}-embed.html" data-titel="{e(d["titel"])}" data-naam="nvhp-{d["slug"]}-2027">
+<div class="sv-lees"><select id="sv-spring" aria-label="Ga naar pagina"><option value="">Ga naar pagina…</option></select><button type="button" id="sv-modus">Doorlopend lezen</button></div>
+<section class="sv-cover">
+<div class="sv-cover-kop"><img class="sv-nvhp" src="assets/img/nvhp-logo-hr.png" alt="NVHP – Nederlandse Vereniging van Hypothecair Planners" width="220" height="114"><span class="sv-kantoorlogo" data-logo></span></div>
+<p class="sv-kicker">{e(d["kicker"])}</p>
+<h1>{e(d["titel"])}</h1>
+<p class="sv-sub">{e(d["sub"])}</p>
+<ul class="sv-chips">{chips}</ul>
+<img class="sv-foto" src="{foto}" alt="{e(d["alt"])}" width="1600" height="1067">
+<div class="sv-cover-voet"><p class="sv-payoff">Voor een hypotheek die {sv.HART}</p>{kantoor}</div>
+</section>
+{chr(10).join(bladen)}
+<section class="sv-blad sv-slot"><p class="sv-kicker">Tot slot</p><h2>Heb je vragen?</h2><div class="sv-tekst"><p>{SLOT}</p></div>
+{kantoor}
+<blockquote class="sv-citaat hb-citaat">{e(d["citaat"])}</blockquote>
+<p class="sv-disclaimer">{sv.DISCLAIMER}</p>
+<p class="sv-versie">Versie {VERSIE} · december 2026. De genoemde bedragen en normen zijn die van 2027.</p>
+<div class="sv-uitgave"><div><strong>Een uitgave van de Nederlandse Vereniging van Hypothecair Planners</strong><br>De Wel 14-16, 3871 MV Hoevelaken</div><p>…die {sv.HART}</p></div>
+</section>
+<nav class="sv-blader" id="sv-blader" aria-label="Bladeren"><button type="button" id="sv-vorige">&lsaquo; Vorige</button><span class="sv-teller" id="sv-teller" aria-live="polite"></span><button type="button" id="sv-volgende">Volgende &rsaquo;</button></nav>
+</div>'''
+
+
+def bouw():
+    css = f'assets/stapvoorstap.css?v={sv._v("assets/stapvoorstap.css")}'
+    js = f'assets/stapvoorstap.js?v={sv._v("assets/stapvoorstap.js")}'
+    kaarten = []
+    for slug, _ in BROCHURES[:1] + [('stap-voor-stap-hypotheek', '')] + BROCHURES[1:]:
+        pad = os.path.join(R, 'tools/hb', slug + '.json')
+        if slug == 'stap-voor-stap-hypotheek':
+            kaarten.append(('stap-voor-stap.html', 'Stap voor stap uitleg over een hypotheek', 'Alles wat je wilt weten over het afsluiten van een hypotheek, in 31 onderwerpen. Achter een wachtwoord.', 'assets/img/hp/adviesgesprek.jpg', None, 40))
+            continue
+        if not os.path.exists(pad): continue
+        d = json.load(open(pad, encoding='utf-8'))
+        foto, d['alt'] = FOTO[slug]
+        d['voorbeeld']['aannames'] = d['voorbeeld']['aannames'].strip()
+        if d['voorbeeld']['aannames'].lower().startswith('aannames:'): d['voorbeeld']['aannames'] = d['voorbeeld']['aannames'][9:].strip()
+        if d['voorbeeld']['aannames'][-1] not in '.?': d['voorbeeld']['aannames'] += '.'
+        b = boek(d, foto)
+        n = b.count('<section class="sv-')
+        zelf = f'brochure-{slug}.html'
+        vervang = lambda s: (s.replace('Jouw gegevens in dit boekje', 'Jouw gegevens in deze brochure').replace('Zet het boekje', 'Zet de brochure').replace('persoonlijke boekje', 'persoonlijke brochure')
+                             .replace('het ingesloten boekje', 'de ingesloten brochure').replace('stap-voor-stap-embed.html', f'brochure-{slug}-embed.html'))
+        omslag = ('<div class="sv-rij"><label class="btn-n sv-up">Eigen omslagfoto<input id="sv-omslag" type="file" accept="image/png,image/jpeg,image/webp" class="sr"></label>'
+                  '<button type="button" class="btn-l" id="sv-omslag-weg">Standaardfoto terugzetten</button></div>'
+                  '<p class="sv-noot-k">Een eigen omslagfoto wordt niet bewaard en geldt alleen voor deze afdruk of PDF. Kies een liggende foto van mensen in een gewone situatie.</p>')
+        profiel = vervang(sv.PROFIEL).replace('<label class="sv-check">', omslag + '<label class="sv-check">', 1)
+        pdf = f'brochures/handboek/nvhp-{slug}-2027.pdf'
+        pdfknop = f'<a class="btn-l" href="{pdf}">PDF zonder kantoorgegevens</a>' if os.path.exists(os.path.join(R, pdf)) else ''
+        inhoud = f'''<section class="band top"><div class="wrap">
+<p class="hb-terug"><a href="brochures-handboek.html">&lsaquo; Alle brochures volgens het handboek</a></p>
+<div class="sv-balk"><p class="sv-balk-t">Online te lezen, af te drukken en als PDF te bewaren met je eigen naam en logo.</p>
+<span class="hb-knoppen">{pdfknop}<button type="button" class="btn-mint" id="sv-print">Afdrukken of PDF maken</button></span></div>
+{profiel}
+{vervang(sv.WEB)}
+{b}
+</div></section>'''
+        kop = FONTS + f'\n<link rel="stylesheet" href="{css}">'
+        scripts = f'<script src="assets/profielbestand.js?v={sv._v("assets/profielbestand.js")}"></script>\n<script src="{js}"></script>'
+        pagina(zelf, d['titel'], d['sub'] + ' Brochure van de NVHP volgens het handboek, met je eigen naam en logo af te drukken of als PDF te bewaren.',
+               None, None, [(d['titel'], None)], inhoud, extra_kop=kop, scripts=scripts,
+               og={'kicker': d['kicker'], 'titel': d['titel'], 'sub': 'Brochure met je eigen naam en logo'})
+        emb = f'''<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(d["titel"])}</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://info.hypothecairplanner.nl/{zelf}">
+<link rel="icon" href="favicon.ico" sizes="any">
+{FONTS}
+<link rel="stylesheet" href="{css}">
+</head>
+<body class="sv-embed">
+<div class="sv-embed-balk"><span>{e(d["titel"])}</span><button type="button" id="sv-print">Afdrukken of PDF</button></div>
+<p class="sv-embed-melding" id="sv-status" role="status" aria-live="polite"></p>
+{b}
+<script src="{js}"></script>
+</body>
+</html>
+'''
+        open(os.path.join(R, f'brochure-{slug}-embed.html'), 'w', encoding='utf-8').write(emb)
+        kaarten.append((zelf, d['titel'], d['sub'], foto, pdf if pdfknop else None, n))
+    lijst = ''.join(f'''<article class="hb-kaart"><a class="hb-kaart-f" href="{u}" tabindex="-1" aria-hidden="true"><img src="{f}" alt="" loading="lazy" width="660" height="440"></a>
+<div class="hb-kaart-t"><h2><a href="{u}">{e(t)}</a></h2><p>{e(s)}</p><p class="hb-kaart-m">{n} pagina's · versie {VERSIE}</p>
+<p class="hb-kaart-k"><a class="btn-n" href="{u}">Lezen en personaliseren</a>{f'<a class="btn-l" href="{p}">PDF</a>' if p else ''}</p></div></article>''' for u, t, s, f, p, n in kaarten)
+    inhoud = f'''<section class="band top"><div class="wrap">
+<h1 class="pag-h1">Brochures - deze voldoen aan het handboek</h1>
+<div class="intro-box"><p class="kicker">Brochures volgens het handboek</p><p>Deze brochures voldoen aan het <a href="brochures/handboek-nvhp-brochures.pdf">Handboek NVHP-brochures</a>: leesbare tekst in plaats van een afbeelding, een vaste opbouw, een gelabeld fictief voorbeeld, een checklist, een versieregel met peiljaar en een disclaimer. Je zet er je eigen naam, logo, contactgegevens en omslagfoto in, drukt ze af of bewaart ze als PDF, en plaatst ze als bladerbare brochure op je eigen website.</p></div>
+<div class="status-bar" role="note"><p><strong>Ter vergelijking:</strong> de eerdere versies staan voorlopig nog op <a href="brochures.html">Brochures met eigen naam en logo</a>. <strong>Let op: jij bent verantwoordelijk voor wat je verstuurt.</strong> Vermeld de titel Erkend Hypothecair Planner alleen als je die daadwerkelijk voert.</p></div>
+<div class="hb-grid">{lijst}</div>
+</div></section>'''
+    pagina('brochures-handboek.html', 'Brochures - deze voldoen aan het handboek',
+           'De consumentenbrochures van de NVHP in de opzet van het Handboek NVHP-brochures: leesbare tekst, vaste opbouw, versieregel en disclaimer, met je eigen naam, logo en omslagfoto.',
+           None, None, [('Brochures volgens het handboek', None)], inhoud,
+           og={'kicker': 'Brochures', 'titel': 'Brochures volgens het handboek', 'sub': f'{len(kaarten)} brochures met je eigen naam en logo'})
