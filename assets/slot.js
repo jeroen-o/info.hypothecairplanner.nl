@@ -7,7 +7,7 @@
   function naarHex(b) { return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }
   function b64(s) { var r = atob(s), a = new Uint8Array(r.length); for (var i = 0; i < r.length; i++) a[i] = r.charCodeAt(i); return a; }
   function afleiden(ww) {
-    var t = new TextEncoder().encode(ww.trim().toLowerCase().replace(/\s+/g, ' '));
+    var t = new TextEncoder().encode(ww.toLowerCase().replace(/[\s-]+/g, ''));
     return crypto.subtle.importKey('raw', t, 'PBKDF2', false, ['deriveBits']).then(function (k) {
       return crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: hex(blob.getAttribute('data-salt')), iterations: +blob.getAttribute('data-n') }, k, 256);
     });
