@@ -129,7 +129,7 @@ def pagina(pad, titel, oms, actief, sub, items, inhoud, extra_kop='', scripts=''
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;700&family=Ruda:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{pre}assets/style.css?v=20261217mq">
-<link rel="stylesheet" href="{pre}assets/info.css?v=25">
+<link rel="stylesheet" href="{pre}assets/info.css?v=27">
 <link rel="canonical" href="{canon}">
 <meta name="theme-color" content="#234765">
 <meta property="og:type" content="website">
@@ -174,7 +174,7 @@ def sitemap():
     nieuw, urls = {}, []
     for f in sorted(glob.glob(os.path.join(R, '*.html')) + glob.glob(os.path.join(R, 'deel', '*.html'))):
         rel = os.path.relpath(f, R)
-        if rel in ('marketing-materialen.html', 'nvhp-nieuws.html', 'rekenhulp.html', 'adviseur.html', 'stap-voor-stap-embed.html'): continue
+        if rel in ('marketing-materialen.html', 'nvhp-nieuws.html', 'rekenhulp.html', 'adviseur.html', 'stap-voor-stap-embed.html', 'brochure-embed.html'): continue
         t = open(f, encoding='utf-8').read()
         if 'noindex' in t[:3000]: continue
         u = SITE + ('' if rel == 'index.html' else rel)

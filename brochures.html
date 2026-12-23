@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;700&family=Ruda:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css?v=20261217mq">
-<link rel="stylesheet" href="assets/info.css?v=25">
+<link rel="stylesheet" href="assets/info.css?v=27">
 <link rel="canonical" href="https://info.hypothecairplanner.nl/brochures.html">
 <meta name="theme-color" content="#234765">
 <meta property="og:type" content="website">
@@ -106,7 +106,7 @@
 </article>
 <article class="br-kaart">
   <div class="br-cover"><img src="brochures/cover/laten-we-gaan-bouwen.jpg" alt="Voorkant: Laten we gaan bouwen!" width="360" height="509" loading="lazy"></div>
-  <div class="br-body"><h3>Laten we gaan bouwen!</h3><p class="br-meta">11 pagina's · PDF · 7,5 MB</p>
+  <div class="br-body"><h3>Laten we gaan bouwen!</h3><p class="br-meta">11 pagina's · PDF · 7,7 MB</p>
   <div class="br-knoppen"><button type="button" class="btn-n br-maak" data-i="2">Persoonlijke brochure</button>
   <a class="br-org" href="brochures/laten-we-gaan-bouwen.pdf" download>Origineel</a></div></div>
 </article>
@@ -183,6 +183,17 @@
   <a class="br-org" href="brochures/familiehypotheek-brochure.pdf" download>Origineel</a></div></div>
 </article>
 </div>
+
+<section class="card" aria-labelledby="br-web-h"><h2 class="card-h" id="br-web-h">Brochures op je eigen website (bladeren in een iframe)</h2>
+<p>Zet een brochure op je eigen website. Bezoekers bladeren er pagina voor pagina doorheen en eindigen bij jouw contactgegevens. Je gegevens zitten in de link zelf; bij de bezoeker wordt niets opgeslagen.</p>
+<div class="br-web">
+<label>Brochure<select id="br-web-b"><option value="funderingsrisico-eigen-woning">Funderingsrisico&#x27;s eigen woning</option><option value="stap-voor-stap-hypotheek">Stap voor stap uitleg over een hypotheek</option><option value="laten-we-gaan-bouwen">Laten we gaan bouwen!</option><option value="echtscheiding-hypotheek">Echtscheiding en de gevolgen voor je hypotheek</option><option value="aflossingsvrije-hypotheek">De aflossingsvrije hypotheek</option><option value="aflossing-hypotheek">De aflossing van je hypotheek</option><option value="duurzaam-verbouwen">Duurzaam verbouwen</option><option value="omdat-het-om-jouw-toekomst-gaat">Omdat het om jouw toekomst gaat</option><option value="huren-of-kopen">Woning: huren of kopen?</option><option value="maandlasten-huishouding">Passen de maandlasten in jouw financiële huishouding?</option><option value="hypotheek-onderhoud">Je hypotheek is jouw en onze blijvende aandacht waard</option><option value="ondernemer-hypotheek">De ondernemer en &quot;zijn&quot; hypotheek</option><option value="schenking-familie">Schenking vanuit familie voor de eigen woning</option><option value="gedragscode">Waarom de NVHP gedragscode van belang is</option><option value="familiehypotheek-brochure">Familiehypotheek</option></select></label>
+<label>Hoogte<select id="br-web-h2"><option value="700">700 px</option><option value="900" selected>900 px</option><option value="1200">1200 px</option></select></label>
+</div>
+<label class="br-web-code">Insluitcode (iframe)<textarea id="br-web-code" rows="4" readonly></textarea></label>
+<div class="pb-knoppen"><button type="button" class="btn-n" id="br-web-kopie">Insluitcode kopiëren</button><button type="button" class="btn-l" id="br-web-link">Link kopiëren</button><a class="btn-l" id="br-web-voorbeeld" href="brochure-embed.html" target="_blank" rel="noopener">Voorbeeld bekijken</a></div>
+<p class="br-noot">Een geüpload logo of een foto past niet in een link. Wil je je logo in de ingesloten brochure, vul dan hierboven bij <em>logo-URL</em> het webadres van je logo in (beginnend met https://). Plak de insluitcode in een HTML-blok van je website.</p>
+</section>
 <div class="mk-toast" role="status" aria-live="polite" id="br-toast"></div>
 </div></section>
 </main>
@@ -219,7 +230,7 @@ if(document.querySelector('.deel-wa'))b.hidden=true;})();</script>
       <div class="foot-r">
         <p class="foot-h">Meer weten over de NVHP of andere vragen?</p>
         <p><a href="mailto:info@hypothecairplanner.nl">info@hypothecairplanner.nl</a><br>De Wel 14-16,<br>3871 MV Hoevelaken<br><a href="tel:+31332542012">033 – 2542012</a></p>
-        <p><a class="foot-meer" href="stap-voor-stap.html">Stap voor stap uitleg over een hypotheek &rsaquo;</a><br><a class="foot-meer" href="kennispartner.html">Kennispartner worden &rsaquo;</a></p>
+        <p><a class="foot-meer" href="stap-voor-stap.html">Stap voor stap uitleg over een hypotheek &rsaquo;</a><br><a class="foot-meer" href="kennispartner.html">Kennispartner worden &rsaquo;</a><br><a class="foot-meer" href="brochures/handboek-nvhp-brochures.pdf">Handboek NVHP-brochures (PDF) &rsaquo;</a></p>
       </div>
       <div class="foot-nw foot-cm">
         <p class="foot-h"><a href="consumenten-marketing.html">Consumenten marketing met eigen naam en logo</a></p>
@@ -249,7 +260,7 @@ if(document.querySelector('.deel-wa'))b.hidden=true;})();</script>
 <script id="br-data" type="application/json">[{"s": "funderingsrisico-eigen-woning", "t": "Funderingsrisico's eigen woning", "fo": 243, "vb": 82}, {"s": "stap-voor-stap-hypotheek", "t": "Stap voor stap uitleg over een hypotheek", "fo": 164, "vb": 63}, {"s": "laten-we-gaan-bouwen", "t": "Laten we gaan bouwen!", "fo": 205, "vb": 63}, {"s": "echtscheiding-hypotheek", "t": "Echtscheiding en de gevolgen voor je hypotheek", "fo": 192, "vb": 63}, {"s": "aflossingsvrije-hypotheek", "t": "De aflossingsvrije hypotheek", "fo": 213, "vb": 63}, {"s": "aflossing-hypotheek", "t": "De aflossing van je hypotheek", "fo": 213, "vb": 63}, {"s": "duurzaam-verbouwen", "t": "Duurzaam verbouwen", "fo": 196, "vb": 63}, {"s": "omdat-het-om-jouw-toekomst-gaat", "t": "Omdat het om jouw toekomst gaat", "fo": 171, "vb": 63}, {"s": "huren-of-kopen", "t": "Woning: huren of kopen?", "fo": 213, "vb": 63}, {"s": "maandlasten-huishouding", "t": "Passen de maandlasten in jouw financiële huishouding?", "fo": 149, "vb": 63}, {"s": "hypotheek-onderhoud", "t": "Je hypotheek is jouw en onze blijvende aandacht waard", "fo": 158, "vb": 63}, {"s": "ondernemer-hypotheek", "t": "De ondernemer en \"zijn\" hypotheek", "fo": 171, "vb": 63}, {"s": "schenking-familie", "t": "Schenking vanuit familie voor de eigen woning", "fo": 172, "vb": 63}, {"s": "gedragscode", "t": "Waarom de NVHP gedragscode van belang is", "fo": 171, "vb": 63}, {"s": "familiehypotheek-brochure", "t": "Familiehypotheek", "fo": 261, "vb": 63}]</script>
 <script src="assets/vendor/pdf-lib.min.js"></script>
 <script src="assets/profielbestand.js?v=1"></script>
-<script src="assets/brochure.js?v=5"></script>
+<script src="assets/brochure.js?v=6"></script>
 <script src="assets/mc-banner-data.js?v=0f5b23df"></script>
 <script src="assets/mc-banner.js?v=2"></script>
 </body>

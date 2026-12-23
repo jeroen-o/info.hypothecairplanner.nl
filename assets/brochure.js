@@ -250,4 +250,30 @@
 
   naarForm();
   window.BR_maak = maak; // voor testen
+
+  /* ---------- insluitcode voor de eigen website ---------- */
+  function webUrl() {
+    var basis = location.href.replace(/[#?].*$/, '').replace(/[^\/]*$/, '') + 'brochure-embed.html', d = ['b=' + encodeURIComponent($('br-web-b').value)];
+    ['n', 'k', 't', 'e', 'w', 'a', 'kvk', 'afm'].forEach(function (k) { if (P[k]) d.push(k + '=' + encodeURIComponent(P[k])); });
+    if (/^https:\/\//.test(P.lu || '')) d.push('lu=' + encodeURIComponent(P.lu));
+    if (P.r) d.push('r=1');
+    return basis + '?' + d.join('&');
+  }
+  function webCode() {
+    var u = webUrl(), tt = $('br-web-b').options[$('br-web-b').selectedIndex].text;
+    $('br-web-voorbeeld').href = u;
+    $('br-web-code').value = '<iframe src="' + u.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '" title="' + tt.replace(/"/g, '&quot;') + '" style="width:100%;max-width:920px;height:' + $('br-web-h2').value + 'px;border:0" loading="lazy" allowfullscreen></iframe>';
+  }
+  function webKopie(tekst, ok) {
+    var klaar = function () { var s = $('br-toast'); if (s) { s.textContent = ok; s.classList.add('toon'); setTimeout(function () { s.classList.remove('toon'); }, 3500); } };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(tekst).then(klaar, function () {}); else { $('br-web-code').select(); try { document.execCommand('copy'); klaar(); } catch (e) {} }
+  }
+  if ($('br-web-b')) {
+    ['br-web-b', 'br-web-h2'].forEach(function (id) { $(id).addEventListener('change', webCode); });
+    document.addEventListener('input', function () { setTimeout(webCode, 50); });
+    document.addEventListener('change', function () { setTimeout(webCode, 50); });
+    $('br-web-kopie').addEventListener('click', function () { webCode(); webKopie($('br-web-code').value, 'Insluitcode gekopieerd. Plak hem in een HTML-blok op je website.'); });
+    $('br-web-link').addEventListener('click', function () { webKopie(webUrl(), 'Link gekopieerd.'); });
+    webCode();
+  }
 })();

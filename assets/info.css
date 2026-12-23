@@ -303,3 +303,10 @@
 .kp-cta{margin:40px 0 10px;background:#f2f6f9;border-left:4px solid #80c7a4;border-radius:6px;padding:22px 24px}
 .kp-cta h2{color:#234765;margin:0 0 8px}.kp-cta p{margin:0 0 10px}
 @media (max-width:760px){.kp-cijfers{grid-template-columns:repeat(2,minmax(0,1fr))}.kp-whygrid,.kp-grid{grid-template-columns:1fr}.kp-hero{padding:20px 18px}.kp-cijfers strong{font-size:23px}}
+.br-web{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;margin:10px 0}
+.br-web label,.br-web-code{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;color:#234765}
+.br-web select{font:inherit;font-weight:400;padding:8px 10px;border:1px solid #c9d3dd;border-radius:4px;width:100%}
+.br-web-code textarea{font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;padding:8px 10px;border:1px solid #c9d3dd;border-radius:4px;background:#f7f9fb;width:100%}
+.br-web-code{margin:0 0 10px}
+@media (max-width:600px){.br-web{grid-template-columns:1fr}}
+.intro-box p{max-width:none}

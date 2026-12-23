@@ -1,5 +1,9 @@
 """Brochurepagina: NVHP-brochures met persoonlijke versie (gegevens adviseur in de PDF)."""
-import json, os, subprocess
+import json, os, subprocess, hashlib
+
+def _v(p):
+    return hashlib.md5(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), p), 'rb').read()).hexdigest()[:8]
+
 from bouw import pagina, e, R, N, profielbestand_html
 
 # slug, titel (zoals op hypothecairplanner.nl), thema
@@ -101,10 +105,47 @@ def bouw():
 <div class="br-grid">
 {chr(10).join(kaarten)}
 </div>
+
+<section class="card" aria-labelledby="br-web-h"><h2 class="card-h" id="br-web-h">Brochures op je eigen website (bladeren in een iframe)</h2>
+<p>Zet een brochure op je eigen website. Bezoekers bladeren er pagina voor pagina doorheen en eindigen bij jouw contactgegevens. Je gegevens zitten in de link zelf; bij de bezoeker wordt niets opgeslagen.</p>
+<div class="br-web">
+<label>Brochure<select id="br-web-b">{''.join(f'<option value="{e(s)}">{e(t)}</option>' for s, t in BROCHURES)}</select></label>
+<label>Hoogte<select id="br-web-h2"><option value="700">700 px</option><option value="900" selected>900 px</option><option value="1200">1200 px</option></select></label>
+</div>
+<label class="br-web-code">Insluitcode (iframe)<textarea id="br-web-code" rows="4" readonly></textarea></label>
+<div class="pb-knoppen"><button type="button" class="btn-n" id="br-web-kopie">Insluitcode kopiëren</button><button type="button" class="btn-l" id="br-web-link">Link kopiëren</button><a class="btn-l" id="br-web-voorbeeld" href="brochure-embed.html" target="_blank" rel="noopener">Voorbeeld bekijken</a></div>
+<p class="br-noot">Een geüpload logo of een foto past niet in een link. Wil je je logo in de ingesloten brochure, vul dan hierboven bij <em>logo-URL</em> het webadres van je logo in (beginnend met https://). Plak de insluitcode in een HTML-blok van je website.</p>
+</section>
 <div class="mk-toast" role="status" aria-live="polite" id="br-toast"></div>
 </div></section>'''
     scripts = ('<script id="br-data" type="application/json">' + json.dumps(data, ensure_ascii=False) + '</script>\n'
-               '<script src="assets/vendor/pdf-lib.min.js"></script>\n<script src="assets/profielbestand.js?v=1"></script>\n<script src="assets/brochure.js?v=5"></script>\n')
+               '<script src="assets/vendor/pdf-lib.min.js"></script>\n<script src="assets/profielbestand.js?v=1"></script>\n<script src="assets/brochure.js?v=6"></script>\n')
+    emb = f'''<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brochure</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://info.hypothecairplanner.nl/brochures.html">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/stapvoorstap.css?v={_v('assets/stapvoorstap.css')}">
+</head>
+<body class="be">
+<div class="sv-embed-balk"><h1 id="be-titel">Brochure</h1><a id="be-pdf" href="#" target="_blank" rel="noopener">Download PDF</a></div>
+<main class="be-vel" id="be-vel"><p class="be-laad" id="be-laad" role="status">De brochure wordt geladen…</p>
+<canvas id="be-canvas" role="img" hidden></canvas>
+<section class="be-contact" id="be-contact" hidden><p class="sv-kicker">Tot slot</p><h2>Heb je vragen?</h2><p id="be-contact-t"></p><div class="sv-kantoor" id="be-kantoor"></div><div class="be-knoppen" id="be-knoppen"></div></section>
+</main>
+<nav class="sv-blader" aria-label="Bladeren"><button type="button" id="be-vorige">&lsaquo; Vorige</button><span class="sv-teller" id="be-teller" aria-live="polite"></span><button type="button" id="be-volgende">Volgende &rsaquo;</button></nav>
+<script id="be-data" type="application/json">{json.dumps([dict(s=s, t=t) for s, t in BROCHURES], ensure_ascii=False)}</script>
+<script src="assets/vendor/pdf.min.js"></script>
+<script src="assets/brochure-embed.js?v={_v('assets/brochure-embed.js')}"></script>
+</body>
+</html>
+'''
+    open(os.path.join(R, 'brochure-embed.html'), 'w', encoding='utf-8').write(emb)
     pagina('brochures.html', 'Brochures met eigen naam en logo', 'De NVHP-brochures voor je klanten, ook als persoonlijke PDF met je eigen naam, logo, foto en contactgegevens.',
            'Materialen', 'Brochures met eigen naam en logo', [('Materialen', 'materialen.html'), ('Brochures met eigen naam en logo', None)], inhoud, scripts=scripts,
            og={'kicker': 'Brochures', 'titel': 'NVHP-brochures met jouw naam en logo', 'sub': f'{len(BROCHURES)} brochures · ook als persoonlijke PDF met jouw naam, logo en foto', 'covers': ['brochures/cover/%s.jpg' % s for s, _ in BROCHURES[:3]]})
