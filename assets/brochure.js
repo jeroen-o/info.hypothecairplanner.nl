@@ -5,7 +5,8 @@
   var SLEUTEL = 'finrecht-marketing-v1';
   var D = JSON.parse(document.getElementById('br-data').textContent);
   var $ = function (id) { return document.getElementById(id); };
-  var VELDEN = ['n', 'k', 't', 'e', 'w', 'a', 'lu'];
+  var VELDEN = ['n', 'k', 't', 'e', 'w', 'a', 'lu', 'kvk', 'afm'];
+  function kvkAfm() { var s = function (v) { return (v || '').replace(/^\s*(kvk|afm)[\s:.-]*/i, '').trim(); }; return [P.kvk && s(P.kvk) ? 'KvK ' + s(P.kvk) : '', P.afm && s(P.afm) ? 'AFM ' + s(P.afm) : ''].filter(Boolean).join(' · '); }
   var P = lees();
 
   function lees() {
@@ -161,7 +162,7 @@
     if (l2) page.drawText(past(F.r, l2, 8.2, max), { x: tx, y: y + h - 38, size: 8.2, font: F.r, color: TXT });
     var l3 = [P.t, P.e, website()].filter(Boolean).join('  ·  ');
     if (l3) page.drawText(past(F.b, l3, 8.2, max), { x: tx, y: y + h - 49, size: 8.2, font: F.b, color: NAVY });
-    var l4 = adresEenRegel();
+    var l4 = [adresEenRegel(), kvkAfm()].filter(Boolean).join('  ·  ');
     if (l4) page.drawText(past(F.r, l4, 7.6, max), { x: tx, y: y + h - 59, size: 7.6, font: F.r, color: GRIJS });
   }
 
@@ -177,7 +178,8 @@
     var tekst = 'In deze brochure (' + titel + ') lees je de hoofdlijnen. Wat het voor jouw situatie betekent, bespreek ik graag persoonlijk met je. Neem gerust contact met me op.';
     regels(F.r, tekst, 11.5, max).forEach(function (r) { page.drawText(r, { x: x0, y: y, size: 11.5, font: F.r, color: TXT }); y -= 18; });
     // blauwe kaart
-    var kh = 250, ky = y - 26 - kh;
+    var rijen = [['TELEFOON', P.t], ['E-MAIL', P.e], ['WEBSITE', website()], ['ADRES', adresEenRegel()], ['KVK EN AFM', kvkAfm()]].filter(function (r) { return r[1]; });
+    var kh = Math.max(250, 110 + 36 * rijen.length), ky = y - 26 - kh;
     rondeRect(page, x0, ky, max, kh, 8, NAVY);
     var tx = x0 + 28, top = ky + kh - 32;
     if (foto) { page.drawCircle({ x: x0 + 28 + 64, y: ky + kh - 28 - 64, size: 66, color: WIT }); page.drawImage(foto, { x: x0 + 28, y: ky + kh - 28 - 128, width: 128, height: 128 }); tx = x0 + 28 + 128 + 28; }
@@ -186,7 +188,7 @@
     var sub = [P.n ? rol() : '', P.n ? P.k : ''].filter(Boolean).join(' · ');
     if (sub) page.drawText(past(F.r, sub, 11, mx), { x: tx, y: top - 30, size: 11, font: F.r, color: LICHT });
     var yy = top - 62;
-    [['TELEFOON', P.t], ['E-MAIL', P.e], ['WEBSITE', website()], ['ADRES', adresEenRegel()]].forEach(function (r) {
+    rijen.forEach(function (r) {
       if (!r[1]) return;
       page.drawText(r[0], { x: tx, y: yy, size: 7.5, font: F.b, color: LICHT });
       page.drawText(past(F.r, r[1], 11.5, mx), { x: tx, y: yy - 14, size: 11.5, font: F.r, color: WIT });

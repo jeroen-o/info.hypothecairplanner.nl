@@ -73,6 +73,8 @@ def bouw():
 <label>Telefoon<input id="br-t" autocomplete="tel" maxlength="40" placeholder="06 12345678"></label>
 <label>E-mail<input id="br-e" type="email" autocomplete="email" maxlength="80" placeholder="jan@jansenadvies.nl"></label>
 <label>Website<input id="br-w" type="url" autocomplete="url" maxlength="120" placeholder="https://www.jansenadvies.nl"></label>
+<label>KvK-nummer<input id="br-kvk" inputmode="numeric" maxlength="20" placeholder="12345678"></label>
+<label>AFM-vergunningnummer<input id="br-afm" inputmode="numeric" maxlength="20" placeholder="12012345"></label>
 <label class="br-breed">Adres<textarea id="br-a" rows="2" maxlength="160" placeholder="Hoofdstraat 1&#10;1234 AB Plaats"></textarea></label>
 <label class="br-check"><input id="br-r" type="checkbox"> Ik ben Erkend Hypothecair Planner (EHP)</label>
 </div>
@@ -102,7 +104,7 @@ def bouw():
 <div class="mk-toast" role="status" aria-live="polite" id="br-toast"></div>
 </div></section>'''
     scripts = ('<script id="br-data" type="application/json">' + json.dumps(data, ensure_ascii=False) + '</script>\n'
-               '<script src="assets/vendor/pdf-lib.min.js"></script>\n<script src="assets/profielbestand.js?v=1"></script>\n<script src="assets/brochure.js?v=4"></script>\n')
+               '<script src="assets/vendor/pdf-lib.min.js"></script>\n<script src="assets/profielbestand.js?v=1"></script>\n<script src="assets/brochure.js?v=5"></script>\n')
     pagina('brochures.html', 'Brochures met eigen naam en logo', 'De NVHP-brochures voor je klanten, ook als persoonlijke PDF met je eigen naam, logo, foto en contactgegevens.',
            'Materialen', 'Brochures met eigen naam en logo', [('Materialen', 'materialen.html'), ('Brochures met eigen naam en logo', None)], inhoud, scripts=scripts,
            og={'kicker': 'Brochures', 'titel': 'NVHP-brochures met jouw naam en logo', 'sub': f'{len(BROCHURES)} brochures · ook als persoonlijke PDF met jouw naam, logo en foto', 'covers': ['brochures/cover/%s.jpg' % s for s, _ in BROCHURES[:3]]})

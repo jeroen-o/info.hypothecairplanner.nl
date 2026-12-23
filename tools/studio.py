@@ -32,6 +32,8 @@ PROFIEL = '''<section class="card" aria-labelledby="st-prof"><h2 class="card-h" 
 <label>E-mail<input id="st-e" type="email" autocomplete="email" maxlength="80" placeholder="jan@jansenadvies.nl"></label>
 <label>Website<input id="st-w" type="url" autocomplete="url" maxlength="120" placeholder="https://www.jansenadvies.nl"></label>
 <label>Logo-URL (voor je online pagina)<input id="st-lu" type="url" maxlength="300" placeholder="https://www.jouwsite.nl/logo.png"></label>
+<label>KvK-nummer<input id="st-kvk" inputmode="numeric" maxlength="20" placeholder="12345678"></label>
+<label>AFM-vergunningnummer<input id="st-afm" inputmode="numeric" maxlength="20" placeholder="12012345"></label>
 <label class="br-breed">Adres<textarea id="st-a" rows="2" maxlength="160" placeholder="Hoofdstraat 1&#10;1234 AB Plaats"></textarea></label>
 <label class="br-check"><input id="st-r" type="checkbox"> Ik ben Erkend Hypothecair Planner (EHP)</label>
 </div>

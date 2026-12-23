@@ -52,7 +52,8 @@ def bouw():
 <label>E-mail<input id="sv-e" type="email" autocomplete="email" maxlength="80" placeholder="jan@jansenadvies.nl"></label>
 <label>Website<input id="sv-w" type="url" autocomplete="url" maxlength="120" placeholder="https://www.jansenadvies.nl"></label>
 <label>Logo-URL<input id="sv-lu" type="url" maxlength="300" placeholder="https://www.jouwsite.nl/logo.png"></label>
-<label>KvK- en AFM-nummer<input id="sv-kvk" maxlength="120" placeholder="KvK 12345678 · AFM 12012345"></label>
+<label>KvK-nummer<input id="sv-kvk" inputmode="numeric" maxlength="20" placeholder="12345678"></label>
+<label>AFM-vergunningnummer<input id="sv-afm" inputmode="numeric" maxlength="20" placeholder="12012345"></label>
 <label class="sv-breed">Adres<textarea id="sv-a" rows="2" maxlength="160" placeholder="Hoofdstraat 1&#10;1234 AB Plaats"></textarea></label>
 </div>
 <div class="sv-rij"><label class="btn-n sv-up">Logo uploaden<input id="sv-logo" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="sr"></label><button type="button" class="btn-l" id="sv-logo-weg">Logo verwijderen</button></div>

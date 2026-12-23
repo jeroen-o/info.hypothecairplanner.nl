@@ -5,7 +5,8 @@
   var SLEUTEL = 'finrecht-marketing-v1';
   var D = JSON.parse(document.getElementById('st-data').textContent);
   var $ = function (id) { return document.getElementById(id); };
-  var VELDEN = ['n', 'k', 't', 'e', 'w', 'a', 'lu'];
+  var VELDEN = ['n', 'k', 't', 'e', 'w', 'a', 'lu', 'kvk', 'afm'];
+  function kvkAfm() { var s = function (v) { return (v || '').replace(/^\s*(kvk|afm)[\s:.-]*/i, '').trim(); }; return [P.kvk && s(P.kvk) ? 'KvK ' + s(P.kvk) : '', P.afm && s(P.afm) ? 'AFM ' + s(P.afm) : ''].filter(Boolean).join(' · '); }
   var NAVY = '#234765', MINT = '#80c7a4', LICHT = '#eef3f6', GRIJS = '#5b6b78';
   var KOP = '"League Spartan", Arial, sans-serif', BODY = 'Ruda, Arial, sans-serif';
   var P = lees();
@@ -356,7 +357,7 @@
     var lw = past(x, beeld.logo, 100, 80, 420, 150, true);
     if (!lw) { x.fillStyle = NAVY; x.font = '700 44px ' + KOP; x.fillText(P.k || naamOf(), 100, 170); }
     x.textAlign = 'right'; x.fillStyle = GRIJS; x.font = '400 24px ' + BODY;
-    var r = [P.k || P.n].concat((P.a || '').split('\n')).concat([P.t, P.e, kaal(P.w)]).filter(Boolean), y = 100;
+    var r = [P.k || P.n].concat((P.a || '').split('\n')).concat([P.t, P.e, kaal(P.w), kvkAfm()]).filter(Boolean), y = 100;
     r.forEach(function (l) { x.fillText(l, W - 100, y); y += 34; }); x.textAlign = 'left';
     x.fillStyle = MINT; x.fillRect(100, 290, W - 200, 4);
     x.fillStyle = NAVY; x.fillRect(0, H - 40, W, 40);
