@@ -25,3 +25,8 @@ Het adviseursprofiel wordt alleen in de browser bewaard (localStorage) en gedeel
 - `marketingstudio.html` (gebouwd door `tools/studio.py`, inhoud in `tools/studio_data.py`, logica in `assets/studio.js`): LinkedIn-carrousel (PDF), story (PNG), flyer A5 met QR-code (PDF), e-mailbanner, nieuwsbriefblok, videoscript, reviewkaartje A6, klantbrieven, checklists en jaarplanner 2027 (.ics). Alles in de browser (canvas, pdf-lib, qrcode-generator 1.4.4, MIT).
 - `rekenhulp.html` en `adviseur.html`: adviseursgegevens via de URL (n, k, t, e, w, lu, r); geen opslag op een server. Niet in de sitemap (noindex).
 - Foto's in `assets/img/hp/` komen van hypothecairplanner.nl.
+
+## Stap voor stap uitleg over een hypotheek
+- Pagina `stap-voor-stap.html`, gebouwd door `tools/stapvoorstap.py` uit `tools/stapvoorstap_data.json` (31 hoofdstukken, editie 2027).
+- Stijl volgens het Handboek NVHP-brochures (deel B). Bewuste uitzondering op de omvangregel (4, 8 of 12 pagina's): dit naslagboekje telt circa 42 A4-pagina's. Akkoord van de eigenaar, december 2026.
+- Jaarlijks in november nalopen: bedragen, tarieven, de fictieve rentetabel en het versienummer (`VERSIE` in `tools/stapvoorstap.py`).
