@@ -129,7 +129,7 @@ def pagina(pad, titel, oms, actief, sub, items, inhoud, extra_kop='', scripts=''
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;700&family=Ruda:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{pre}assets/style.css?v=20261217mq">
-<link rel="stylesheet" href="{pre}assets/info.css?v=24">
+<link rel="stylesheet" href="{pre}assets/info.css?v=25">
 <link rel="canonical" href="{canon}">
 <meta name="theme-color" content="#234765">
 <meta property="og:type" content="website">
@@ -217,7 +217,7 @@ if __name__ == '__main__':
     import importlib.util, sys
     sys.path.insert(0, os.path.join(R, 'tools'))
     vervang_kop('consumenten-marketing.html', 'Materialen', 'Consumenten marketing met eigen naam en logo', [('Materialen', 'materialen.html'), ('Consumenten marketing met eigen naam en logo', None)])
-    for mod in ('masterclasses', 'brochures', 'materialen', 'nieuws', 'studio', 'home'):
+    for mod in ('masterclasses', 'brochures', 'materialen', 'nieuws', 'studio', 'partners', 'home'):
         if os.path.exists(os.path.join(R, 'tools', mod + '.py')):
             importlib.import_module(mod).bouw()
     # favicon-links in de handgemaakte pagina's (Consumenten Marketing, deelpagina's)
