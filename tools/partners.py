@@ -1,5 +1,6 @@
 """Kennispartnerschap 2027: waarom partner worden van de NVHP (bron: NVHP-Kennispartnerschap-2027.pdf)."""
 from bouw import pagina, e
+import stapvoorstap as sv
 
 MAIL = 'mailto:info@hypothecairplanner.nl?subject=' + 'Kennispartnerschap%202027'
 
@@ -134,7 +135,8 @@ def bouw():
 <p>De Wel 14-16, 3871 MV Hoevelaken · <a href="tel:+31332542012">033 – 2542012</a></p>
 <p class="kp-noot">Aan deze pagina kunnen geen rechten worden ontleend; de partnerovereenkomst is leidend.</p></section>
 </div></section>'''
+    inhoud, scripts = sv.beveilig(inhoud)
     pagina('kennispartner.html', 'Kennispartner worden van de NVHP',
            'Kennispartnerschap 2027: bereik de circa 1.200 Erkend Hypothecair Planners met webinars, partnerclasses, onderzoek en meer. Waarom partner worden, de tien vormen, kostenbijdragen en spelregels.',
-           None, None, [('Kennispartner worden', None)], inhoud,
+           None, None, [('Kennispartner worden', None)], inhoud, scripts=scripts,
            og={'kicker': 'Kennispartnerschap 2027', 'titel': 'Kennispartner worden van de NVHP', 'sub': 'Bereik de bovenste zes procent van de hypotheekadviseurs'})

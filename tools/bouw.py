@@ -129,7 +129,7 @@ def pagina(pad, titel, oms, actief, sub, items, inhoud, extra_kop='', scripts=''
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;700&family=Ruda:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{pre}assets/style.css?v=20261217mq">
-<link rel="stylesheet" href="{pre}assets/info.css?v=29">
+<link rel="stylesheet" href="{pre}assets/info.css?v=31">
 <link rel="canonical" href="{canon}">
 <meta name="theme-color" content="#234765">
 <meta property="og:type" content="website">
@@ -177,6 +177,7 @@ def sitemap():
         if rel in ('marketing-materialen.html', 'nvhp-nieuws.html', 'rekenhulp.html', 'adviseur.html', 'stap-voor-stap-embed.html', 'brochure-embed.html') or f.endswith('-embed.html'): continue
         t = open(f, encoding='utf-8').read()
         if 'noindex' in t[:3000]: continue
+        if 'id="sv-poort"' in t: continue  # achter het wachtwoord: niet in de sitemap
         u = SITE + ('' if rel == 'index.html' else rel)
         prio = '1.0' if rel in ('index.html', 'consumenten-marketing.html', 'masterclasses.html', 'brochures.html') else ('0.5' if rel.startswith(('nieuws-', 'deel/')) else '0.8')
         h = hashlib.md5(t.encode()).hexdigest()

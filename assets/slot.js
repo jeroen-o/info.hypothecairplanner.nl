@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var me = document.currentScript, blob = document.getElementById('sv-slot'), f = document.getElementById('sv-poort-f'), m = document.getElementById('sv-poort-m');
-  var onthoud = me.getAttribute('data-onthoud') === '1', SLEUTEL = 'nvhp-slot-' + location.pathname;
+  var onthoud = me.getAttribute('data-onthoud') === '1', SLEUTEL = 'nvhp-slot';
   function hex(h) { var a = new Uint8Array(h.length / 2); for (var i = 0; i < a.length; i++) a[i] = parseInt(h.substr(i * 2, 2), 16); return a; }
   function naarHex(b) { return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }
   function b64(s) { var r = atob(s), a = new Uint8Array(r.length); for (var i = 0; i < r.length; i++) a[i] = r.charCodeAt(i); return a; }

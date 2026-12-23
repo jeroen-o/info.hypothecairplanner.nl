@@ -30,10 +30,21 @@ def _slot(html):
 
 
 POORT = '''<div class="sv-poort" id="sv-poort"><form id="sv-poort-f" autocomplete="off"><h1>Deze pagina is beveiligd</h1>
-<p>Vul het wachtwoord in om het boekje te openen.</p>
+<p>Vul het wachtwoord in om deze pagina te openen.</p>
 <label for="sv-ww">Wachtwoord</label><input id="sv-ww" type="password" required autofocus>
 <button type="submit" class="btn-n">Openen</button><p class="sv-poort-m" id="sv-poort-m" role="alert"></p></form></div>
 <div id="sv-kluis"></div>'''
+
+
+def beveilig(inhoud, lijst=()):
+    """Zet de inhoud van een pagina achter het wachtwoord; geeft (inhoud, scripts) voor pagina()."""
+    return ('<section class="band top"><div class="wrap">' + POORT + _slot(inhoud) + '</div></section>',
+            f'<script src="assets/slot.js?v={_v("assets/slot.js")}" data-scripts="{",".join(lijst)}" data-onthoud="1"></script>')
+
+
+def pdfcode():
+    """Niet te raden achtervoegsel voor pdf-bestanden waarnaar alleen vanuit beveiligde pagina's wordt gelinkt."""
+    return hashlib.sha256((json.load(open(os.path.join(R, 'tools/slot.json')))['sleutel'] + 'pdf').encode()).hexdigest()[:10]
 
 
 def _v(p):
