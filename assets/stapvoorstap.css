@@ -85,7 +85,7 @@
  .sv-tabel{font-size:14.5px}.sv-tabel th,.sv-tabel td{padding:6px 8px}
 }
 /* afdrukvenster (A4) */
-@page{size:A4;margin:20mm 20mm 14mm}
+@page{size:A4 portrait;margin:12.5mm 20mm 14mm}
 body.sv-afdruk{margin:0;background:#fff}
 body.sv-afdruk .sv-boek{font-size:10.5pt}
 body.sv-afdruk .sv-cover,body.sv-afdruk .sv-blad,body.sv-afdruk .sv-h{border:0;border-radius:0;padding:0;margin:0;break-after:page}
@@ -113,3 +113,7 @@ body.sv-embed .sv-boek{max-width:960px;margin:0 auto;padding:12px}
 body.sv-embed .sv-h{scroll-margin-top:56px}
 @media (max-width:760px){.sv-embed-balk span{font-size:13px}}
 .sv-boek .sv-chips li{padding:4px 12px;margin:0}.sv-boek .sv-chips li::before{display:none}
+/* afdruk: inhoudsopgave en personen altijd in twee kolommen (het A4-venster is smaller dan 760 px) */
+body.sv-afdruk .sv-toc{columns:2;column-gap:10mm}
+body.sv-afdruk .personen{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.sv-afdruk .sv-velden{grid-template-columns:repeat(2,minmax(0,1fr))}
