@@ -174,7 +174,7 @@ def sitemap():
     nieuw, urls = {}, []
     for f in sorted(glob.glob(os.path.join(R, '*.html')) + glob.glob(os.path.join(R, 'deel', '*.html'))):
         rel = os.path.relpath(f, R)
-        if rel in ('marketing-materialen.html', 'nvhp-nieuws.html', 'rekenhulp.html', 'adviseur.html'): continue
+        if rel in ('marketing-materialen.html', 'nvhp-nieuws.html', 'rekenhulp.html', 'adviseur.html', 'stap-voor-stap-embed.html'): continue
         t = open(f, encoding='utf-8').read()
         if 'noindex' in t[:3000]: continue
         u = SITE + ('' if rel == 'index.html' else rel)

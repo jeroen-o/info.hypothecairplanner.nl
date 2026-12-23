@@ -6,15 +6,22 @@
   function $(id) { return document.getElementById(id); }
   function lees() { try { var o = JSON.parse(localStorage.getItem(SLEUTEL) || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
   function bewaar(o) { try { localStorage.setItem(SLEUTEL, JSON.stringify(o)); } catch (e) { melding('Opslaan in deze browser lukt niet (bijvoorbeeld in een privévenster).'); } }
-  var P = lees();
+  var EMBED = document.body.classList.contains('sv-embed'), LINKVELDEN = ['n', 'k', 't', 'e', 'w', 'a', 'lu', 'r'];
+  function uitLink() {  /* ingesloten: gegevens uit de link, niets opslaan (werkt ook als de browser opslag in iframes blokkeert) */
+    var q = new URLSearchParams(location.search), o = {};
+    LINKVELDEN.forEach(function (k) { var v = q.get(k); if (v) o[k] = v.slice(0, k === 'a' ? 160 : 300); });
+    o.r = o.r === '1';
+    return o;
+  }
+  var P = EMBED ? uitLink() : lees();
   function melding(t) { var s = $('sv-status'); if (s) s.textContent = t; }
   function el(tag, cls, txt) { var x = document.createElement(tag); if (cls) x.className = cls; if (txt != null) x.textContent = txt; return x; }
-  function logoSrc() { return P.logo || (/^https:\/\//.test(P.lu || '') ? P.lu : ''); }
+  function logoSrc() { return EMBED ? (/^https:\/\//.test(P.lu || '') ? P.lu : '') : P.logo || (/^https:\/\//.test(P.lu || '') ? P.lu : ''); }
   function heeft() { return !!(P.n || P.k || P.t || P.e); }
 
   function kantoorblok(doel) {
     doel.textContent = '';
-    if (!heeft()) { doel.appendChild(el('p', 'sv-leeg', 'Vul hierboven je gegevens in; dan staat hier je kantoorblok.')); return; }
+    if (!heeft()) { if (!EMBED) doel.appendChild(el('p', 'sv-leeg', 'Vul hierboven je gegevens in; dan staat hier je kantoorblok.')); return; }
     doel.appendChild(el('span', 'sv-rol', P.r ? 'Jouw Erkend Hypothecair Planner' : 'Jouw hypotheekadviseur'));
     if (P.n) doel.appendChild(el('strong', '', P.n));
     if (P.k) { doel.appendChild(document.createElement('br')); doel.appendChild(document.createTextNode(P.k)); }
@@ -31,12 +38,39 @@
       i.onerror = function () { i.remove(); };  // terugval: geen leeg vlak, alleen het NVHP-logo
       d.appendChild(i);
     });
-    melding(heeft() ? 'Ingevuld voor ' + (P.k || P.n) : 'Nog geen gegevens ingevuld');
+    if (!EMBED) { melding(heeft() ? 'Ingevuld voor ' + (P.k || P.n) : 'Nog geen gegevens ingevuld'); insluit(); }
+  }
+  function linkUrl() {
+    var basis = location.href.replace(/[#?].*$/, '').replace(/[^\/]*$/, '') + 'stap-voor-stap-embed.html', d = [];
+    LINKVELDEN.forEach(function (k) {
+      if (k === 'r') { if (P.r) d.push('r=1'); return; }
+      if (k === 'lu' && !/^https:\/\//.test(P.lu || '')) return;
+      if (P[k]) d.push(k + '=' + encodeURIComponent(P[k]));
+    });
+    return basis + (d.length ? '?' + d.join('&') : '');
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function insluit() {
+    if (!$('sv-iframe')) return;
+    var u = linkUrl();
+    $('sv-link').value = u; $('sv-voorbeeld').href = u;
+    $('sv-iframe').value = '<iframe src="' + esc(u) + '" title="Stap voor stap uitleg over een hypotheek' + (P.k ? ' – ' + esc(P.k) : '') +
+      '" style="width:100%;max-width:960px;height:' + $('sv-iframe-h').value + 'px;border:0" loading="lazy"></iframe>';
+  }
+  function kopieer(tekst, ok) {
+    var klaar = function () { melding(ok); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(tekst).then(klaar, function () { oud(); });
+    else oud();
+    function oud() { var x = document.createElement('textarea'); x.value = tekst; document.body.appendChild(x); x.select(); try { document.execCommand('copy'); klaar(); } catch (e) { melding('Kopiëren lukt niet; selecteer de tekst en kopieer hem zelf.'); } x.remove(); }
   }
   function vulForm() {
     VELDEN.forEach(function (k) { var f = $('sv-' + k); if (f) f.value = P[k] || ''; });
     $('sv-r').checked = !!P.r;
   }
+  if (!EMBED) {
+  $('sv-iframe-h').addEventListener('change', insluit);
+  $('sv-iframe-kopie').addEventListener('click', function () { kopieer($('sv-iframe').value, 'Insluitcode gekopieerd. Plak hem in een HTML-blok op je website.'); });
+  $('sv-link-kopie').addEventListener('click', function () { kopieer($('sv-link').value, 'Link gekopieerd.'); });
   VELDEN.forEach(function (k) {
     var f = $('sv-' + k); if (!f) return;
     f.addEventListener('input', function () { P = lees(); P[k] = f.value.slice(0, k === 'a' ? 160 : 300); bewaar(P); toon(); });
@@ -64,6 +98,7 @@
     var inp = this;
     NVHPProfiel.upload(inp.files && inp.files[0], function (fout) { inp.value = ''; if (fout) { melding(fout); return; } P = lees(); vulForm(); toon(); melding('Gegevens geladen voor ' + (P.k || P.n || 'je kantoor')); });
   });
+  }
 
   /* Afdrukken: in een nieuw venster (window.print() werkt niet in een iframe op bijvoorbeeld Google Sites) */
   $('sv-print').addEventListener('click', function () {
@@ -72,6 +107,7 @@
     var basis = location.href.replace(/[#?].*$/, '').replace(/[^\/]*$/, '');
     var css = document.querySelector('link[href*="stapvoorstap.css"]').getAttribute('href');
     var fonts = document.querySelector('link[href*="Source+Serif"]').getAttribute('href');
+    if (!/^https?:/.test(css)) css = basis + css;
     var boek = $('sv-boek').cloneNode(true);
     boek.querySelectorAll('.sv-terug').forEach(function (x) { x.remove(); });
     var naam = 'nvhp-stap-voor-stap-hypotheek-2027' + (P.k ? '-' + P.k.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') : '');
@@ -85,6 +121,6 @@
     setTimeout(druk, 4000);
   });
 
-  vulForm(); toon();
-  if (!heeft()) { var d = $('sv-profiel'); if (d) d.open = true; }
+  if (!EMBED) { vulForm(); if (!heeft()) { var d = $('sv-profiel'); if (d) d.open = true; } }
+  toon();
 })();

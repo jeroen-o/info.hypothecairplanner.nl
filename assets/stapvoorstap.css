@@ -98,3 +98,18 @@ body.sv-afdruk .sv-foto{max-height:95mm}
 body.sv-afdruk .sv-toc{font-size:9.5pt}
 body.sv-afdruk .persoon,body.sv-afdruk .sv-tabel,body.sv-afdruk .sv-blok,body.sv-afdruk .sv-citaat{break-inside:avoid}
 body.sv-afdruk *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+/* website-blok en insluitversie */
+.sv-code{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;color:#234765;margin:0 0 8px}
+.sv-code textarea,.sv-code input{font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;padding:8px 10px;border:1px solid #c9d3dd;border-radius:4px;background:#f7f9fb;width:100%}
+.sv-hoogte{display:flex;align-items:center;gap:6px;font-size:14px;color:#234765}
+.sv-hoogte select{font:inherit;padding:6px 8px;border:1px solid #c9d3dd;border-radius:4px}
+.sv-noot-k{font-size:14px;color:#5b6b7b;margin:4px 0 0}
+body.sv-embed{margin:0;background:var(--sv-mist)}
+body.sv-embed .sv-boek{max-width:960px;margin:0 auto;padding:12px}
+.sv-embed-balk{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--sv-navy);color:#fff;padding:8px 14px;font:600 14px 'Source Sans 3',Verdana,sans-serif}
+.sv-embed-balk button{font:inherit;background:#fff;color:var(--sv-navy);border:0;border-radius:4px;padding:7px 12px;cursor:pointer}
+.sv-embed-melding{margin:0;text-align:center;font:14px 'Source Sans 3',Verdana,sans-serif;color:var(--sv-rood)}
+.sv-embed-melding:empty{display:none}
+body.sv-embed .sv-h{scroll-margin-top:56px}
+@media (max-width:760px){.sv-embed-balk span{font-size:13px}}
+.sv-boek .sv-chips li{padding:4px 12px;margin:0}.sv-boek .sv-chips li::before{display:none}

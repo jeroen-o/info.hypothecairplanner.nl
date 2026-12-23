@@ -41,7 +41,7 @@ def bouw():
         toc.append(f'<li><a href="#h{i}"><span class="sv-nr">{i}</span><span>{c["t"]}</span></a></li>')
         hst.append(f'<article class="sv-h" id="h{i}"><header class="sv-kop"><p class="sv-kicker">Hoofdstuk {i}</p>'
                    f'<h2>{c["t"]}</h2><span class="sv-icoon" aria-hidden="true">{ic.get(c["i"], ic["huis"])}</span></header>'
-                   f'<div class="sv-tekst">{h}</div><p class="sv-terug"><a href="#inhoud">Naar de inhoudsopgave</a></p></article>')
+                   f'<div class="sv-tekst">{h}</div><p class="sv-terug"><a href="#sv-inhoud">Naar de inhoudsopgave</a></p></article>')
     profiel = f'''<details class="sv-profiel" id="sv-profiel"><summary><span>Jouw gegevens in dit boekje</span><span class="sv-status" id="sv-status">Nog geen gegevens ingevuld</span></summary>
 <div class="sv-form">
 <p class="sv-uitleg">Je naam, kantoor en contactgegevens komen op de omslag en in het kantoorblok achterin. Ze worden alleen in deze browser bewaard en niet verzonden, en ook gebruikt bij de brochures en de consumentenberichten.</p>
@@ -60,11 +60,7 @@ def bouw():
 {profielbestand_html('sv')}
 </div></details>'''
     kantoor = '<div class="sv-kantoor" data-kantoor><p class="sv-leeg">Vul hierboven je gegevens in; dan staat hier je kantoorblok.</p></div>'
-    inhoud = f'''<section class="band top"><div class="wrap">
-<div class="sv-balk"><p class="sv-balk-t">Online te lezen, af te drukken en als PDF te bewaren met je eigen naam en logo.</p>
-<button type="button" class="btn-mint" id="sv-print">Afdrukken of PDF maken</button></div>
-{profiel}
-<div class="sv-boek" id="sv-boek">
+    boek = f'''<div class="sv-boek" id="sv-boek">
 <section class="sv-cover">
 <div class="sv-cover-kop"><img class="sv-nvhp" src="assets/img/nvhp-logo.png" alt="NVHP – Nederlandse Vereniging van Hypothecair Planners" width="220" height="114"><span class="sv-kantoorlogo" data-logo></span></div>
 <p class="sv-kicker">Editie 2027</p>
@@ -76,7 +72,7 @@ def bouw():
 </section>
 <section class="sv-blad"><p class="sv-kicker">Over dit boekje</p><h2>Inleiding</h2><div class="sv-tekst">{INLEIDING}
 <aside class="sv-blok"><p class="sv-blok-k">Tip</p><p>Je kunt dit boekje in zijn geheel lezen, maar ook per hoofdstuk, wanneer er een vraag bij je opkomt over een van de onderwerpen. Is iets niet duidelijk? Bel of mail ons gerust.</p></aside></div></section>
-<section class="sv-blad" id="inhoud"><p class="sv-kicker">31 hoofdstukken</p><h2>Inhoudsopgave</h2><ol class="sv-toc">{''.join(toc)}</ol></section>
+<section class="sv-blad" id="sv-inhoud"><p class="sv-kicker">31 hoofdstukken</p><h2>Inhoudsopgave</h2><ol class="sv-toc">{''.join(toc)}</ol></section>
 {''.join(hst)}
 <section class="sv-blad sv-slot"><p class="sv-kicker">Tot slot</p><h2>Heb je vragen?</h2><div class="sv-tekst">{SLOT}</div>
 {kantoor}
@@ -84,7 +80,21 @@ def bouw():
 <p class="sv-versie">Versie {VERSIE} · december 2026. De genoemde bedragen en normen zijn die van 2027.</p>
 <div class="sv-uitgave"><div><strong>Een uitgave van de Nederlandse Vereniging van Hypothecair Planners</strong><br>De Wel 14-16, 3871 MV Hoevelaken</div><p>…die {HART}</p></div>
 </section>
-</div>
+</div>'''
+    inhoud = f'''<section class="band top"><div class="wrap">
+<div class="sv-balk"><p class="sv-balk-t">Online te lezen, af te drukken en als PDF te bewaren met je eigen naam en logo.</p>
+<button type="button" class="btn-mint" id="sv-print">Afdrukken of PDF maken</button></div>
+{profiel}
+<details class="sv-profiel sv-web" id="sv-web"><summary><span>Op je eigen website (iframe of link)</span><span class="sv-status">Insluitcode met je eigen gegevens</span></summary>
+<div class="sv-form">
+<p class="sv-uitleg">Zet het boekje op je eigen website, met je naam, kantoor en contactgegevens erin. Bezoekers lezen het daar online en kunnen het afdrukken of als PDF bewaren. Je gegevens zitten in de link zelf; er wordt niets opgeslagen bij de bezoeker.</p>
+<label class="sv-code">Insluitcode (iframe)<textarea id="sv-iframe" rows="4" readonly></textarea></label>
+<div class="sv-rij"><button type="button" class="btn-n" id="sv-iframe-kopie">Insluitcode kopiëren</button><label class="sv-hoogte">Hoogte <select id="sv-iframe-h"><option value="700">700 px</option><option value="900" selected>900 px</option><option value="1200">1200 px</option></select></label></div>
+<label class="sv-code">Link naar je persoonlijke boekje<input id="sv-link" readonly></label>
+<div class="sv-rij"><button type="button" class="btn-l" id="sv-link-kopie">Link kopiëren</button><a class="btn-l" id="sv-voorbeeld" href="stap-voor-stap-embed.html" target="_blank" rel="noopener">Voorbeeld bekijken</a></div>
+<p class="sv-noot-k">Een geüpload logo past niet in een link. Wil je je logo in het ingesloten boekje, vul dan hierboven bij <em>Logo-URL</em> het webadres van je logo in (beginnend met https://). Plak de insluitcode in een HTML-blok van je website (bijvoorbeeld WordPress: blok "Aangepaste HTML").</p>
+</div></details>
+{boek}
 </div></section>'''
     kop = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">\n'
            f'<link rel="stylesheet" href="assets/stapvoorstap.css?v={_v("assets/stapvoorstap.css")}">')
@@ -94,3 +104,26 @@ def bouw():
            'Stap voor stap uitleg over een hypotheek, editie 2027: 31 onderwerpen van leennormen en rentevastperiode tot NHG, hypotheekrenteaftrek, samenlevingscontract en hypotheekfraude. Met je eigen naam en logo af te drukken of als PDF te bewaren.',
            None, None, [('Stap voor stap', None)], inhoud, extra_kop=kop, scripts=scripts,
            og={'kicker': 'Editie 2027', 'titel': 'Stap voor stap uitleg over een hypotheek', 'sub': '31 onderwerpen, met je eigen naam en logo'})
+    css = f'assets/stapvoorstap.css?v={_v("assets/stapvoorstap.css")}'
+    js = f'assets/stapvoorstap.js?v={_v("assets/stapvoorstap.js")}'
+    emb = f'''<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stap voor stap uitleg over een hypotheek</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://info.hypothecairplanner.nl/stap-voor-stap.html">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{css}">
+</head>
+<body class="sv-embed">
+<div class="sv-embed-balk"><span>Stap voor stap uitleg over een hypotheek · editie 2027</span><button type="button" id="sv-print">Afdrukken of PDF</button></div>
+<p class="sv-embed-melding" id="sv-status" role="status" aria-live="polite"></p>
+{boek}
+<script src="{js}"></script>
+</body>
+</html>
+'''
+    open(os.path.join(R, 'stap-voor-stap-embed.html'), 'w', encoding='utf-8').write(emb)
