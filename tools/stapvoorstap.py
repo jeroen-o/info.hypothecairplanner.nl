@@ -52,9 +52,10 @@ def bouw():
 <label>E-mail<input id="sv-e" type="email" autocomplete="email" maxlength="80" placeholder="jan@jansenadvies.nl"></label>
 <label>Website<input id="sv-w" type="url" autocomplete="url" maxlength="120" placeholder="https://www.jansenadvies.nl"></label>
 <label>Logo-URL<input id="sv-lu" type="url" maxlength="300" placeholder="https://www.jouwsite.nl/logo.png"></label>
+<label>KvK- en AFM-nummer<input id="sv-kvk" maxlength="120" placeholder="KvK 12345678 · AFM 12012345"></label>
 <label class="sv-breed">Adres<textarea id="sv-a" rows="2" maxlength="160" placeholder="Hoofdstraat 1&#10;1234 AB Plaats"></textarea></label>
 </div>
-<div class="sv-rij"><label class="btn-n sv-up">Logo uploaden<input id="sv-logo" type="file" accept="image/png,image/jpeg,image/webp" class="sr"></label><button type="button" class="btn-l" id="sv-logo-weg">Logo verwijderen</button></div>
+<div class="sv-rij"><label class="btn-n sv-up">Logo uploaden<input id="sv-logo" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="sr"></label><button type="button" class="btn-l" id="sv-logo-weg">Logo verwijderen</button></div>
 <label class="sv-check"><input id="sv-r" type="checkbox"> Ik voer de titel Erkend Hypothecair Planner (EHP)</label>
 <p class="sv-waarschuw"><strong>Let op:</strong> vink dit alleen aan als je de titel daadwerkelijk voert. Onterecht titelgebruik is misleidend en tuchtrechtelijk aanspreekbaar. Je bent zelf verantwoordelijk voor wat je verstuurt.</p>
 {profielbestand_html('sv')}
@@ -62,7 +63,7 @@ def bouw():
     kantoor = '<div class="sv-kantoor" data-kantoor><p class="sv-leeg">Vul hierboven je gegevens in; dan staat hier je kantoorblok.</p></div>'
     boek = f'''<div class="sv-boek" id="sv-boek">
 <section class="sv-cover">
-<div class="sv-cover-kop"><img class="sv-nvhp" src="assets/img/nvhp-logo.png" alt="NVHP – Nederlandse Vereniging van Hypothecair Planners" width="220" height="114"><span class="sv-kantoorlogo" data-logo></span></div>
+<div class="sv-cover-kop"><img class="sv-nvhp" src="assets/img/nvhp-logo-hr.png" alt="NVHP – Nederlandse Vereniging van Hypothecair Planners" width="220" height="114"><span class="sv-kantoorlogo" data-logo></span></div>
 <p class="sv-kicker">Editie 2027</p>
 <h1>Stap voor stap uitleg over een hypotheek</h1>
 <p class="sv-sub">Alles wat je wilt weten over het afsluiten van een hypotheek.</p>

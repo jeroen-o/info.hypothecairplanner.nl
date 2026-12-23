@@ -2,11 +2,11 @@
    Profiel gedeeld met brochures en consumentenmarketing (localStorage 'finrecht-marketing-v1'). */
 (function () {
   'use strict';
-  var SLEUTEL = 'finrecht-marketing-v1', VELDEN = ['n', 'k', 't', 'e', 'w', 'a', 'lu'];
+  var SLEUTEL = 'finrecht-marketing-v1', VELDEN = ['n', 'k', 't', 'e', 'w', 'a', 'lu', 'kvk'];
   function $(id) { return document.getElementById(id); }
   function lees() { try { var o = JSON.parse(localStorage.getItem(SLEUTEL) || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
   function bewaar(o) { try { localStorage.setItem(SLEUTEL, JSON.stringify(o)); } catch (e) { melding('Opslaan in deze browser lukt niet (bijvoorbeeld in een privévenster).'); } }
-  var EMBED = document.body.classList.contains('sv-embed'), LINKVELDEN = ['n', 'k', 't', 'e', 'w', 'a', 'lu', 'r'];
+  var EMBED = document.body.classList.contains('sv-embed'), LINKVELDEN = ['n', 'k', 't', 'e', 'w', 'a', 'kvk', 'lu', 'r'];
   function uitLink() {  /* ingesloten: gegevens uit de link, niets opslaan (werkt ook als de browser opslag in iframes blokkeert) */
     var q = new URLSearchParams(location.search), o = {};
     LINKVELDEN.forEach(function (k) { var v = q.get(k); if (v) o[k] = v.slice(0, k === 'a' ? 160 : 300); });
@@ -26,7 +26,8 @@
     if (P.n) doel.appendChild(el('strong', '', P.n));
     if (P.k) { doel.appendChild(document.createElement('br')); doel.appendChild(document.createTextNode(P.k)); }
     (P.a || '').split(/\n/).filter(Boolean).forEach(function (r) { doel.appendChild(document.createElement('br')); doel.appendChild(document.createTextNode(r)); });
-    [P.t, P.e, (P.w || '').replace(/^https?:\/\//, '').replace(/\/$/, '')].filter(Boolean).forEach(function (r) { doel.appendChild(document.createElement('br')); doel.appendChild(document.createTextNode(r)); });
+    [[P.t, P.e].filter(Boolean).join(' · '), (P.w || '').replace(/^https?:\/\//, '').replace(/\/$/, '')].filter(Boolean).forEach(function (r) { doel.appendChild(document.createElement('br')); doel.appendChild(document.createTextNode(r)); });
+    if (P.kvk) doel.appendChild(el('span', 'sv-kvk', P.kvk));
   }
   function toon() {
     document.querySelectorAll('[data-kantoor]').forEach(kantoorblok);
@@ -83,7 +84,7 @@
     r.onload = function () {
       var img = new Image();
       img.onload = function () {
-        var s = Math.min(1, 600 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+        var svg = /svg/.test(f.type), s = svg ? 1200 / Math.max(img.width || 395, img.height || 150) : Math.min(1, 1200 / Math.max(img.width, img.height)), c = document.createElement('canvas');
         c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
         c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
         P = lees(); P.logo = c.toDataURL('image/png'); bewaar(P); toon();
