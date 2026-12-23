@@ -217,7 +217,7 @@ if __name__ == '__main__':
     import importlib.util, sys
     sys.path.insert(0, os.path.join(R, 'tools'))
     vervang_kop('consumenten-marketing.html', 'Materialen', 'Consumenten marketing met eigen naam en logo', [('Materialen', 'materialen.html'), ('Consumenten marketing met eigen naam en logo', None)])
-    for mod in ('masterclasses', 'brochures', 'materialen', 'nieuws', 'studio', 'partners', 'home'):
+    for mod in ('masterclasses', 'brochures', 'materialen', 'nieuws', 'studio', 'partners', 'stapvoorstap', 'home'):
         if os.path.exists(os.path.join(R, 'tools', mod + '.py')):
             importlib.import_module(mod).bouw()
     # favicon-links in de handgemaakte pagina's (Consumenten Marketing, deelpagina's)

@@ -1,0 +1,96 @@
+"""Stap voor stap uitleg over een hypotheek (editie 2027), in de stijl van het Handboek NVHP-brochures."""
+import json, os, re, hashlib
+from bouw import pagina, e, R, profielbestand_html
+
+VERSIE = '2027.1'
+DISCLAIMER = ('Deze brochure geeft algemene informatie op basis van de regelgeving en tarieven zoals bekend op 1 januari 2027. '
+              'Het is geen persoonlijk advies. Aan de inhoud kunnen geen rechten worden ontleend. '
+              'Laat je eigen situatie toetsen door een Erkend Hypothecair Planner.')
+
+INLEIDING = '''<p>Bij het kopen van een woning en het financieren daarvan komt er heel veel kijken. Er moeten beslissingen worden genomen over grote bedragen. Beslissingen die vaak meer dan 30 jaar een belangrijke invloed hebben op het financiële huishouden.</p>
+<p>Naast de spanning of de financiering lukt, komen er allerlei nieuwe begrippen op tafel waar je nog nooit eerder van hebt gehoord. Begrippen zoals &ldquo;hoofdelijke aansprakelijkheid&rdquo;, &ldquo;loan to value&rdquo; en &ldquo;rentevaste periode&rdquo;.</p>
+<p>Als jouw financieel adviseur is het onze taak jou in deze periode te begeleiden en je te helpen bij het vinden van een financiering die past bij jouw specifieke situatie. Met als hoofddoel dat de financiering ook op langere termijn verantwoord is.</p>
+<p>Wij hebben daarom dit boekje gemaakt. Hierin behandelen wij stap voor stap de begrippen die je tijdens het financieringstraject tegen kunt komen, zo eenvoudig mogelijk beschreven. Dit boekje geeft algemene informatie en is geen persoonlijk advies. Heb je concrete vragen over jouw eigen financiering, leg die dan gerust aan ons voor.</p>'''
+
+SLOT = '''<p>Ons kantoor is elke dag bezig met het begeleiden van onze relaties bij de financiering van hun woning. Jij en jouw partner krijgen hier tijdens jullie leven misschien maar twee of drie keer mee te maken. Natuurlijk is dan alles nieuw en vaak ingewikkeld.</p>
+<p>Wij helpen je graag, met als doel dat je lang zonder financiële zorgen in een mooie woning kunt wonen.</p>
+<ul class="sv-lijst"><li>Wil je meer weten over hypotheken?</li><li>Wil je weten wat jouw mogelijkheden zijn?</li></ul>
+<p>Je kunt ons altijd bellen of mailen.</p>'''
+
+HART = 'kl<span class="sv-hart" aria-hidden="true">&#9829;</span><span class="sr">o</span>pt'
+
+
+def _v(p):
+    return hashlib.md5(open(os.path.join(R, p), 'rb').read()).hexdigest()[:8]
+
+
+def bouw():
+    d = json.load(open(os.path.join(R, 'tools/stapvoorstap_data.json'), encoding='utf-8'))
+    ic, H = d['iconen'], d['hoofdstukken']
+    rs = d['rentes']; half = (len(rs) + 1) // 2
+    cel = lambda r: f'<td>{e(r[0])}</td><td class="r">{e(r[1])}</td>' if r else '<td></td><td></td>'
+    rente = ('<table class="sv-tabel sv-rente"><thead><tr><th scope="col">Rentevast</th><th scope="col" class="r">Rente (fictief)</th>'
+             '<th scope="col">Rentevast</th><th scope="col" class="r">Rente (fictief)</th></tr></thead><tbody>' +
+             ''.join('<tr>' + cel(rs[i]) + cel(rs[i + half] if i + half < len(rs) else None) + '</tr>' for i in range(half)) + '</tbody></table>')
+    toc, hst = [], []
+    for i, c in enumerate(H, 1):
+        h = c['h'].replace('<!--pagina-->', '').replace('<div class="rente" id="rentetabel"></div>', rente)
+        h = h.replace('class="pijl"', 'class="sv-lijst"').replace('class="rond"', 'class="sv-lijst"')
+        h = re.sub(r'<p class="citaat">', '<p class="sv-citaat">', h)
+        h = re.sub(r'<table class="(schijven|fiscaal)">', r'<table class="sv-tabel \1">', h)
+        toc.append(f'<li><a href="#h{i}"><span class="sv-nr">{i}</span><span>{c["t"]}</span></a></li>')
+        hst.append(f'<article class="sv-h" id="h{i}"><header class="sv-kop"><p class="sv-kicker">Hoofdstuk {i}</p>'
+                   f'<h2>{c["t"]}</h2><span class="sv-icoon" aria-hidden="true">{ic.get(c["i"], ic["huis"])}</span></header>'
+                   f'<div class="sv-tekst">{h}</div><p class="sv-terug"><a href="#inhoud">Naar de inhoudsopgave</a></p></article>')
+    profiel = f'''<details class="sv-profiel" id="sv-profiel"><summary><span>Jouw gegevens in dit boekje</span><span class="sv-status" id="sv-status">Nog geen gegevens ingevuld</span></summary>
+<div class="sv-form">
+<p class="sv-uitleg">Je naam, kantoor en contactgegevens komen op de omslag en in het kantoorblok achterin. Ze worden alleen in deze browser bewaard en niet verzonden, en ook gebruikt bij de brochures en de consumentenberichten.</p>
+<div class="sv-velden">
+<label>Naam<input id="sv-n" autocomplete="name" maxlength="80" placeholder="Jan Jansen"></label>
+<label>Kantoor<input id="sv-k" autocomplete="organization" maxlength="80" placeholder="Jansen Hypotheekadvies"></label>
+<label>Telefoon<input id="sv-t" autocomplete="tel" maxlength="40" placeholder="06 12345678"></label>
+<label>E-mail<input id="sv-e" type="email" autocomplete="email" maxlength="80" placeholder="jan@jansenadvies.nl"></label>
+<label>Website<input id="sv-w" type="url" autocomplete="url" maxlength="120" placeholder="https://www.jansenadvies.nl"></label>
+<label>Logo-URL<input id="sv-lu" type="url" maxlength="300" placeholder="https://www.jouwsite.nl/logo.png"></label>
+<label class="sv-breed">Adres<textarea id="sv-a" rows="2" maxlength="160" placeholder="Hoofdstraat 1&#10;1234 AB Plaats"></textarea></label>
+</div>
+<div class="sv-rij"><label class="btn-n sv-up">Logo uploaden<input id="sv-logo" type="file" accept="image/png,image/jpeg,image/webp" class="sr"></label><button type="button" class="btn-l" id="sv-logo-weg">Logo verwijderen</button></div>
+<label class="sv-check"><input id="sv-r" type="checkbox"> Ik voer de titel Erkend Hypothecair Planner (EHP)</label>
+<p class="sv-waarschuw"><strong>Let op:</strong> vink dit alleen aan als je de titel daadwerkelijk voert. Onterecht titelgebruik is misleidend en tuchtrechtelijk aanspreekbaar. Je bent zelf verantwoordelijk voor wat je verstuurt.</p>
+{profielbestand_html('sv')}
+</div></details>'''
+    kantoor = '<div class="sv-kantoor" data-kantoor><p class="sv-leeg">Vul hierboven je gegevens in; dan staat hier je kantoorblok.</p></div>'
+    inhoud = f'''<section class="band top"><div class="wrap">
+<div class="sv-balk"><p class="sv-balk-t">Online te lezen, af te drukken en als PDF te bewaren met je eigen naam en logo.</p>
+<button type="button" class="btn-mint" id="sv-print">Afdrukken of PDF maken</button></div>
+{profiel}
+<div class="sv-boek" id="sv-boek">
+<section class="sv-cover">
+<div class="sv-cover-kop"><img class="sv-nvhp" src="assets/img/nvhp-logo.png" alt="NVHP – Nederlandse Vereniging van Hypothecair Planners" width="220" height="114"><span class="sv-kantoorlogo" data-logo></span></div>
+<p class="sv-kicker">Editie 2027</p>
+<h1>Stap voor stap uitleg over een hypotheek</h1>
+<p class="sv-sub">Alles wat je wilt weten over het afsluiten van een hypotheek.</p>
+<ul class="sv-chips"><li>Kopen en financieren</li><li>31 onderwerpen</li><li>Editie 2027</li></ul>
+<img class="sv-foto" src="assets/img/hp/adviesgesprek.jpg" alt="Een stel zit met een adviseur op de bank in de woonkamer en bekijkt papieren" width="1600" height="1067">
+<div class="sv-cover-voet"><p class="sv-payoff">Voor een hypotheek die {HART}</p>{kantoor}</div>
+</section>
+<section class="sv-blad"><p class="sv-kicker">Over dit boekje</p><h2>Inleiding</h2><div class="sv-tekst">{INLEIDING}
+<aside class="sv-blok"><p class="sv-blok-k">Tip</p><p>Je kunt dit boekje in zijn geheel lezen, maar ook per hoofdstuk, wanneer er een vraag bij je opkomt over een van de onderwerpen. Is iets niet duidelijk? Bel of mail ons gerust.</p></aside></div></section>
+<section class="sv-blad" id="inhoud"><p class="sv-kicker">31 hoofdstukken</p><h2>Inhoudsopgave</h2><ol class="sv-toc">{''.join(toc)}</ol></section>
+{''.join(hst)}
+<section class="sv-blad sv-slot"><p class="sv-kicker">Tot slot</p><h2>Heb je vragen?</h2><div class="sv-tekst">{SLOT}</div>
+{kantoor}
+<p class="sv-disclaimer">{DISCLAIMER}</p>
+<p class="sv-versie">Versie {VERSIE} · december 2026. De genoemde bedragen en normen zijn die van 2027.</p>
+<div class="sv-uitgave"><div><strong>Een uitgave van de Nederlandse Vereniging van Hypothecair Planners</strong><br>De Wel 14-16, 3871 MV Hoevelaken</div><p>…die {HART}</p></div>
+</section>
+</div>
+</div></section>'''
+    kop = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">\n'
+           f'<link rel="stylesheet" href="assets/stapvoorstap.css?v={_v("assets/stapvoorstap.css")}">')
+    scripts = (f'<script src="assets/profielbestand.js?v={_v("assets/profielbestand.js")}"></script>\n'
+               f'<script src="assets/stapvoorstap.js?v={_v("assets/stapvoorstap.js")}"></script>')
+    pagina('stap-voor-stap.html', 'Stap voor stap uitleg over een hypotheek',
+           'Stap voor stap uitleg over een hypotheek, editie 2027: 31 onderwerpen van leennormen en rentevastperiode tot NHG, hypotheekrenteaftrek, samenlevingscontract en hypotheekfraude. Met je eigen naam en logo af te drukken of als PDF te bewaren.',
+           None, None, [('Stap voor stap', None)], inhoud, extra_kop=kop, scripts=scripts,
+           og={'kicker': 'Editie 2027', 'titel': 'Stap voor stap uitleg over een hypotheek', 'sub': '31 onderwerpen, met je eigen naam en logo'})
