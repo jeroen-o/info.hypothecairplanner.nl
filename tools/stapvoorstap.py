@@ -1,5 +1,5 @@
 """Stap voor stap uitleg over een hypotheek (editie 2027), in de stijl van het Handboek NVHP-brochures."""
-import json, os, re, hashlib
+import json, os, re, hashlib, subprocess, base64
 from bouw import pagina, e, R, profielbestand_html
 
 VERSIE = '2027.1'
@@ -18,6 +18,22 @@ SLOT = '''<p>Ons kantoor is elke dag bezig met het begeleiden van onze relaties 
 <p>Je kunt ons altijd bellen of mailen.</p>'''
 
 HART = 'kl<span class="sv-hart" aria-hidden="true">&#9829;</span><span class="sr">o</span>pt'
+
+
+def _slot(html):
+    """Versleutelt de inhoud (AES-256-CBC, sleutel uit tools/slot.json); de pagina ontgrendelt in de browser met het wachtwoord."""
+    s = json.load(open(os.path.join(R, 'tools/slot.json')))
+    data = ('<!--ok-->' + html).encode('utf-8')
+    iv = hashlib.sha256(data).digest()[:16]
+    c = subprocess.run(['openssl', 'enc', '-aes-256-cbc', '-K', s['sleutel'], '-iv', iv.hex()], input=data, capture_output=True, check=True).stdout
+    return (f'<script type="application/octet-stream" id="sv-slot" data-salt="{s["salt"]}" data-n="{s["iteraties"]}">' + base64.b64encode(iv + c).decode() + '</script>')
+
+
+POORT = '''<div class="sv-poort" id="sv-poort"><form id="sv-poort-f" autocomplete="off"><h1>Deze pagina is beveiligd</h1>
+<p>Vul het wachtwoord in om het boekje te openen.</p>
+<label for="sv-ww">Wachtwoord</label><input id="sv-ww" type="password" required autofocus>
+<button type="submit" class="btn-n">Openen</button><p class="sv-poort-m" id="sv-poort-m" role="alert"></p></form></div>
+<div id="sv-kluis"></div>'''
 
 
 def _v(p):
@@ -100,10 +116,11 @@ def bouw():
 </div></details>
 {boek}
 </div></section>'''
+    lijst = [f'assets/profielbestand.js?v={_v("assets/profielbestand.js")}', f'assets/stapvoorstap.js?v={_v("assets/stapvoorstap.js")}']
+    inhoud = ('<section class="band top"><div class="wrap">' + POORT + _slot(inhoud) + '</div></section>')
     kop = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">\n'
            f'<link rel="stylesheet" href="assets/stapvoorstap.css?v={_v("assets/stapvoorstap.css")}">')
-    scripts = (f'<script src="assets/profielbestand.js?v={_v("assets/profielbestand.js")}"></script>\n'
-               f'<script src="assets/stapvoorstap.js?v={_v("assets/stapvoorstap.js")}"></script>')
+    scripts = f'<script src="assets/slot.js?v={_v("assets/slot.js")}" data-scripts="{",".join(lijst)}" data-onthoud="1"></script>'
     pagina('stap-voor-stap.html', 'Stap voor stap uitleg over een hypotheek',
            'Stap voor stap uitleg over een hypotheek, editie 2027: 31 onderwerpen van leennormen en rentevastperiode tot NHG, hypotheekrenteaftrek, samenlevingscontract en hypotheekfraude. Met je eigen naam en logo af te drukken of als PDF te bewaren.',
            None, None, [('Stap voor stap', None)], inhoud, extra_kop=kop, scripts=scripts,
@@ -123,10 +140,9 @@ def bouw():
 <link rel="stylesheet" href="{css}">
 </head>
 <body class="sv-embed">
-<div class="sv-embed-balk"><span>Stap voor stap uitleg over een hypotheek · editie 2027</span><button type="button" id="sv-print">Afdrukken of PDF</button></div>
-<p class="sv-embed-melding" id="sv-status" role="status" aria-live="polite"></p>
-{boek}
-<script src="{js}"></script>
+{POORT}
+{_slot('<div class="sv-embed-balk"><span>Stap voor stap uitleg over een hypotheek · editie 2027</span><button type="button" id="sv-print">Afdrukken of PDF</button></div><p class="sv-embed-melding" id="sv-status" role="status" aria-live="polite"></p>' + boek)}
+<script src="assets/slot.js?v={_v("assets/slot.js")}" data-scripts="{js}"></script>
 </body>
 </html>
 '''
