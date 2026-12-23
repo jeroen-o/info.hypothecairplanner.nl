@@ -118,3 +118,17 @@ body.sv-afdruk .sv-toc{columns:2;column-gap:10mm}
 body.sv-afdruk .personen{grid-template-columns:repeat(2,minmax(0,1fr))}
 body.sv-afdruk .sv-velden{grid-template-columns:repeat(2,minmax(0,1fr))}
 .sv-kantoor .sv-kvk{display:block;font-size:13px;color:#7a8394;margin-top:4px}
+/* bladeren: balk zoals in het boekje (Vorige · teller · Volgende) */
+.sv-boekje .sv-weg{display:none}
+.sv-lees{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin:0 0 10px}
+.sv-lees select,.sv-lees button{font:600 14px 'Source Sans 3',Verdana,sans-serif;color:var(--sv-navy);background:#fff;border:1px solid var(--sv-navy);border-radius:999px;padding:7px 14px;cursor:pointer;min-height:36px;max-width:100%}
+.sv-lees select{flex:0 1 300px;min-width:0}
+.sv-blader{position:sticky;bottom:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(240,243,250,.96);border-top:1px solid var(--sv-lijn);padding:10px 14px;font:600 15px 'Source Sans 3',Verdana,sans-serif;color:var(--sv-navy)}
+.sv-blader button{font:inherit;color:var(--sv-navy);background:#fff;border:1.5px solid var(--sv-navy);border-radius:999px;padding:9px 20px;cursor:pointer;min-height:40px;white-space:nowrap}
+.sv-blader button:hover:not(:disabled){background:var(--sv-navy);color:#fff}
+.sv-blader button:disabled{opacity:.35;cursor:default}
+.sv-teller{white-space:nowrap}
+.sv-boek:not(.sv-boekje) .sv-blader{display:none}
+.sv-boekje .sv-cover,.sv-boekje .sv-blad,.sv-boekje .sv-h{min-height:60vh}
+body.sv-embed .sv-boek{padding-bottom:0}
+@media (max-width:760px){.sv-blader button{padding:9px 14px}.sv-lees select{flex:1 1 100%}.sv-lees button{flex:1 1 auto}}

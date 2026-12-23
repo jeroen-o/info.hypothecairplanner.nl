@@ -63,6 +63,7 @@ def bouw():
 </div></details>'''
     kantoor = '<div class="sv-kantoor" data-kantoor><p class="sv-leeg">Vul hierboven je gegevens in; dan staat hier je kantoorblok.</p></div>'
     boek = f'''<div class="sv-boek" id="sv-boek">
+<div class="sv-lees"><select id="sv-spring" aria-label="Ga naar hoofdstuk"><option value="">Ga naar hoofdstuk…</option></select><button type="button" id="sv-modus">Doorlopend lezen</button></div>
 <section class="sv-cover">
 <div class="sv-cover-kop"><img class="sv-nvhp" src="assets/img/nvhp-logo-hr.png" alt="NVHP – Nederlandse Vereniging van Hypothecair Planners" width="220" height="114"><span class="sv-kantoorlogo" data-logo></span></div>
 <p class="sv-kicker">Editie 2027</p>
@@ -82,6 +83,7 @@ def bouw():
 <p class="sv-versie">Versie {VERSIE} · december 2026. De genoemde bedragen en normen zijn die van 2027.</p>
 <div class="sv-uitgave"><div><strong>Een uitgave van de Nederlandse Vereniging van Hypothecair Planners</strong><br>De Wel 14-16, 3871 MV Hoevelaken</div><p>…die {HART}</p></div>
 </section>
+<nav class="sv-blader" id="sv-blader" aria-label="Bladeren"><button type="button" id="sv-vorige">&lsaquo; Vorige</button><span class="sv-teller" id="sv-teller" aria-live="polite"></span><button type="button" id="sv-volgende">Volgende &rsaquo;</button></nav>
 </div>'''
     inhoud = f'''<section class="band top"><div class="wrap">
 <div class="sv-balk"><p class="sv-balk-t">Online te lezen, af te drukken en als PDF te bewaren met je eigen naam en logo.</p>

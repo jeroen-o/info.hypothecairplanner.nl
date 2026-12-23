@@ -111,7 +111,8 @@
     var fonts = document.querySelector('link[href*="Source+Serif"]').getAttribute('href');
     if (!/^https?:/.test(css)) css = basis + css;
     var boek = $('sv-boek').cloneNode(true);
-    boek.querySelectorAll('.sv-terug').forEach(function (x) { x.remove(); });
+    boek.querySelectorAll('.sv-terug, .sv-blader, .sv-lees').forEach(function (x) { x.remove(); });
+    boek.classList.remove('sv-boekje'); boek.querySelectorAll('.sv-weg').forEach(function (x) { x.classList.remove('sv-weg'); });
     var naam = 'nvhp-stap-voor-stap-hypotheek-2027' + (P.k ? '-' + P.k.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') : '');
     w.document.open();
     w.document.write('<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><title>' + naam + '</title><base href="' + basis + '">' +
@@ -122,6 +123,55 @@
     w.onload = function () { (w.document.fonts && w.document.fonts.ready ? w.document.fonts.ready : Promise.resolve()).then(function () { setTimeout(druk, 300); }); };
     setTimeout(druk, 4000);
   });
+
+
+  /* ---------- bladeren als boekje (één blad tegelijk), of doorlopend lezen ---------- */
+  var boekEl = $('sv-boek'), bladen = Array.prototype.slice.call(boekEl.querySelectorAll('.sv-cover, .sv-blad, .sv-h')), huidig = 0;
+  function naarBoven() {
+    if (EMBED) { window.scrollTo(0, 0); return; }
+    var r = boekEl.getBoundingClientRect(); if (r.top < 0 || r.top > window.innerHeight * 0.6) window.scrollTo(0, window.pageYOffset + r.top - 70);
+  }
+  function blader(i, stil) {
+    huidig = Math.max(0, Math.min(bladen.length - 1, i));
+    if (!boekEl.classList.contains('sv-boekje')) { if (!stil) bladen[huidig].scrollIntoView(); return; }
+    bladen.forEach(function (b, n) { b.classList.toggle('sv-weg', n !== huidig); });
+    $('sv-teller').textContent = (huidig + 1) + ' / ' + bladen.length;
+    $('sv-vorige').disabled = huidig === 0; $('sv-volgende').disabled = huidig === bladen.length - 1;
+    if (!stil) naarBoven();
+  }
+  function modus(boekje) {
+    boekEl.classList.toggle('sv-boekje', boekje);
+    $('sv-modus').textContent = boekje ? 'Doorlopend lezen' : 'Als boekje lezen';
+    if (boekje) blader(huidig, true); else bladen.forEach(function (b) { b.classList.remove('sv-weg'); });
+  }
+  var spring = $('sv-spring');
+  bladen.forEach(function (b, n) {
+    var h = b.querySelector('h1, h2'), nr = b.id && /^h\d+$/.test(b.id) ? b.id.slice(1) + '. ' : '';
+    var o = document.createElement('option'); o.value = n; o.textContent = nr + (n === 0 ? 'Omslag' : h ? h.textContent : 'Pagina ' + (n + 1)); spring.appendChild(o);
+  });
+  spring.addEventListener('change', function () { if (spring.value !== '') blader(+spring.value); spring.selectedIndex = 0; });
+  $('sv-vorige').addEventListener('click', function () { blader(huidig - 1); });
+  $('sv-volgende').addEventListener('click', function () { blader(huidig + 1); });
+  $('sv-modus').addEventListener('click', function () { modus(!boekEl.classList.contains('sv-boekje')); });
+  function naarAnker(id) { var d = document.getElementById(id), n = d ? bladen.indexOf(d.closest('.sv-cover, .sv-blad, .sv-h')) : -1; if (n >= 0) { blader(n); return true; } return false; }
+  boekEl.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[href^="#"]');
+    if (a && boekEl.classList.contains('sv-boekje') && naarAnker(a.getAttribute('href').slice(1))) ev.preventDefault();
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName) || !boekEl.classList.contains('sv-boekje')) return;
+    if (ev.key === 'ArrowRight' || ev.key === 'PageDown') { blader(huidig + 1); ev.preventDefault(); }
+    if (ev.key === 'ArrowLeft' || ev.key === 'PageUp') { blader(huidig - 1); ev.preventDefault(); }
+  });
+  var x0 = null, y0 = 0;
+  boekEl.addEventListener('touchstart', function (ev) { x0 = ev.touches[0].clientX; y0 = ev.touches[0].clientY; }, { passive: true });
+  boekEl.addEventListener('touchend', function (ev) {
+    if (x0 === null || !boekEl.classList.contains('sv-boekje')) return;
+    var dx = ev.changedTouches[0].clientX - x0, dy = ev.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > 2 * Math.abs(dy) && !ev.target.closest('.sv-blader, table')) blader(huidig + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+  modus(true);
+  if (location.hash) naarAnker(location.hash.slice(1));
 
   if (!EMBED) { vulForm(); if (!heeft()) { var d = $('sv-profiel'); if (d) d.open = true; } }
   toon();
