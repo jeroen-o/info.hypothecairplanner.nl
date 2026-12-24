@@ -331,3 +331,15 @@
 .sv-poort button{font:600 16px inherit;background:#1B2A6B;color:#fff;border:0;border-radius:4px;padding:10px 22px;cursor:pointer}
 .sv-poort-m{color:#BE0A2F;min-height:1.4em;margin:10px 0 0}
 .hb-kaart{min-width:0}.hb-kaart-t h2{overflow-wrap:anywhere}
+/* pay-off */
+.po-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:18px;margin-top:18px}
+.po-kaart{background:#fff;border:1px solid #dfe6ec;border-radius:6px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.po-beeld{display:flex;align-items:center;justify-content:center;height:220px;padding:14px;background:#eef3f7}
+.po-beeld.po-donker{background:#14397A}
+.po-beeld img{max-width:100%;max-height:100%;box-shadow:0 1px 6px rgba(20,57,122,.18)}
+.po-t{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
+.po-t h2{font-size:19px;margin:0 0 4px;color:#234765}.po-t p{margin:0 0 8px;font-size:15px}
+.po-m{color:#5b6b79;font-size:13px!important}.po-k{margin-top:auto!important}
+.pag-h1 .hart{color:#AC0234}
+.po-kop{font-size:24px;color:#234765;margin:28px 0 4px}
+.po-kaart h2{text-transform:none}
