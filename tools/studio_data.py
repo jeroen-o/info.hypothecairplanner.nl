@@ -15,6 +15,7 @@ FOTOS = {
     'zonnepanelen': 'Zonnepanelen op het dak',
     'duurzaam': 'Duurzame energie',
     'overwaarde': 'Overwaarde benutten',
+    'overwaarde-stel': 'Stel in het bos',
 }
 
 # Per onderwerp (slug uit Consumenten marketing): foto, hook, vier punten, afsluiter
@@ -141,6 +142,13 @@ THEMA = {
                 'Let op de kosten en de gevolgen voor je erfgenamen.',
                 'Betrek je kinderen of andere naasten bij de beslissing.'],
         cta='We informeren je graag over de mogelijkheden.'),
+    'overwaarde-opnemen': dict(foto='overwaarde-stel',
+        hook='Je huis is meer waard dan je hypotheek. Hoe kom je bij dat geld?',
+        punten=['Je kunt lenen met je huis als onderpand, of je huis of een deel ervan verkopen en blijven wonen.',
+                'Die routes lijken op elkaar, maar verschillen sterk in wat je uiteindelijk inlevert.',
+                'Het volledige bedrag aan overwaarde komt vrijwel nooit beschikbaar.',
+                'Vraag bij elke route na of degene die achterblijft kan blijven wonen.'],
+        cta='We rekenen graag minimaal twee routes met jouw cijfers door.'),
     'gedragscode': dict(foto='adviesgesprek',
         hook='Waarom kiezen voor een Erkend Hypothecair Planner?',
         punten=['Een Erkend Hypothecair Planner werkt volgens de gedragscode van de NVHP.',

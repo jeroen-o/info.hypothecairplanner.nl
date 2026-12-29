@@ -28,7 +28,7 @@ FOTO = {  # omslagbeeld per brochure, met een alt-tekst die beschrijft wat er te
     'maandlasten-huishouding': (M + 'maandlasten-huishouding.jpg', 'Twee lachende kinderen liggen samen met hun ouders op de grond'),
     'omdat-het-om-jouw-toekomst-gaat': (M + 'omdat-het-om-jouw-toekomst-gaat.jpg', 'Een stel staat voor een woning; de man houdt een sleutelbos omhoog'),
     'ondernemer-hypotheek': (M + 'ondernemer-hypotheek.jpg', 'Een man zit aan tafel te bellen met een kop koffie voor zich'),
-    'overwaarde-opnemen': ('assets/img/hp/overwaarde.jpg', 'Een ouder stel staat lachend naast elkaar in een bos'),
+    'overwaarde-opnemen': ('assets/img/hp/overwaarde-stel.jpg', 'Een ouder stel staat lachend naast elkaar in een bos'),
     'schenking-familie': (M + 'schenking-familie.jpg', 'Een stel tussen verhuisdozen; de man houdt een duimstok omhoog'),
 }
 
