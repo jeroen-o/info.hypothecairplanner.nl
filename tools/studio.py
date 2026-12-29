@@ -26,8 +26,8 @@ def js(o):
 PROFIEL = '''<section class="card" aria-labelledby="st-prof"><h2 class="card-h" id="st-prof">Jouw gegevens</h2>
 <p class="st-uitleg">Vul je gegevens één keer in. Ze worden alleen op dit apparaat bewaard en ook gebruikt bij de brochures en de consumentenberichten.</p>
 <div class="br-form">
-<label>Naam<input id="st-n" autocomplete="name" maxlength="80" placeholder="Jan Jansen"></label>
-<label>Kantoor<input id="st-k" autocomplete="organization" maxlength="80" placeholder="Jansen Hypotheekadvies"></label>
+<label>Naam adviseur<input id="st-n" autocomplete="name" maxlength="80" placeholder="Jan Jansen"></label>
+<label>Naam kantoor<input id="st-k" autocomplete="organization" maxlength="80" placeholder="Jansen Hypotheekadvies"></label>
 <label>Telefoon<input id="st-t" autocomplete="tel" maxlength="40" placeholder="06 12345678"></label>
 <label>E-mail<input id="st-e" type="email" autocomplete="email" maxlength="80" placeholder="jan@jansenadvies.nl"></label>
 <label>Website<input id="st-w" type="url" autocomplete="url" maxlength="120" placeholder="https://www.jansenadvies.nl"></label>
