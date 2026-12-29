@@ -176,3 +176,11 @@ body.sv-afdruk .sv-kantoor:has(.sv-leeg){display:none}
 .sv-kantoor:empty{display:none}
 body.sv-afdruk .hb-breed .sv-tekst{max-width:none}
 body.sv-afdruk .sv-boek{width:170mm;max-width:170mm;margin:0 auto;padding:0;box-sizing:border-box}
+
+/* vrije opbouw handboekbrochures */
+.sv-boek.hb .hb-twee{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.sv-boek.hb .hb-twee>div{background:#f4f1ea;border-radius:6px;padding:14px 16px}
+.sv-boek.hb .hb-twee .sv-lijst{margin:6px 0 0}
+.sv-boek.hb tr.hb-som td{font-weight:700;color:#14397A}
+@media (max-width:600px){.sv-boek.hb .hb-twee{grid-template-columns:1fr}}
+body.sv-afdruk .sv-boek.hb .hb-twee{grid-template-columns:1fr 1fr}

@@ -509,6 +509,12 @@
   "naam": "brochure-familiehypotheek-brochure"
  },
  {
+  "kicker": "Je huis als bron van geld",
+  "titel": "Overwaarde opnemen",
+  "sub": "Brochure met je eigen naam en logo",
+  "naam": "brochure-overwaarde-opnemen"
+ },
+ {
   "kicker": "Handboek",
   "titel": "Handboek NVHP-brochures",
   "naam": "handboek-nvhp-brochures"
@@ -516,7 +522,7 @@
  {
   "kicker": "Brochures",
   "titel": "NVHP-brochures met jouw naam en logo",
-  "sub": "15 brochures met je eigen naam en logo",
+  "sub": "16 brochures met je eigen naam en logo",
   "naam": "brochures"
  },
  {

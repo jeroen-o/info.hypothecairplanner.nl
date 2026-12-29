@@ -4,6 +4,8 @@ from bouw import pagina, e, R
 import stapvoorstap as sv
 from brochures import BROCHURES
 
+EXTRA = ['overwaarde-opnemen']  # brochures die alleen in de handboekopzet bestaan
+
 VERSIE = '2027.1'
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">')
 BIJSCHRIFT = 'Dit is geen aanbod en geen prognose. Tarieven, normen en bedragen wijzigen jaarlijks; jouw uitkomst hangt af van je eigen situatie.'
@@ -26,6 +28,7 @@ FOTO = {  # omslagbeeld per brochure, met een alt-tekst die beschrijft wat er te
     'maandlasten-huishouding': (M + 'maandlasten-huishouding.jpg', 'Twee lachende kinderen liggen samen met hun ouders op de grond'),
     'omdat-het-om-jouw-toekomst-gaat': (M + 'omdat-het-om-jouw-toekomst-gaat.jpg', 'Een stel staat voor een woning; de man houdt een sleutelbos omhoog'),
     'ondernemer-hypotheek': (M + 'ondernemer-hypotheek.jpg', 'Een man zit aan tafel te bellen met een kop koffie voor zich'),
+    'overwaarde-opnemen': ('assets/img/hp/overwaarde.jpg', 'Een ouder stel staat lachend naast elkaar in een bos'),
     'schenking-familie': (M + 'schenking-familie.jpg', 'Een stel tussen verhuisdozen; de man houdt een duimstok omhoog'),
 }
 
@@ -33,14 +36,22 @@ FOTO = {  # omslagbeeld per brochure, met een alt-tekst die beschrijft wat er te
 def tabel(t, cls=''):
     kop = ''.join(f'<th scope="col"{" class=r" if i else ""}>{e(k)}</th>' for i, k in enumerate(t['kop']))
     rij = ''.join('<tr>' + ''.join(f'<td{" class=r" if i else ""}>{e(c)}</td>' for i, c in enumerate(r)) + '</tr>' for r in t['rijen'])
-    return f'<table class="sv-tabel {cls}"><thead><tr>{kop}</tr></thead><tbody>{rij}</tbody></table>'
+    if t.get('som'): rij = rij[::-1].replace('<tr>'[::-1], '<tr class="hb-som">'[::-1], 1)[::-1]
+    return f'<table class="sv-tabel {cls}">' + (f'<thead><tr>{kop}</tr></thead>' if any(t['kop']) else '') + f'<tbody>{rij}</tbody></table>'
 
 
 def blok(b):
     if 'h' in b: return f'<h3>{e(b["h"])}</h3>'
     if 'p' in b: return f'<p>{e(b["p"])}</p>'
     if 'ul' in b: return '<ul class="sv-lijst">' + ''.join(f'<li>{e(x)}</li>' for x in b['ul']) + '</ul>'
-    if 'blok' in b: return f'<aside class="sv-blok"><p class="sv-blok-k">{e(b["blok"]["k"])}</p><p>{e(b["blok"]["p"])}</p></aside>'
+    if 'blok' in b:
+        ps = b['blok']['p'] if isinstance(b['blok']['p'], list) else [b['blok']['p']]
+        return f'<aside class="sv-blok"><p class="sv-blok-k">{e(b["blok"]["k"])}</p>' + ''.join(f'<p>{e(x)}</p>' for x in ps) + '</aside>'
+    if 'bijschrift' in b: return f'<p class="hb-bijschrift"><strong>{e(b["bijschrift"]["k"])}</strong> {e(b["bijschrift"]["p"])}</p>'
+    if 'check' in b: return '<ul class="hb-check">' + ''.join(f'<li>{e(x)}</li>' for x in b['check']) + '</ul>'
+    if 'knoppen' in b: return '<ul class="sv-lijst">' + ''.join(f'<li><strong>{e(k["t"])}.</strong> {e(k["p"])}</li>' for k in b['knoppen']) + '</ul>'
+    if 'twee' in b: return '<div class="hb-twee">' + ''.join(f'<div><p class="sv-blok-k">{e(k["k"])}</p><ul class="sv-lijst">' + ''.join(f'<li>{e(x)}</li>' for x in k['ul']) + '</ul></div>' for k in b['twee']) + '</div>'
+    if 'mom' in b: return '<ol class="hb-mom">' + ''.join(f'<li><span class="hb-nr" aria-hidden="true">{n}</span><div><h3>{e(x["t"])}</h3><p>{e(x["p"])}</p></div></li>' for n, x in enumerate(b['mom'], 1)) + '</ol>'
     if 'tabel' in b: return tabel(b['tabel'])
     return ''
 
@@ -48,6 +59,7 @@ def blok(b):
 def boek(d, foto):
     kantoor = '<div class="sv-kantoor" data-kantoor><p class="sv-leeg">Vul hierboven je gegevens in; dan staat hier je kantoorblok.</p></div>'
     blad = lambda kicker, kop, inhoud, extra='': f'<section class="sv-blad{extra}"><p class="sv-kicker">{e(kicker)}</p><h2>{e(kop)}</h2><div class="sv-tekst">{inhoud}</div></section>'
+    if 'paginas' in d: return boek_vrij(d, foto, kantoor, blad)
     i, m, v, c, p = d['inleiding'], d['momenten'], d['voorbeeld'], d['checklist'], d['planner']
     bladen = [blad('Inleiding', i['kop'], ''.join(f'<p>{e(x)}</p>' for x in i['p']) + f'<aside class="sv-blok"><p class="sv-blok-k">Tip</p><p>{e(i["tip"])}</p></aside>')]
     bladen += [blad(u['kicker'], u['kop'], ''.join(blok(b) for b in u['blokken'])) for u in d['uitleg']]
@@ -61,6 +73,14 @@ def boek(d, foto):
                        f'</ul><aside class="sv-blok"><p class="sv-blok-k">Samen beantwoorden</p><p>{e(c["aanbod"])}</p></aside>'))
     bladen.append(blad('De planner', p['kop'], ''.join(f'<p>{e(x)}</p>' for x in p['p']) +
                        f'<aside class="sv-blok"><p class="sv-blok-k">Uitnodiging</p><p>{e(p["uitnodiging"])}</p></aside>'))
+    return omhulsel(d, foto, kantoor, bladen)
+
+
+def boek_vrij(d, foto, kantoor, blad):
+    return omhulsel(d, foto, kantoor, [blad(u['kicker'], u['kop'], ''.join(blok(b) for b in u['blokken'])) for u in d['paginas']])
+
+
+def omhulsel(d, foto, kantoor, bladen):
     chips = ''.join(f'<li>{e(x)}</li>' for x in d['chips'][:3])
     return f'''<div class="sv-boek hb" id="sv-boek" data-embed="brochure-{d["slug"]}-embed.html" data-titel="{e(d["titel"])}" data-naam="nvhp-{d["slug"]}-2027">
 <div class="sv-lees"><select id="sv-spring" aria-label="Ga naar pagina"><option value="">Ga naar pagina…</option></select><button type="button" id="sv-modus">Doorlopend lezen</button></div>
@@ -74,10 +94,10 @@ def boek(d, foto):
 <div class="sv-cover-voet"><p class="sv-payoff">Voor een hypotheek die {sv.HART}</p>{kantoor}</div>
 </section>
 {chr(10).join(bladen)}
-<section class="sv-blad sv-slot"><p class="sv-kicker">Tot slot</p><h2>Heb je vragen?</h2><div class="sv-tekst"><p>{SLOT}</p></div>
+<section class="sv-blad sv-slot"><p class="sv-kicker">Tot slot</p><h2>Heb je vragen?</h2><div class="sv-tekst"><p>{e(d["slot"]) if d.get("slot") else SLOT}</p></div>
 {kantoor}
 <blockquote class="sv-citaat hb-citaat">{e(d["citaat"])}</blockquote>
-<p class="sv-disclaimer">{sv.DISCLAIMER}</p>
+<p class="sv-disclaimer">{sv.DISCLAIMER}{(" " + e(d["disclaimer_extra"])) if d.get("disclaimer_extra") else ""}</p>
 <p class="sv-versie">Versie {VERSIE} · december 2026. De genoemde bedragen en normen zijn die van 2027.</p>
 <div class="sv-uitgave"><div><strong>Een uitgave van de Nederlandse Vereniging van Hypothecair Planners</strong><br>De Wel 14-16, 3871 MV Hoevelaken</div><p>…die {sv.HART}</p></div>
 </section>
@@ -89,7 +109,7 @@ def bouw():
     css = f'assets/stapvoorstap.css?v={sv._v("assets/stapvoorstap.css")}'
     js = f'assets/stapvoorstap.js?v={sv._v("assets/stapvoorstap.js")}'
     kaarten = []
-    for slug, _ in BROCHURES[:1] + [('stap-voor-stap-hypotheek', '')] + BROCHURES[1:]:
+    for slug, _ in BROCHURES[:1] + [('stap-voor-stap-hypotheek', '')] + BROCHURES[1:] + [(s, '') for s in EXTRA]:
         pad = os.path.join(R, 'tools/hb', slug + '.json')
         if slug == 'stap-voor-stap-hypotheek':
             kaarten.append(('stap-voor-stap.html', 'Stap voor stap uitleg over een hypotheek', 'Alles wat je wilt weten over het afsluiten van een hypotheek, in 31 onderwerpen. Achter een wachtwoord.', 'assets/img/hp/adviesgesprek.jpg', None, 40))
@@ -97,9 +117,9 @@ def bouw():
         if not os.path.exists(pad): continue
         d = json.load(open(pad, encoding='utf-8'))
         foto, d['alt'] = FOTO[slug]
-        d['voorbeeld']['aannames'] = d['voorbeeld']['aannames'].strip()
-        if d['voorbeeld']['aannames'].lower().startswith('aannames:'): d['voorbeeld']['aannames'] = d['voorbeeld']['aannames'][9:].strip()
-        if d['voorbeeld']['aannames'][-1] not in '.?': d['voorbeeld']['aannames'] += '.'
+        if 'voorbeeld' in d: d['voorbeeld']['aannames'] = d['voorbeeld']['aannames'].strip()
+        if 'voorbeeld' in d and d['voorbeeld']['aannames'].lower().startswith('aannames:'): d['voorbeeld']['aannames'] = d['voorbeeld']['aannames'][9:].strip()
+        if 'voorbeeld' in d and d['voorbeeld']['aannames'][-1] not in '.?': d['voorbeeld']['aannames'] += '.'
         b = boek(d, foto)
         n = b.count('<section class="sv-')
         zelf = f'brochure-{slug}.html'
