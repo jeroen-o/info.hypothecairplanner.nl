@@ -12,6 +12,31 @@ BIJSCHRIFT = 'Dit is geen aanbod en geen prognose. Tarieven, normen en bedragen 
 SLOT = ('Deze brochure schetst de hoofdlijnen. Wat het thema voor jou betekent, hangt af van jouw situatie en je plannen. '
         'Die bespreken wij graag persoonlijk met je. Bel of mail ons voor een afspraak.')
 
+HULP = '''<details class="sv-profiel hb-hulp" id="hb-hulp"><summary><span>Zo werkt deze pagina</span><span class="sv-status">Korte handleiding in vijf stappen</span></summary>
+<div class="hb-hulp-in">
+<h3>1. Lezen</h3>
+<ul><li>Blader met <em>Vorige</em> en <em>Volgende</em> onderaan, met de pijltjestoetsen, of door te vegen op je telefoon.</li>
+<li>Met <em>Ga naar pagina…</em> spring je direct naar een onderdeel.</li>
+<li><em>Doorlopend lezen</em> toont alle pagina’s onder elkaar.</li></ul>
+<h3>2. Je eigen gegevens invullen</h3>
+<ul><li>Klap <em>Jouw gegevens in deze brochure</em> open en vul naam adviseur, naam kantoor, telefoon, e-mail, website, adres, KvK- en AFM-nummer in.</li>
+<li>Upload je logo, of vul een logo-URL in.</li>
+<li>Kies eventueel een eigen omslagfoto. Die wordt niet bewaard en geldt alleen voor deze afdruk.</li>
+<li>Vink de titel Erkend Hypothecair Planner alleen aan als je die voert.</li>
+<li>Je gegevens verschijnen direct op de omslag en op de laatste pagina. Ze worden alleen in je eigen browser bewaard en gelden ook voor de andere brochures.</li></ul>
+<h3>3. Afdrukken of als PDF bewaren</h3>
+<ul><li>Klik op <em>Afdrukken of PDF maken</em>. Er opent een nieuw venster met het afdrukscherm.</li>
+<li>Kies daar je printer, of <em>Opslaan als PDF</em>.</li>
+<li><em>PDF zonder kantoorgegevens</em> geeft de algemene versie van de NVHP.</li></ul>
+<h3>4. Op je eigen website zetten</h3>
+<ul><li>Klap <em>Op je eigen website (iframe of link)</em> open.</li>
+<li>Kopieer de insluitcode en plak die in je website, of deel de persoonlijke link.</li>
+<li>Een geüpload logo past niet in een link; gebruik daarvoor de logo-URL.</li></ul>
+<h3>5. Gegevens meenemen</h3>
+<ul><li>Met <em>Gegevens downloaden</em> bewaar je je gegevens als bestand.</li>
+<li>Met <em>Gegevens uploaden</em> zet je ze terug op een ander apparaat of na het wissen van je browser.</li></ul>
+</div></details>'''
+
 
 M = 'assets/img/marketing/foto/'
 FOTO = {  # omslagbeeld per brochure, met een alt-tekst die beschrijft wat er te zien is
@@ -135,6 +160,7 @@ def bouw():
 <p class="hb-terug"><a href="brochures.html">&lsaquo; Alle brochures</a></p>
 <div class="sv-balk"><p class="sv-balk-t">Online te lezen, af te drukken en als PDF te bewaren met je eigen naam en logo.</p>
 <span class="hb-knoppen">{pdfknop}<button type="button" class="btn-mint" id="sv-print">Afdrukken of PDF maken</button></span></div>
+{HULP}
 {profiel}
 {vervang(sv.WEB)}
 {b}

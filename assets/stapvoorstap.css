@@ -184,3 +184,9 @@ body.sv-afdruk .sv-boek{width:170mm;max-width:170mm;margin:0 auto;padding:0;box-
 .sv-boek.hb tr.hb-som td{font-weight:700;color:#14397A}
 @media (max-width:600px){.sv-boek.hb .hb-twee{grid-template-columns:1fr}}
 body.sv-afdruk .sv-boek.hb .hb-twee{grid-template-columns:1fr 1fr}
+
+/* handleiding op de brochurepagina's */
+.hb-hulp-in{padding:4px 18px 14px}
+.hb-hulp-in h3{font-size:17px;margin:14px 0 4px;color:#234765}
+.hb-hulp-in ul{margin:0;padding-left:20px}.hb-hulp-in li{margin:3px 0;font-size:15.5px;line-height:1.55}
+@media print{.hb-hulp{display:none}}
