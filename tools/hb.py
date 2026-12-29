@@ -112,7 +112,7 @@ def bouw():
         pdf = f'brochures/handboek/nvhp-{slug}-2027.pdf'
         pdfknop = f'<a class="btn-l" href="{pdf}" target="_blank" rel="noopener">PDF zonder kantoorgegevens</a>' if os.path.exists(os.path.join(R, pdf)) else ''
         inhoud = f'''<section class="band top"><div class="wrap">
-<p class="hb-terug"><a href="brochures-handboek.html">&lsaquo; Alle brochures volgens het handboek</a></p>
+<p class="hb-terug"><a href="brochures.html">&lsaquo; Alle brochures</a></p>
 <div class="sv-balk"><p class="sv-balk-t">Online te lezen, af te drukken en als PDF te bewaren met je eigen naam en logo.</p>
 <span class="hb-knoppen">{pdfknop}<button type="button" class="btn-mint" id="sv-print">Afdrukken of PDF maken</button></span></div>
 {profiel}
@@ -149,19 +149,22 @@ def bouw():
 <div class="hb-kaart-t"><h2><a href="{u}">{e(t)}</a></h2><p>{e(s)}</p><p class="hb-kaart-m">{n} pagina's · versie {VERSIE}</p>
 <p class="hb-kaart-k"><a class="btn-n" href="{u}">Lezen en personaliseren</a>{f'<a class="btn-l" href="{p}" target="_blank" rel="noopener">PDF</a>' if p else ''}</p></div></article>''' for u, t, s, f, p, n in kaarten)
     inhoud = f'''<section class="band top"><div class="wrap">
-<h1 class="pag-h1">Brochures - deze voldoen aan het handboek</h1>
-<div class="intro-box"><p class="kicker">Brochures volgens het handboek</p><p>Deze brochures voldoen aan het <a href="handboek-nvhp-brochures.html">Handboek NVHP-brochures</a>: leesbare tekst in plaats van een afbeelding, een vaste opbouw, een gelabeld fictief voorbeeld, een checklist, een versieregel met peiljaar en een disclaimer. Je zet er je eigen naam, logo, contactgegevens en omslagfoto in, drukt ze af of bewaart ze als PDF, en plaatst ze als bladerbare brochure op je eigen website.</p></div>
-<div class="status-bar" role="note"><p><strong>Ter vergelijking:</strong> de eerdere versies staan voorlopig nog op <a href="brochures.html">Brochures met eigen naam en logo</a>. <strong>Let op: jij bent verantwoordelijk voor wat je verstuurt.</strong> Vermeld de titel Erkend Hypothecair Planner alleen als je die daadwerkelijk voert.</p></div>
+<h1 class="pag-h1">Brochures met eigen naam en logo</h1>
+<div class="intro-box"><p class="kicker">Brochures van de NVHP</p><p>De Nederlandse Vereniging van Hypothecair Planners heeft over een aantal thema’s digitale brochures ontwikkeld. In deze brochures wordt, ten behoeve van de consument, een bepaald thema op hoofdlijnen toegelicht. Daarbij wordt telkens ook aangegeven wat de extra waarde is die een Erkend Hypothecair Planner voor de consument bij het betreffende onderwerp kan hebben.</p></div>
+<section class="card" aria-labelledby="br-geb"><h2 class="card-h" id="br-geb">Gebruik van brochures</h2>
+<p>Leden van de NVHP mogen deze brochures zonder aanvullende kosten gebruiken. Het staat leden dus vrij deze brochures naar specifieke relaties te zenden of om één of meer van de brochures te plaatsen op de eigen site.</p>
+<p><strong>Nieuw: maak de brochure persoonlijk.</strong> Open een brochure met de knop <em>Lezen en personaliseren</em> en vul daar je gegevens in. Je krijgt de brochure met jouw naam, logo en contactgegevens op de omslag en achterin, om af te drukken, als PDF te bewaren of op je eigen website te plaatsen. Alles gebeurt in je eigen browser: je gegevens gaan niet naar de NVHP of naar een andere partij.</p>
+<p class="br-noot">*De brochures zijn met zorg samengesteld maar de NVHP aanvaardt geen aansprakelijkheid voor de inhoud of juistheid van de brochures.</p></section>
 <div class="hb-grid">{lijst}</div>
 </div></section>'''
     scripts = ''
     hb_pdf = f'brochures/handboek-nvhp-brochures-{sv.pdfcode()}.pdf'
     hb_inhoud, hb_scripts = sv.beveilig('<section class="band top"><div class="wrap"><h1 class="pag-h1">Handboek NVHP-brochures</h1>'
         '<div class="intro-box"><p class="kicker">Versie 1.0 · december 2026</p><p>Het handboek beschrijft de eisen aan inhoud, compliance en verwijzingen voor elke consumentenbrochure van de NVHP, en het stijlboek voor vormgeving en taal.</p></div>'
-        f'<p><a class="btn-n" href="{hb_pdf}" target="_blank" rel="noopener">Open het handboek (PDF)</a> <a class="btn-l" href="brochures-handboek.html">Brochures volgens het handboek</a></p></div></section>')
+        f'<p><a class="btn-n" href="{hb_pdf}" target="_blank" rel="noopener">Open het handboek (PDF)</a> <a class="btn-l" href="brochures.html">Naar de brochures</a></p></div></section>')
     pagina('handboek-nvhp-brochures.html', 'Handboek NVHP-brochures', 'Het Handboek NVHP-brochures: eisen aan inhoud, compliance en verwijzingen, en het stijlboek voor vormgeving en taal.',
            None, None, [('Handboek NVHP-brochures', None)], hb_inhoud, scripts=hb_scripts, og={'kicker': 'Handboek', 'titel': 'Handboek NVHP-brochures'})
-    pagina('brochures-handboek.html', 'Brochures - deze voldoen aan het handboek',
-           'De consumentenbrochures van de NVHP in de opzet van het Handboek NVHP-brochures: leesbare tekst, vaste opbouw, versieregel en disclaimer, met je eigen naam, logo en omslagfoto.',
-           None, None, [('Brochures volgens het handboek', None)], inhoud, scripts=scripts,
-           og={'kicker': 'Brochures', 'titel': 'Brochures volgens het handboek', 'sub': f'{len(kaarten)} brochures met je eigen naam en logo'})
+    pagina('brochures.html', 'Brochures met eigen naam en logo', 'De NVHP-brochures voor je klanten: online te lezen, af te drukken of als PDF te bewaren met je eigen naam, logo en contactgegevens.',
+           'Materialen', 'Brochures met eigen naam en logo', [('Materialen', 'materialen.html'), ('Brochures met eigen naam en logo', None)], inhoud, scripts=scripts,
+           og={'kicker': 'Brochures', 'titel': 'NVHP-brochures met jouw naam en logo', 'sub': f'{len(kaarten)} brochures met je eigen naam en logo'})
+    open(os.path.join(R, 'brochures-handboek.html'), 'w', encoding='utf-8').write('<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=brochures.html"><link rel="canonical" href="https://info.hypothecairplanner.nl/brochures.html"><meta name="robots" content="noindex"><title>Brochures met eigen naam en logo</title><link rel="icon" href="/favicon.ico" sizes="any"></head><body><a href="brochures.html">Naar Brochures met eigen naam en logo</a></body></html>\n')

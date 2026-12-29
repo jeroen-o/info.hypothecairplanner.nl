@@ -62,7 +62,8 @@ def bouw():
   <a class="br-org" href="brochures/{s}.pdf" download>Origineel</a></div></div>
 </article>''')
     inhoud = f'''<section class="band top"><div class="wrap">
-<h1 class="pag-h1">Brochures met eigen naam en logo</h1>
+<h1 class="pag-h1">Brochures: eerdere versies</h1>
+<div class="status-bar" role="note"><p>Dit zijn de eerdere versies. De actuele brochures staan op <a href="brochures.html">Brochures met eigen naam en logo</a>.</p></div>
 <div class="intro-box"><p class="kicker">Brochures van de NVHP</p><p>De Nederlandse Vereniging van Hypothecair Planners heeft over een aantal thema’s digitale brochures ontwikkeld. In deze brochures wordt, ten behoeve van de consument, een bepaald thema op hoofdlijnen toegelicht. Daarbij wordt telkens ook aangegeven wat de extra waarde is die een Erkend Hypothecair Planner voor de consument bij het betreffende onderwerp kan hebben.</p></div>
 <section class="card" aria-labelledby="br-geb"><h2 class="card-h" id="br-geb">Gebruik van brochures</h2>
 <p>Leden van de NVHP mogen deze brochures zonder aanvullende kosten gebruiken. Het staat leden dus vrij deze brochures naar specifieke relaties te zenden of om één of meer van de brochures te plaatsen op de eigen site.</p>
@@ -126,7 +127,7 @@ def bouw():
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brochure</title>
 <meta name="robots" content="noindex,follow">
-<link rel="canonical" href="https://info.hypothecairplanner.nl/brochures.html">
+<link rel="canonical" href="https://info.hypothecairplanner.nl/brochures-oud.html">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/stapvoorstap.css?v={_v('assets/stapvoorstap.css')}">
@@ -145,6 +146,6 @@ def bouw():
 </html>
 '''
     open(os.path.join(R, 'brochure-embed.html'), 'w', encoding='utf-8').write(emb)
-    pagina('brochures.html', 'Brochures met eigen naam en logo', 'De NVHP-brochures voor je klanten, ook als persoonlijke PDF met je eigen naam, logo, foto en contactgegevens.',
-           'Materialen', 'Brochures met eigen naam en logo', [('Materialen', 'materialen.html'), ('Brochures met eigen naam en logo', None)], inhoud, scripts=scripts,
+    pagina('brochures-oud.html', 'Brochures: eerdere versies', 'De eerdere versies van de NVHP-brochures, ook als persoonlijke PDF met je eigen naam, logo, foto en contactgegevens.',
+           None, None, [('Brochures: eerdere versies', None)], inhoud, scripts=scripts,
            og={'kicker': 'Brochures', 'titel': 'NVHP-brochures met jouw naam en logo', 'sub': f'{len(BROCHURES)} brochures · ook als persoonlijke PDF met jouw naam, logo en foto', 'covers': ['brochures/cover/%s.jpg' % s for s, _ in BROCHURES[:3]]})

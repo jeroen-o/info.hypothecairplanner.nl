@@ -14,7 +14,7 @@
    "brochures/cover/laten-we-gaan-bouwen.jpg",
    "brochures/cover/echtscheiding-hypotheek.jpg"
   ],
-  "naam": "brochures"
+  "naam": "brochures-oud"
  },
  {
   "kicker": "Materialen",
@@ -515,9 +515,9 @@
  },
  {
   "kicker": "Brochures",
-  "titel": "Brochures volgens het handboek",
+  "titel": "NVHP-brochures met jouw naam en logo",
   "sub": "15 brochures met je eigen naam en logo",
-  "naam": "brochures-handboek"
+  "naam": "brochures"
  },
  {
   "kicker": "Materialen",
