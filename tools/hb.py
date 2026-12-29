@@ -109,7 +109,7 @@ def bouw():
                   '<button type="button" class="btn-l" id="sv-omslag-weg">Standaardfoto terugzetten</button></div>'
                   '<p class="sv-noot-k">Een eigen omslagfoto wordt niet bewaard en geldt alleen voor deze afdruk of PDF. Kies een liggende foto van mensen in een gewone situatie.</p>')
         profiel = vervang(sv.PROFIEL).replace('<label class="sv-check">', omslag + '<label class="sv-check">', 1)
-        pdf = f'brochures/handboek/nvhp-{slug}-2027-{sv.pdfcode()}.pdf'
+        pdf = f'brochures/handboek/nvhp-{slug}-2027.pdf'
         pdfknop = f'<a class="btn-l" href="{pdf}" target="_blank" rel="noopener">PDF zonder kantoorgegevens</a>' if os.path.exists(os.path.join(R, pdf)) else ''
         inhoud = f'''<section class="band top"><div class="wrap">
 <p class="hb-terug"><a href="brochures-handboek.html">&lsaquo; Alle brochures volgens het handboek</a></p>
@@ -120,7 +120,7 @@ def bouw():
 {b}
 </div></section>'''
         kop = FONTS + f'\n<link rel="stylesheet" href="{css}">'
-        inhoud, scripts = sv.beveilig(inhoud, [f'assets/profielbestand.js?v={sv._v("assets/profielbestand.js")}', js])
+        scripts = f'<script src="assets/profielbestand.js?v={sv._v("assets/profielbestand.js")}"></script>\n<script src="{js}"></script>'
         pagina(zelf, d['titel'], d['sub'] + ' Brochure van de NVHP volgens het handboek, met je eigen naam en logo af te drukken of als PDF te bewaren.',
                None, None, [(d['titel'], None)], inhoud, extra_kop=kop, scripts=scripts,
                og={'kicker': d['kicker'], 'titel': d['titel'], 'sub': 'Brochure met je eigen naam en logo'})
@@ -137,9 +137,9 @@ def bouw():
 <link rel="stylesheet" href="{css}">
 </head>
 <body class="sv-embed">
-{sv.POORT}
-{sv._slot('<div class="sv-embed-balk"><span>' + e(d["titel"]) + '</span><button type="button" id="sv-print">Afdrukken of PDF</button></div><p class="sv-embed-melding" id="sv-status" role="status" aria-live="polite"></p>' + b)}
-<script src="assets/slot.js?v={sv._v("assets/slot.js")}" data-scripts="{js}"></script>
+<div class="sv-embed-balk"><span>{e(d["titel"])}</span><button type="button" id="sv-print">Afdrukken of PDF</button></div><p class="sv-embed-melding" id="sv-status" role="status" aria-live="polite"></p>
+{b}
+<script src="{js}"></script>
 </body>
 </html>
 '''
@@ -150,11 +150,11 @@ def bouw():
 <p class="hb-kaart-k"><a class="btn-n" href="{u}">Lezen en personaliseren</a>{f'<a class="btn-l" href="{p}" target="_blank" rel="noopener">PDF</a>' if p else ''}</p></div></article>''' for u, t, s, f, p, n in kaarten)
     inhoud = f'''<section class="band top"><div class="wrap">
 <h1 class="pag-h1">Brochures - deze voldoen aan het handboek</h1>
-<div class="intro-box"><p class="kicker">Brochures volgens het handboek</p><p>Deze brochures voldoen aan het <a href="brochures/handboek-nvhp-brochures-{sv.pdfcode()}.pdf" target="_blank" rel="noopener">Handboek NVHP-brochures</a>: leesbare tekst in plaats van een afbeelding, een vaste opbouw, een gelabeld fictief voorbeeld, een checklist, een versieregel met peiljaar en een disclaimer. Je zet er je eigen naam, logo, contactgegevens en omslagfoto in, drukt ze af of bewaart ze als PDF, en plaatst ze als bladerbare brochure op je eigen website.</p></div>
+<div class="intro-box"><p class="kicker">Brochures volgens het handboek</p><p>Deze brochures voldoen aan het <a href="handboek-nvhp-brochures.html">Handboek NVHP-brochures</a>: leesbare tekst in plaats van een afbeelding, een vaste opbouw, een gelabeld fictief voorbeeld, een checklist, een versieregel met peiljaar en een disclaimer. Je zet er je eigen naam, logo, contactgegevens en omslagfoto in, drukt ze af of bewaart ze als PDF, en plaatst ze als bladerbare brochure op je eigen website.</p></div>
 <div class="status-bar" role="note"><p><strong>Ter vergelijking:</strong> de eerdere versies staan voorlopig nog op <a href="brochures.html">Brochures met eigen naam en logo</a>. <strong>Let op: jij bent verantwoordelijk voor wat je verstuurt.</strong> Vermeld de titel Erkend Hypothecair Planner alleen als je die daadwerkelijk voert.</p></div>
 <div class="hb-grid">{lijst}</div>
 </div></section>'''
-    inhoud, scripts = sv.beveilig(inhoud)
+    scripts = ''
     hb_pdf = f'brochures/handboek-nvhp-brochures-{sv.pdfcode()}.pdf'
     hb_inhoud, hb_scripts = sv.beveilig('<section class="band top"><div class="wrap"><h1 class="pag-h1">Handboek NVHP-brochures</h1>'
         '<div class="intro-box"><p class="kicker">Versie 1.0 · december 2026</p><p>Het handboek beschrijft de eisen aan inhoud, compliance en verwijzingen voor elke consumentenbrochure van de NVHP, en het stijlboek voor vormgeving en taal.</p></div>'

@@ -73,8 +73,8 @@ def bouw():
 <div class="sv-form">
 <p class="sv-uitleg">Je naam, kantoor en contactgegevens komen op de omslag en in het kantoorblok achterin. Ze worden alleen in deze browser bewaard en niet verzonden, en ook gebruikt bij de brochures en de consumentenberichten.</p>
 <div class="sv-velden">
-<label>Naam<input id="sv-n" autocomplete="name" maxlength="80" placeholder="Jan Jansen"></label>
-<label>Kantoor<input id="sv-k" autocomplete="organization" maxlength="80" placeholder="Jansen Hypotheekadvies"></label>
+<label>Naam adviseur<input id="sv-n" autocomplete="name" maxlength="80" placeholder="Jan Jansen"></label>
+<label>Naam kantoor<input id="sv-k" autocomplete="organization" maxlength="80" placeholder="Jansen Hypotheekadvies"></label>
 <label>Telefoon<input id="sv-t" autocomplete="tel" maxlength="40" placeholder="06 12345678"></label>
 <label>E-mail<input id="sv-e" type="email" autocomplete="email" maxlength="80" placeholder="jan@jansenadvies.nl"></label>
 <label>Website<input id="sv-w" type="url" autocomplete="url" maxlength="120" placeholder="https://www.jansenadvies.nl"></label>
